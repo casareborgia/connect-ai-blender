@@ -1,0 +1,40 @@
+{
+ "kind": "camera/rack-focus",
+ "title": "Rack Focus",
+ "description": "Focus pulls from one object to another while the camera stays still.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "Focus pulls from a gold knot in front to the CONNECT AI LAB sign behind it.",
+ "props": {
+  "target": "id (or list of ids, or a point) to frame; default = the subjects (default null)",
+  "lens": "long lenses blur more (default 85)",
+  "fill": "how much of the frame the subject takes, 0.1 to 1 (default 0.62)",
+  "az": "camera angle around the subject, degrees; 0 = front, 90 = from the right (default 20)",
+  "el": "camera height angle, degrees; 0 = level, 90 = top down (default 12)",
+  "fstop": "lower = stronger blur (default 1.4)",
+  "focus_from": "id that is sharp at the start (default \"\")",
+  "focus_to": "id that is sharp at the end (default \"\")",
+  "at": "when the pull starts (seconds or %) (default \"35%\")",
+  "dur": "seconds the pull takes (default 1)"
+ },
+ "example": {
+  "use": "camera/rack-focus",
+  "focus_from": "knot",
+  "focus_to": "sign",
+  "target": [
+   "knot",
+   "sign"
+  ],
+  "fill": 0.86,
+  "az": 6,
+  "el": 4
+ },
+ "family": "camera",
+ "dur": 3,
+ "status": "ok"
+}

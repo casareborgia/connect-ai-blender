@@ -1,0 +1,50 @@
+{
+ "name": "camera-dolly-zoom",
+ "prompt": "The subject stays the same size while the city behind it stretches away.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "geo/city-blocks",
+   "id": "city",
+   "size": 14,
+   "count": 26,
+   "height": 2.4,
+   "subject": false
+  },
+  {
+   "use": "object/shader-ball",
+   "id": "ball",
+   "at": [
+    0,
+    -8.5,
+    0
+   ],
+   "size": 0.8,
+   "material": "material/brushed-gold"
+  },
+  {
+   "use": "light/sun-sky",
+   "elevation": 12,
+   "azimuth": 215,
+   "strength": 0.25
+  },
+  {
+   "use": "camera/dolly-zoom",
+   "target": "ball",
+   "fill": 0.42,
+   "el": 5,
+   "az": 0
+  }
+ ]
+}

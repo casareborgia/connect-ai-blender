@@ -1,0 +1,31 @@
+{
+ "kind": "geo/curve-pipes",
+ "title": "Curve Pipes",
+ "description": "Cables or pipes that grow along smooth paths, as if the scene were wiring itself up.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Geometry Nodes: Trim Curve + Curve to Mesh"
+ },
+ "license": "MIT",
+ "use": "Cables growing across the floor, every third one gold.",
+ "props": {
+  "count": "number of pipes (default 9)",
+  "length": "how far they run in metres (default 3)",
+  "spread": "how far apart they wander (default 1.2)",
+  "radius": "pipe thickness in metres (default 0.022)",
+  "grow": "seconds until fully grown; 0 = already there (default 1.6)",
+  "seed": "change it for other paths (default 5)",
+  "color": "pipe colour (default \"#0C0C0D\")",
+  "accent": "colour of every third pipe (default \"#D6892A\")",
+  "subject": "the camera frames it (default true)"
+ },
+ "example": {
+  "use": "geo/curve-pipes",
+  "id": "pipes"
+ },
+ "family": "geo",
+ "dur": 3,
+ "status": "ok"
+}

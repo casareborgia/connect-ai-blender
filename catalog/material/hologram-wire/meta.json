@@ -1,0 +1,30 @@
+{
+ "kind": "material/hologram-wire",
+ "title": "Hologram Wire",
+ "description": "The object turns into its own wireframe: thin lit edges, see-through faces. The real-to-data look.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "Turn the monkey head into a gold wireframe hologram.",
+ "props": {
+  "to": "id or list of ids to paint (default null)",
+  "color": "line colour (default \"#F2B45A\")",
+  "glow": "line brightness (default 4)",
+  "thickness": "line width in metres (default 0.004)",
+  "face": "how much of the faces stays visible, 0 to 1 (default 0.04)"
+ },
+ "example": {
+  "use": "material/hologram-wire",
+  "to": "head",
+  "thickness": 0.003,
+  "glow": 2.6,
+  "face": 0.02
+ },
+ "family": "material",
+ "dur": 3,
+ "status": "ok"
+}

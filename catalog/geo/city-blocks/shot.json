@@ -1,0 +1,33 @@
+{
+ "name": "geo-city-blocks",
+ "prompt": "A miniature night city with a few gold towers, camera circling.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "geo/city-blocks",
+   "id": "city"
+  },
+  {
+   "use": "light/rim-gold",
+   "fill": 0.3
+  },
+  {
+   "use": "camera/orbit",
+   "degrees": 40,
+   "fill": 0.95,
+   "el": 24,
+   "lens": 40
+  }
+ ]
+}

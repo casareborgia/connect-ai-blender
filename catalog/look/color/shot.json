@@ -1,0 +1,40 @@
+{
+ "name": "look-color",
+ "prompt": "The same golden-hour scene through Filmic with high contrast.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "geo/terrain",
+   "id": "land",
+   "low": "#2A2622",
+   "high": "#B98B55"
+  },
+  {
+   "use": "light/sun-sky",
+   "elevation": 5,
+   "azimuth": 250,
+   "strength": 0.4
+  },
+  {
+   "use": "look/color",
+   "view": "Filmic",
+   "look": "High Contrast"
+  },
+  {
+   "use": "camera/dolly-in",
+   "start_fill": 1.2,
+   "fill": 1.5,
+   "el": 9,
+   "lens": 28,
+   "az": 10
+  }
+ ]
+}

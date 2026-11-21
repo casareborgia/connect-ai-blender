@@ -1,0 +1,27 @@
+{
+ "kind": "look/color",
+ "title": "Color",
+ "description": "How scene light becomes screen colour. AgX is the safe default; Filmic with high contrast keeps skies from washing out; Standard is flat and exact.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender colour management (OpenColorIO)"
+ },
+ "license": "MIT",
+ "use": "The same golden-hour scene through Filmic with high contrast.",
+ "props": {
+  "view": "AgX, Filmic or Standard (default \"AgX\")",
+  "look": "contrast preset: None, Medium Contrast, Medium High Contrast, High Contrast, Very High Contrast, Punchy (default \"Medium High Contrast\")",
+  "exposure": "brighter or darker in stops; +1 = twice as bright (default 0)",
+  "gamma": "midtone lift; leave at 1 unless you know why (default 1)"
+ },
+ "example": {
+  "use": "look/color",
+  "view": "Filmic",
+  "look": "High Contrast"
+ },
+ "family": "look",
+ "dur": 3,
+ "status": "ok"
+}

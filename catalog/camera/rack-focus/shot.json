@@ -1,0 +1,56 @@
+{
+ "name": "camera-rack-focus",
+ "prompt": "Focus pulls from a gold knot in front to the CONNECT AI LAB sign behind it.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "object/primitive",
+   "id": "knot",
+   "shape": "knot",
+   "size": 0.5,
+   "at": [
+    -0.5,
+    -1.6,
+    0
+   ],
+   "float": 0.05,
+   "material": "material/brushed-gold"
+  },
+  {
+   "use": "text/sign-board",
+   "id": "sign",
+   "at": [
+    0.35,
+    1.6,
+    0.55
+   ]
+  },
+  {
+   "use": "light/three-point",
+   "target": "knot"
+  },
+  {
+   "use": "camera/rack-focus",
+   "focus_from": "knot",
+   "focus_to": "sign",
+   "target": [
+    "knot",
+    "sign"
+   ],
+   "fill": 0.86,
+   "az": 6,
+   "el": 4
+  }
+ ]
+}

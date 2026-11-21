@@ -1,0 +1,36 @@
+{
+ "name": "material-clay",
+ "prompt": "A plain clay render to check shape and light.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64,
+  "look": "Medium Contrast"
+ },
+ "steps": [
+  {
+   "use": "stage/infinity-cove",
+   "color": "#9A958D",
+   "world": "#9A958D"
+  },
+  {
+   "use": "object/shader-ball",
+   "id": "ball"
+  },
+  {
+   "use": "material/clay",
+   "to": "ball"
+  },
+  {
+   "use": "light/three-point"
+  },
+  {
+   "use": "camera/turntable",
+   "fill": 0.6
+  }
+ ]
+}

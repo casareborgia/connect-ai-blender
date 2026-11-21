@@ -1,0 +1,2003 @@
+{
+ "version": "0.1.0",
+ "blender": "5.2.2 LTS",
+ "items": [
+  {
+   "kind": "asset/model",
+   "family": "asset",
+   "about": "Load a 3D model file from your computer, scale it to a real height and stand it on the floor.",
+   "wraps": "Blender importers (glTF, OBJ, FBX, STL, PLY, USD) · CC0 model libraries such as Poly Haven",
+   "params": {
+    "file": {
+     "default": "",
+     "about": "path to the model (glb, gltf, obj, fbx, stl, ply, usd, blend)"
+    },
+    "height": {
+     "default": 1.0,
+     "about": "how tall it should be in metres (its largest side if `fit` is size)"
+    },
+    "fit": {
+     "default": "height",
+     "about": "height = scale by height, size = scale by the largest side"
+    },
+    "at": {
+     "default": [
+      0,
+      0,
+      0
+     ],
+     "about": "where it stands"
+    },
+    "rotate": {
+     "default": 0.0,
+     "about": "turn around the vertical axis, degrees"
+    },
+    "license": {
+     "default": "",
+     "about": "the model's licence, written into the shot's credits file (for example CC0)"
+    },
+    "subject": {
+     "default": true,
+     "about": "the camera frames it"
+    }
+   }
+  },
+  {
+   "kind": "camera/crane-up",
+   "family": "camera",
+   "about": "The camera rises from low to high while it keeps looking at the subject.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "target": {
+     "default": null,
+     "about": "id (or list of ids, or a point) to frame; default = the subjects"
+    },
+    "lens": {
+     "default": 50.0,
+     "about": "focal length in mm (36 mm sensor): 24 wide, 50 normal, 85 portrait"
+    },
+    "fill": {
+     "default": 0.62,
+     "about": "how much of the frame the subject takes, 0.1 to 1"
+    },
+    "az": {
+     "default": 20.0,
+     "about": "camera angle around the subject, degrees; 0 = front, 90 = from the right"
+    },
+    "el": {
+     "default": 4.0,
+     "about": "start height angle"
+    },
+    "fstop": {
+     "default": 0.0,
+     "about": "aperture for depth of field; 0 = everything sharp, 1.4 = very soft background"
+    },
+    "end_el": {
+     "default": 38.0,
+     "about": "end height angle"
+    },
+    "swing": {
+     "default": 18.0,
+     "about": "degrees it also moves sideways"
+    }
+   }
+  },
+  {
+   "kind": "camera/dolly-in",
+   "family": "camera",
+   "about": "A slow push towards the subject. The oldest way to say: this matters.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "target": {
+     "default": null,
+     "about": "id (or list of ids, or a point) to frame; default = the subjects"
+    },
+    "lens": {
+     "default": 50.0,
+     "about": "focal length in mm (36 mm sensor): 24 wide, 50 normal, 85 portrait"
+    },
+    "fill": {
+     "default": 0.72,
+     "about": "subject size at the end"
+    },
+    "az": {
+     "default": 20.0,
+     "about": "camera angle around the subject, degrees; 0 = front, 90 = from the right"
+    },
+    "el": {
+     "default": 12.0,
+     "about": "camera height angle, degrees; 0 = level, 90 = top down"
+    },
+    "fstop": {
+     "default": 0.0,
+     "about": "aperture for depth of field; 0 = everything sharp, 1.4 = very soft background"
+    },
+    "start_fill": {
+     "default": 0.38,
+     "about": "subject size at the start"
+    }
+   }
+  },
+  {
+   "kind": "camera/dolly-zoom",
+   "family": "camera",
+   "about": "The camera pulls back while the lens zooms in, so the subject stays the same size and the room stretches behind it.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "target": {
+     "default": null,
+     "about": "id (or list of ids, or a point) to frame; default = the subjects"
+    },
+    "lens": {
+     "default": 24.0,
+     "about": "lens at the start"
+    },
+    "fill": {
+     "default": 0.5,
+     "about": "subject size (stays the same)"
+    },
+    "az": {
+     "default": 20.0,
+     "about": "camera angle around the subject, degrees; 0 = front, 90 = from the right"
+    },
+    "el": {
+     "default": 12.0,
+     "about": "camera height angle, degrees; 0 = level, 90 = top down"
+    },
+    "fstop": {
+     "default": 0.0,
+     "about": "aperture for depth of field; 0 = everything sharp, 1.4 = very soft background"
+    },
+    "end_lens": {
+     "default": 85.0,
+     "about": "lens at the end"
+    }
+   }
+  },
+  {
+   "kind": "camera/handheld",
+   "family": "camera",
+   "about": "A wide lens walking forward with a little human shake, like a small action camera.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "target": {
+     "default": null,
+     "about": "id (or list of ids, or a point) to frame; default = the subjects"
+    },
+    "lens": {
+     "default": 20.0,
+     "about": "wide lens"
+    },
+    "fill": {
+     "default": 0.55,
+     "about": "subject size at the end"
+    },
+    "az": {
+     "default": 20.0,
+     "about": "camera angle around the subject, degrees; 0 = front, 90 = from the right"
+    },
+    "el": {
+     "default": 6.0,
+     "about": "height angle"
+    },
+    "fstop": {
+     "default": 0.0,
+     "about": "aperture for depth of field; 0 = everything sharp, 1.4 = very soft background"
+    },
+    "start_fill": {
+     "default": 0.3,
+     "about": "subject size at the start"
+    },
+    "shake": {
+     "default": 0.35,
+     "about": "0 = tripod, 1 = strong; keep it low"
+    }
+   }
+  },
+  {
+   "kind": "camera/orbit",
+   "family": "camera",
+   "about": "The camera swings around the subject by some degrees, easing in and out.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "target": {
+     "default": null,
+     "about": "id (or list of ids, or a point) to frame; default = the subjects"
+    },
+    "lens": {
+     "default": 50.0,
+     "about": "focal length in mm (36 mm sensor): 24 wide, 50 normal, 85 portrait"
+    },
+    "fill": {
+     "default": 0.62,
+     "about": "how much of the frame the subject takes, 0.1 to 1"
+    },
+    "az": {
+     "default": -35.0,
+     "about": "start angle"
+    },
+    "el": {
+     "default": 12.0,
+     "about": "camera height angle, degrees; 0 = level, 90 = top down"
+    },
+    "fstop": {
+     "default": 0.0,
+     "about": "aperture for depth of field; 0 = everything sharp, 1.4 = very soft background"
+    },
+    "degrees": {
+     "default": 70.0,
+     "about": "how far it swings; negative = the other way"
+    }
+   }
+  },
+  {
+   "kind": "camera/rack-focus",
+   "family": "camera",
+   "about": "Focus pulls from one object to another while the camera stays still.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "target": {
+     "default": null,
+     "about": "id (or list of ids, or a point) to frame; default = the subjects"
+    },
+    "lens": {
+     "default": 85.0,
+     "about": "long lenses blur more"
+    },
+    "fill": {
+     "default": 0.62,
+     "about": "how much of the frame the subject takes, 0.1 to 1"
+    },
+    "az": {
+     "default": 20.0,
+     "about": "camera angle around the subject, degrees; 0 = front, 90 = from the right"
+    },
+    "el": {
+     "default": 12.0,
+     "about": "camera height angle, degrees; 0 = level, 90 = top down"
+    },
+    "fstop": {
+     "default": 1.4,
+     "about": "lower = stronger blur"
+    },
+    "focus_from": {
+     "default": "",
+     "about": "id that is sharp at the start"
+    },
+    "focus_to": {
+     "default": "",
+     "about": "id that is sharp at the end"
+    },
+    "at": {
+     "default": "35%",
+     "about": "when the pull starts (seconds or %)"
+    },
+    "dur": {
+     "default": 1.0,
+     "about": "seconds the pull takes"
+    }
+   }
+  },
+  {
+   "kind": "camera/slide-macro",
+   "family": "camera",
+   "about": "A close, low sideways slide with a soft background: the product-film detail shot.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "target": {
+     "default": null,
+     "about": "id (or list of ids, or a point) to frame; default = the subjects"
+    },
+    "lens": {
+     "default": 90.0,
+     "about": "macro-like long lens"
+    },
+    "fill": {
+     "default": 1.25,
+     "about": "over 1 = closer than the whole object"
+    },
+    "az": {
+     "default": 0.0,
+     "about": "angle"
+    },
+    "el": {
+     "default": 8.0,
+     "about": "height angle"
+    },
+    "fstop": {
+     "default": 2.0,
+     "about": "soft background"
+    },
+    "travel": {
+     "default": 0.6,
+     "about": "slide length as a fraction of the subject width"
+    }
+   }
+  },
+  {
+   "kind": "camera/still",
+   "family": "camera",
+   "about": "A camera that does not move, framed on the subject.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "target": {
+     "default": null,
+     "about": "id (or list of ids, or a point) to frame; default = the subjects"
+    },
+    "lens": {
+     "default": 50.0,
+     "about": "focal length in mm (36 mm sensor): 24 wide, 50 normal, 85 portrait"
+    },
+    "fill": {
+     "default": 0.62,
+     "about": "how much of the frame the subject takes, 0.1 to 1"
+    },
+    "az": {
+     "default": 20.0,
+     "about": "camera angle around the subject, degrees; 0 = front, 90 = from the right"
+    },
+    "el": {
+     "default": 12.0,
+     "about": "camera height angle, degrees; 0 = level, 90 = top down"
+    },
+    "fstop": {
+     "default": 0.0,
+     "about": "aperture for depth of field; 0 = everything sharp, 1.4 = very soft background"
+    }
+   }
+  },
+  {
+   "kind": "camera/turntable",
+   "family": "camera",
+   "about": "The subject turns once in front of a fixed camera and ends where it began, so the clip loops.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "target": {
+     "default": null,
+     "about": "id (or list of ids, or a point) to frame; default = the subjects"
+    },
+    "lens": {
+     "default": 50.0,
+     "about": "focal length in mm (36 mm sensor): 24 wide, 50 normal, 85 portrait"
+    },
+    "fill": {
+     "default": 0.62,
+     "about": "how much of the frame the subject takes, 0.1 to 1"
+    },
+    "az": {
+     "default": 20.0,
+     "about": "camera angle around the subject, degrees; 0 = front, 90 = from the right"
+    },
+    "el": {
+     "default": 12.0,
+     "about": "camera height angle, degrees; 0 = level, 90 = top down"
+    },
+    "fstop": {
+     "default": 0.0,
+     "about": "aperture for depth of field; 0 = everything sharp, 1.4 = very soft background"
+    },
+    "turns": {
+     "default": 1.0,
+     "about": "full turns over the shot"
+    },
+    "spin": {
+     "default": "subject",
+     "about": "subject = the object turns, camera = the camera circles it"
+    }
+   }
+  },
+  {
+   "kind": "geo/city-blocks",
+   "family": "geo",
+   "about": "A miniature city: a grid of towers with random heights, tallest in the middle, a few picked out in an accent colour.",
+   "wraps": "Geometry Nodes: Grid + Random Value + Instance on Points",
+   "params": {
+    "count": {
+     "default": 22,
+     "about": "blocks per side"
+    },
+    "size": {
+     "default": 5.0,
+     "about": "side length in metres"
+    },
+    "height": {
+     "default": 1.5,
+     "about": "tallest tower in metres"
+    },
+    "seed": {
+     "default": 11,
+     "about": "change it for another skyline"
+    },
+    "color": {
+     "default": "#0D0D0F",
+     "about": "tower colour"
+    },
+    "accent": {
+     "default": "#D6892A",
+     "about": "colour of a few towers"
+    },
+    "accent_share": {
+     "default": 0.07,
+     "about": "share of accent towers, 0 to 1"
+    },
+    "street": {
+     "default": 0.3,
+     "about": "street width as a share of one block"
+    },
+    "subject": {
+     "default": true,
+     "about": "the camera frames it"
+    }
+   }
+  },
+  {
+   "kind": "geo/curve-pipes",
+   "family": "geo",
+   "about": "Cables or pipes that grow along smooth paths, as if the scene were wiring itself up.",
+   "wraps": "Geometry Nodes: Trim Curve + Curve to Mesh",
+   "params": {
+    "count": {
+     "default": 9,
+     "about": "number of pipes"
+    },
+    "length": {
+     "default": 3.0,
+     "about": "how far they run in metres"
+    },
+    "spread": {
+     "default": 1.2,
+     "about": "how far apart they wander"
+    },
+    "radius": {
+     "default": 0.022,
+     "about": "pipe thickness in metres"
+    },
+    "grow": {
+     "default": 1.6,
+     "about": "seconds until fully grown; 0 = already there"
+    },
+    "seed": {
+     "default": 5,
+     "about": "change it for other paths"
+    },
+    "color": {
+     "default": "#0C0C0D",
+     "about": "pipe colour"
+    },
+    "accent": {
+     "default": "#D6892A",
+     "about": "colour of every third pipe"
+    },
+    "subject": {
+     "default": true,
+     "about": "the camera frames it"
+    }
+   }
+  },
+  {
+   "kind": "geo/grid-wave",
+   "family": "geo",
+   "about": "A field of blocks whose heights ripple outward from the centre like a pulse through data.",
+   "wraps": "Geometry Nodes: Grid + Instance on Points + Scene Time",
+   "params": {
+    "count": {
+     "default": 28,
+     "about": "blocks per side"
+    },
+    "size": {
+     "default": 3.6,
+     "about": "side length of the field in metres"
+    },
+    "height": {
+     "default": 0.5,
+     "about": "tallest block in metres"
+    },
+    "speed": {
+     "default": 2.4,
+     "about": "ripple speed"
+    },
+    "rings": {
+     "default": 2.2,
+     "about": "how many ripples fit across the field"
+    },
+    "color": {
+     "default": "#0E0E10",
+     "about": "block colour"
+    },
+    "accent": {
+     "default": "#D6892A",
+     "about": "colour of the tallest blocks"
+    },
+    "gap": {
+     "default": 0.18,
+     "about": "space between blocks, 0 to 0.9"
+    },
+    "subject": {
+     "default": true,
+     "about": "the camera frames it"
+    }
+   }
+  },
+  {
+   "kind": "geo/ring-array",
+   "family": "geo",
+   "about": "Copies of one object arranged in a ring that slowly turns, like a carousel or a dial of products.",
+   "wraps": "Geometry Nodes: Mesh Circle + Instance on Points",
+   "params": {
+    "instance": {
+     "default": null,
+     "about": "id of the object to copy; default = a built-in shape"
+    },
+    "shape": {
+     "default": "monolith",
+     "about": "built-in shape when `instance` is empty"
+    },
+    "size": {
+     "default": 0.5,
+     "about": "size of the built-in shape"
+    },
+    "count": {
+     "default": 12,
+     "about": "copies"
+    },
+    "radius": {
+     "default": 1.4,
+     "about": "ring radius in metres"
+    },
+    "turns": {
+     "default": 0.25,
+     "about": "turns over the shot; 0 = still"
+    },
+    "color": {
+     "default": "#D6892A",
+     "about": "colour of the built-in shape"
+    },
+    "face_center": {
+     "default": true,
+     "about": "each copy turns to face the middle"
+    },
+    "subject": {
+     "default": true,
+     "about": "the camera frames it"
+    }
+   }
+  },
+  {
+   "kind": "geo/scatter",
+   "family": "geo",
+   "about": "Scatter many copies of one object over a surface, each with its own size and turn.",
+   "wraps": "Geometry Nodes: Distribute Points on Faces + Instance on Points",
+   "params": {
+    "on": {
+     "default": null,
+     "about": "id of the surface to scatter on; default = a new round ground of `radius`"
+    },
+    "radius": {
+     "default": 2.5,
+     "about": "ground radius when `on` is empty"
+    },
+    "instance": {
+     "default": null,
+     "about": "id of the object to copy; default = a small built-in shape"
+    },
+    "shape": {
+     "default": "ico",
+     "about": "built-in shape when `instance` is empty"
+    },
+    "size": {
+     "default": 0.12,
+     "about": "size of the built-in shape in metres"
+    },
+    "density": {
+     "default": 40.0,
+     "about": "copies per square metre before spacing"
+    },
+    "spacing": {
+     "default": 0.14,
+     "about": "smallest distance between copies"
+    },
+    "scale": {
+     "default": [
+      0.5,
+      1.4
+     ],
+     "about": "random size range"
+    },
+    "seed": {
+     "default": 3,
+     "about": "change it for a different layout"
+    },
+    "color": {
+     "default": "#D6892A",
+     "about": "colour of the copies (built-in shape)"
+    },
+    "ground_color": {
+     "default": "#0A0A0B",
+     "about": "colour of the new ground"
+    },
+    "subject": {
+     "default": true,
+     "about": "the camera frames it"
+    }
+   }
+  },
+  {
+   "kind": "geo/terrain",
+   "family": "geo",
+   "about": "A landscape pushed up from a flat grid by noise: hills, ridges, a horizon.",
+   "wraps": "Geometry Nodes: Grid + Noise Texture + Set Position",
+   "params": {
+    "size": {
+     "default": 8.0,
+     "about": "side length in metres"
+    },
+    "height": {
+     "default": 0.9,
+     "about": "tallest hill in metres"
+    },
+    "scale": {
+     "default": 0.55,
+     "about": "feature size; higher = more, smaller hills"
+    },
+    "detail": {
+     "default": 8.0,
+     "about": "fine detail"
+    },
+    "seed": {
+     "default": 0.0,
+     "about": "moves the noise to another place"
+    },
+    "low": {
+     "default": "#0A0A0B",
+     "about": "valley colour"
+    },
+    "high": {
+     "default": "#D6892A",
+     "about": "ridge colour"
+    },
+    "resolution": {
+     "default": 260,
+     "about": "grid points per side"
+    },
+    "subject": {
+     "default": true,
+     "about": "the camera frames it"
+    }
+   }
+  },
+  {
+   "kind": "geo/voxelize",
+   "family": "geo",
+   "about": "Rebuild any object out of small cubes that pop in from the ground up: the object as data.",
+   "wraps": "Python inside-test (BVH) + Geometry Nodes: Instance on Points + Scene Time",
+   "params": {
+    "target": {
+     "default": null,
+     "about": "id of the object to rebuild (it is hidden afterwards)"
+    },
+    "voxel": {
+     "default": 0.05,
+     "about": "cube size in metres; smaller = more cubes"
+    },
+    "build": {
+     "default": 1.6,
+     "about": "seconds the build takes; 0 = already built"
+    },
+    "gap": {
+     "default": 0.1,
+     "about": "space between cubes, 0 to 0.9"
+    },
+    "color": {
+     "default": "#D6892A",
+     "about": "cube colour"
+    },
+    "keep": {
+     "default": false,
+     "about": "keep the original object visible too"
+    }
+   }
+  },
+  {
+   "kind": "light/gobo",
+   "family": "light",
+   "about": "A spotlight shining through slats, so striped window-blind shadows fall across the subject and the wall.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "target": {
+     "default": null,
+     "about": "id to light"
+    },
+    "power": {
+     "default": 1.0,
+     "about": "brightness multiplier"
+    },
+    "color": {
+     "default": "#FFD9A8",
+     "about": "light colour"
+    },
+    "slats": {
+     "default": 9,
+     "about": "number of slats"
+    },
+    "angle": {
+     "default": 18.0,
+     "about": "tilt of the stripes in degrees"
+    },
+    "side": {
+     "default": "left",
+     "about": "left or right"
+    }
+   }
+  },
+  {
+   "kind": "light/hdri",
+   "family": "light",
+   "about": "Light the scene with a 360° photo (HDRI). Reflections become a real place.",
+   "wraps": "Cycles environment texture · Poly Haven HDRIs (CC0)",
+   "params": {
+    "file": {
+     "default": "",
+     "about": "path to a .hdr or .exr file (CC0 ones: Poly Haven)"
+    },
+    "strength": {
+     "default": 1.0,
+     "about": "brightness"
+    },
+    "rotate": {
+     "default": 0.0,
+     "about": "turn the photo, degrees"
+    },
+    "visible": {
+     "default": false,
+     "about": "show the photo as the background; false keeps the background colour"
+    },
+    "background": {
+     "default": "#050506",
+     "about": "background colour when the photo is hidden"
+    }
+   }
+  },
+  {
+   "kind": "light/rim-gold",
+   "family": "light",
+   "about": "A dark scene cut out by two edge lights from behind, one gold and one cool white, with a whisper of fill.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "target": {
+     "default": null,
+     "about": "id to light"
+    },
+    "power": {
+     "default": 1.0,
+     "about": "brightness multiplier"
+    },
+    "gold": {
+     "default": "#F2B45A",
+     "about": "warm rim colour"
+    },
+    "cool": {
+     "default": "#CFE0FF",
+     "about": "cool rim colour"
+    },
+    "fill": {
+     "default": 0.05,
+     "about": "front fill relative to the rims"
+    }
+   }
+  },
+  {
+   "kind": "light/softbox-top",
+   "family": "light",
+   "about": "One big soft light overhead plus white cards on both sides: the clean product-photo look.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "target": {
+     "default": null,
+     "about": "id to light"
+    },
+    "power": {
+     "default": 1.0,
+     "about": "brightness multiplier"
+    },
+    "color": {
+     "default": "#FFFFFF",
+     "about": "light colour"
+    },
+    "cards": {
+     "default": true,
+     "about": "white bounce cards left and right"
+    }
+   }
+  },
+  {
+   "kind": "light/sun-sky",
+   "family": "light",
+   "about": "A real sky with a sun you place by height and compass angle. Low sun = golden hour.",
+   "wraps": "Cycles sky texture",
+   "params": {
+    "elevation": {
+     "default": 7.0,
+     "about": "sun height in degrees; 4 to 8 = golden hour, 40+ = midday"
+    },
+    "azimuth": {
+     "default": 205.0,
+     "about": "compass angle of the sun in degrees"
+    },
+    "strength": {
+     "default": 0.35,
+     "about": "sky brightness"
+    },
+    "sun_power": {
+     "default": 3.0,
+     "about": "extra sun lamp strength for crisp shadows; 0 = sky only"
+    }
+   }
+  },
+  {
+   "kind": "light/three-point",
+   "family": "light",
+   "about": "Key, fill and rim: the standard rig that makes any object read clearly.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "target": {
+     "default": null,
+     "about": "id to light (default: the subjects)"
+    },
+    "power": {
+     "default": 1.0,
+     "about": "overall brightness multiplier"
+    },
+    "key_side": {
+     "default": "left",
+     "about": "left or right"
+    },
+    "key_color": {
+     "default": "#FFF1DE",
+     "about": "key light colour"
+    },
+    "rim_color": {
+     "default": "#FFFFFF",
+     "about": "rim light colour"
+    },
+    "fill": {
+     "default": 0.25,
+     "about": "fill brightness relative to the key"
+    }
+   }
+  },
+  {
+   "kind": "light/window-strips",
+   "family": "light",
+   "about": "Tall thin strip lights that draw long clean reflections down glossy and metal surfaces.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "target": {
+     "default": null,
+     "about": "id to light"
+    },
+    "power": {
+     "default": 1.0,
+     "about": "brightness multiplier"
+    },
+    "count": {
+     "default": 3,
+     "about": "how many strips"
+    },
+    "color": {
+     "default": "#FFFFFF",
+     "about": "strip colour"
+    },
+    "side": {
+     "default": "both",
+     "about": "left, right or both"
+    },
+    "visible": {
+     "default": false,
+     "about": "strips show up in the camera"
+    }
+   }
+  },
+  {
+   "kind": "look/color",
+   "family": "look",
+   "about": "How scene light becomes screen colour. AgX is the safe default; Filmic with high contrast keeps skies from washing out; Standard is flat and exact.",
+   "wraps": "Blender colour management (OpenColorIO)",
+   "params": {
+    "view": {
+     "default": "AgX",
+     "about": "AgX, Filmic or Standard"
+    },
+    "look": {
+     "default": "Medium High Contrast",
+     "about": "contrast preset: None, Medium Contrast, Medium High Contrast, High Contrast, Very High Contrast, Punchy"
+    },
+    "exposure": {
+     "default": 0.0,
+     "about": "brighter or darker in stops; +1 = twice as bright"
+    },
+    "gamma": {
+     "default": 1.0,
+     "about": "midtone lift; leave at 1 unless you know why"
+    }
+   }
+  },
+  {
+   "kind": "look/depth-of-field",
+   "family": "look",
+   "about": "Real lens blur: one thing sharp, the rest soft. Works on the camera the shot already has.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "focus": {
+     "default": null,
+     "about": "id of the object to keep sharp; default = what the camera looks at"
+    },
+    "fstop": {
+     "default": 1.8,
+     "about": "lower = more blur; 1.4 very soft, 8 almost all sharp"
+    },
+    "blades": {
+     "default": 0,
+     "about": "aperture blades for the shape of blurred lights; 0 = round"
+    }
+   }
+  },
+  {
+   "kind": "look/haze",
+   "family": "look",
+   "about": "Thin air that light can be seen in: beams from a spotlight, depth in a big room.",
+   "wraps": "Cycles volume scattering",
+   "params": {
+    "density": {
+     "default": 0.06,
+     "about": "0.02 faint, 0.15 thick"
+    },
+    "color": {
+     "default": "#FFFFFF",
+     "about": "haze colour"
+    },
+    "size": {
+     "default": 14.0,
+     "about": "side of the box of air in metres"
+    },
+    "forward": {
+     "default": 0.55,
+     "about": "how strongly light scatters forward, 0 to 0.9; higher = brighter beams towards the camera"
+    }
+   }
+  },
+  {
+   "kind": "look/motion-blur",
+   "family": "look",
+   "about": "Fast things smear the way a real shutter records them.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "shutter": {
+     "default": 0.5,
+     "about": "0.5 = the film standard (180°); higher = more smear"
+    }
+   }
+  },
+  {
+   "kind": "material/brushed-gold",
+   "family": "material",
+   "about": "Deep orange gold with fine brushing lines: the CONNECT AI LAB brand metal.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "to": {
+     "default": null,
+     "about": "id or list of ids to paint"
+    },
+    "color": {
+     "default": "#D6892A",
+     "about": "gold colour"
+    },
+    "roughness": {
+     "default": 0.26,
+     "about": "0.1 polished, 0.5 satin"
+    },
+    "brush": {
+     "default": 0.5,
+     "about": "strength of the brushing lines, 0 = polished"
+    }
+   }
+  },
+  {
+   "kind": "material/car-paint",
+   "family": "material",
+   "about": "Metallic paint under a thick clear coat, with tiny flakes that sparkle as the light moves.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "to": {
+     "default": null,
+     "about": "id or list of ids to paint"
+    },
+    "color": {
+     "default": "#7A1410",
+     "about": "paint colour"
+    },
+    "flakes": {
+     "default": 0.5,
+     "about": "flake strength"
+    },
+    "roughness": {
+     "default": 0.35,
+     "about": "base roughness under the coat"
+    }
+   }
+  },
+  {
+   "kind": "material/ceramic",
+   "family": "material",
+   "about": "Glazed ivory ceramic: soft body colour under a hard shiny glaze.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "to": {
+     "default": null,
+     "about": "id or list of ids to paint"
+    },
+    "color": {
+     "default": "#EBE2D2",
+     "about": "glaze colour"
+    },
+    "roughness": {
+     "default": 0.5,
+     "about": "body roughness"
+    }
+   }
+  },
+  {
+   "kind": "material/clay",
+   "family": "material",
+   "about": "Plain matte clay for checking shape and light before any colour goes on.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "to": {
+     "default": null,
+     "about": "id or list of ids to paint"
+    },
+    "color": {
+     "default": "#B8B2A8",
+     "about": "clay colour"
+    }
+   }
+  },
+  {
+   "kind": "material/concrete",
+   "family": "material",
+   "about": "Cast concrete: grey, a little uneven, with small pits.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "to": {
+     "default": null,
+     "about": "id or list of ids to paint"
+    },
+    "color": {
+     "default": "#5E5C58",
+     "about": "colour"
+    },
+    "scale": {
+     "default": 6.0,
+     "about": "grain size; higher = finer"
+    },
+    "bump": {
+     "default": 0.5,
+     "about": "depth of the surface relief"
+    }
+   }
+  },
+  {
+   "kind": "material/glass",
+   "family": "material",
+   "about": "Clear or tinted glass with real refraction.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "to": {
+     "default": null,
+     "about": "id or list of ids to paint"
+    },
+    "color": {
+     "default": "#FFFFFF",
+     "about": "tint"
+    },
+    "roughness": {
+     "default": 0.0,
+     "about": "0 clear, 0.3 frosted"
+    },
+    "ior": {
+     "default": 1.45,
+     "about": "bending strength; glass 1.45, water 1.33, diamond 2.4"
+    }
+   }
+  },
+  {
+   "kind": "material/hologram-wire",
+   "family": "material",
+   "about": "The object turns into its own wireframe: thin lit edges, see-through faces. The real-to-data look.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "to": {
+     "default": null,
+     "about": "id or list of ids to paint"
+    },
+    "color": {
+     "default": "#F2B45A",
+     "about": "line colour"
+    },
+    "glow": {
+     "default": 4.0,
+     "about": "line brightness"
+    },
+    "thickness": {
+     "default": 0.004,
+     "about": "line width in metres"
+    },
+    "face": {
+     "default": 0.04,
+     "about": "how much of the faces stays visible, 0 to 1"
+    }
+   }
+  },
+  {
+   "kind": "material/marble",
+   "family": "material",
+   "about": "Marble drawn by noise: a base stone colour with veins running through the whole block.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "to": {
+     "default": null,
+     "about": "id or list of ids to paint"
+    },
+    "color": {
+     "default": "#0C0C0E",
+     "about": "stone colour"
+    },
+    "vein": {
+     "default": "#F2B45A",
+     "about": "vein colour"
+    },
+    "scale": {
+     "default": 2.2,
+     "about": "vein size; higher = finer"
+    },
+    "roughness": {
+     "default": 0.14,
+     "about": "polish"
+    }
+   }
+  },
+  {
+   "kind": "material/pbr-textures",
+   "family": "material",
+   "about": "A photo-scanned surface from a folder of texture maps (colour, roughness, normal).",
+   "wraps": "Principled BSDF + image textures · Poly Haven / ambientCG texture sets (CC0)",
+   "params": {
+    "to": {
+     "default": null,
+     "about": "id or list of ids to paint"
+    },
+    "folder": {
+     "default": "",
+     "about": "folder with the maps of one material (CC0 ones: Poly Haven, ambientCG)"
+    },
+    "scale": {
+     "default": 1.0,
+     "about": "tiling; 2 = twice as many repeats"
+    },
+    "bump": {
+     "default": 1.0,
+     "about": "normal map strength"
+    }
+   }
+  },
+  {
+   "kind": "material/satin-black",
+   "family": "material",
+   "about": "Soft black with a clear coat: reads as expensive plastic or lacquer, never as a hole in the picture.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "to": {
+     "default": null,
+     "about": "id or list of ids to paint"
+    },
+    "color": {
+     "default": "#070708",
+     "about": "base colour"
+    },
+    "roughness": {
+     "default": 0.42,
+     "about": "base roughness"
+    },
+    "coat": {
+     "default": 0.6,
+     "about": "clear coat amount"
+    }
+   }
+  },
+  {
+   "kind": "object/primitive",
+   "family": "object",
+   "about": "A clean basic shape to light and shoot: sphere, cube, monolith, torus, knot and more.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "shape": {
+     "default": "knot",
+     "about": "sphere, ico, cube, rounded-cube, monolith, cylinder, cone, torus, knot, monkey, plane"
+    },
+    "size": {
+     "default": 1.0,
+     "about": "largest side in metres"
+    },
+    "at": {
+     "default": [
+      0,
+      0,
+      0
+     ],
+     "about": "position; z = 0 puts it on the floor unless float is set"
+    },
+    "float": {
+     "default": 0.0,
+     "about": "metres above the floor"
+    },
+    "rotate": {
+     "default": [
+      0,
+      0,
+      0
+     ],
+     "about": "degrees"
+    },
+    "detail": {
+     "default": 2,
+     "about": "smoothing levels for the monkey head; 0 = the raw low-poly head"
+    },
+    "subject": {
+     "default": true,
+     "about": "the camera frames it and the checks watch it"
+    }
+   }
+  },
+  {
+   "kind": "object/product-bottle",
+   "family": "object",
+   "about": "A product bottle turned on a lathe from a profile curve: glass or metal body, separate cap, label band.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "height": {
+     "default": 0.24,
+     "about": "metres"
+    },
+    "body": {
+     "default": "#0B0B0C",
+     "about": "body colour"
+    },
+    "cap": {
+     "default": "#D6892A",
+     "about": "cap colour (metal)"
+    },
+    "label": {
+     "default": "CONNECT AI LAB",
+     "about": "text on the label band; empty = no label"
+    },
+    "label_color": {
+     "default": "#EBE2D2",
+     "about": "label text colour"
+    },
+    "at": {
+     "default": [
+      0,
+      0,
+      0
+     ],
+     "about": "position on the floor"
+    },
+    "subject": {
+     "default": true,
+     "about": "the camera frames it"
+    }
+   }
+  },
+  {
+   "kind": "object/shader-ball",
+   "family": "object",
+   "about": "The classic material test object: a ball on a small base with a cut ring, so reflections and edges both show.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "size": {
+     "default": 1.0,
+     "about": "height in metres"
+    },
+    "at": {
+     "default": [
+      0,
+      0,
+      0
+     ],
+     "about": "position on the floor"
+    },
+    "subject": {
+     "default": true,
+     "about": "the camera frames it"
+    }
+   }
+  },
+  {
+   "kind": "physics/cloth-drape",
+   "family": "physics",
+   "about": "A sheet of cloth falls over the subject and settles on it, showing the shape underneath. The classic product unveil, in reverse.",
+   "wraps": "Blender cloth simulation, baked",
+   "params": {
+    "over": {
+     "default": null,
+     "about": "id (or list) of what the cloth lands on"
+    },
+    "size": {
+     "default": 2.4,
+     "about": "cloth side length in metres"
+    },
+    "height": {
+     "default": 0.35,
+     "about": "how far above the subject it starts, in metres"
+    },
+    "color": {
+     "default": "#D6892A",
+     "about": "cloth colour"
+    },
+    "sheen": {
+     "default": 0.8,
+     "about": "velvet-like sheen, 0 to 1"
+    },
+    "resolution": {
+     "default": 70,
+     "about": "cloth grid; higher = finer folds, slower"
+    },
+    "stiffness": {
+     "default": 1.0,
+     "about": "1 = cotton, 0.3 = silk, 3 = canvas"
+    },
+    "subject": {
+     "default": true,
+     "about": "the camera frames it"
+    }
+   }
+  },
+  {
+   "kind": "physics/dominoes",
+   "family": "physics",
+   "about": "A line of dominoes along a curve; the first one tips and the wave runs to the end.",
+   "wraps": "Blender rigid body simulation (Bullet), baked to keyframes",
+   "params": {
+    "count": {
+     "default": 34,
+     "about": "number of dominoes"
+    },
+    "size": {
+     "default": [
+      0.24,
+      0.05,
+      0.5
+     ],
+     "about": "width, thickness, height of one domino in metres"
+    },
+    "gap": {
+     "default": 0.26,
+     "about": "distance between dominoes in metres"
+    },
+    "curve": {
+     "default": 1.0,
+     "about": "0 = straight line, 1 = an S-bend, 2 = tighter"
+    },
+    "colors": {
+     "default": [
+      "#0B0B0C",
+      "#D6892A"
+     ],
+     "about": "domino colours, used in turn"
+    },
+    "start": {
+     "default": 0.3,
+     "about": "seconds before the first one tips"
+    },
+    "subject": {
+     "default": true,
+     "about": "the camera frames it"
+    }
+   }
+  },
+  {
+   "kind": "physics/rigid-drop",
+   "family": "physics",
+   "about": "Pieces fall from above, hit the floor and each other, and come to rest. Use shapes, or drop the letters of a word.",
+   "wraps": "Blender rigid body simulation (Bullet), baked to keyframes",
+   "params": {
+    "letters": {
+     "default": "",
+     "about": "a word to drop letter by letter; empty = drop shapes"
+    },
+    "count": {
+     "default": 40,
+     "about": "number of shapes (when letters is empty)"
+    },
+    "shapes": {
+     "default": [
+      "rounded-cube",
+      "sphere",
+      "torus"
+     ],
+     "about": "which shapes to mix"
+    },
+    "size": {
+     "default": 0.22,
+     "about": "piece size (or letter height) in metres"
+    },
+    "height": {
+     "default": 2.2,
+     "about": "drop height in metres"
+    },
+    "spread": {
+     "default": 0.7,
+     "about": "how wide the pieces start"
+    },
+    "onto": {
+     "default": null,
+     "about": "id (or list) of objects the pieces land on, besides the floor"
+    },
+    "seed": {
+     "default": 7,
+     "about": "change it for another fall"
+    },
+    "colors": {
+     "default": [
+      "#D6892A",
+      "#0B0B0C",
+      "#EBE2D2"
+     ],
+     "about": "piece colours, used in turn"
+    },
+    "font": {
+     "default": null,
+     "about": "font file for letters"
+    },
+    "bounce": {
+     "default": 0.15,
+     "about": "0 = dead, 0.8 = rubber"
+    },
+    "subject": {
+     "default": true,
+     "about": "the camera frames where the pieces end up"
+    }
+   }
+  },
+  {
+   "kind": "plate/camera",
+   "family": "plate",
+   "about": "A camera that matches the one that shot your video: same lens, same tilt, same focus. Everything rendered through it lines up with the footage.",
+   "wraps": "Blender camera · pinhole camera model",
+   "params": {
+    "lens": {
+     "default": 50.0,
+     "about": "focal length of the real lens in mm (full-frame equivalent)"
+    },
+    "sensor": {
+     "default": 36.0,
+     "about": "sensor width in mm; 36 = full frame"
+    },
+    "tilt": {
+     "default": 0.0,
+     "about": "how many degrees the real camera looked down (negative = up)"
+    },
+    "roll": {
+     "default": 0.0,
+     "about": "degrees the horizon is tilted"
+    },
+    "focus": {
+     "default": 1.5,
+     "about": "distance from the lens to what is sharp in the video (usually you), in metres"
+    },
+    "fstop": {
+     "default": 0.0,
+     "about": "the real aperture; 0 = no lens blur. With it, 3D things far behind you blur like the real room"
+    },
+    "height": {
+     "default": 1.2,
+     "about": "how high the real camera stood above the floor in metres (for floor shadows)"
+    }
+   }
+  },
+  {
+   "kind": "plate/place",
+   "family": "plate",
+   "about": "Put an object where you point in the video: a pixel and a distance from the lens. Size it in real metres.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "what": {
+     "default": null,
+     "about": "id of the object to place"
+    },
+    "px": {
+     "default": [
+      960,
+      540
+     ],
+     "about": "pixel in the video (x from the left, y from the top) where its centre goes"
+    },
+    "depth": {
+     "default": 2.0,
+     "about": "distance from the lens in metres. Your own distance is plate/camera focus; larger = behind you"
+    },
+    "height": {
+     "default": null,
+     "about": "make it this tall in metres; empty = keep its size"
+    },
+    "size": {
+     "default": null,
+     "about": "or: make its largest side this long in metres"
+    },
+    "rotate": {
+     "default": 0.0,
+     "about": "turn around the vertical axis, degrees; 0 = facing the camera"
+    },
+    "anchor": {
+     "default": "center",
+     "about": "center = the pixel is its middle, bottom = the pixel is where it stands"
+    },
+    "spin": {
+     "default": 0.0,
+     "about": "turns around the vertical axis over the shot; 0 = still"
+    },
+    "sway": {
+     "default": 0.0,
+     "about": "or: swing gently left and right by this many degrees"
+    }
+   }
+  },
+  {
+   "kind": "plate/room-light",
+   "family": "plate",
+   "about": "Light the 3D with your own room: one frame of the video becomes the surroundings, so reflections and colour belong to the place. Add the lamps you can see.",
+   "wraps": "Cycles environment lighting from a video frame (numpy)",
+   "params": {
+    "frame": {
+     "default": null,
+     "about": "path to one frame of the video (png or jpg); default = the first plate frame"
+    },
+    "strength": {
+     "default": 1.0,
+     "about": "brightness of the room light"
+    },
+    "lamps": {
+     "default": [],
+     "about": "real lights seen in the video: [{\"px\": [x, y], \"depth\": metres, \"color\": \"#FFB36B\", \"power\": watts, \"size\": metres}]"
+    },
+    "ambient": {
+     "default": 0.3,
+     "about": "how bright the unseen part of the room is, compared to the seen part"
+    }
+   }
+  },
+  {
+   "kind": "stage/gloss-floor",
+   "family": "stage",
+   "about": "A dark polished floor that mirrors the subject and fades into black.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "color": {
+     "default": "#060607",
+     "about": "floor colour"
+    },
+    "roughness": {
+     "default": 0.12,
+     "about": "0 = mirror, higher = softer reflection"
+    },
+    "size": {
+     "default": 60.0,
+     "about": "side length in metres"
+    },
+    "world": {
+     "default": "#050506",
+     "about": "background colour"
+    },
+    "catch_lights": {
+     "default": false,
+     "about": "false = a pure black mirror (lamps do not show in it); true = lamps and shadows show on the floor"
+    }
+   }
+  },
+  {
+   "kind": "stage/gradient-backdrop",
+   "family": "stage",
+   "about": "A tall curved wall behind the subject that glows from one colour to another.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "bottom": {
+     "default": "#3A1F08",
+     "about": "colour at the floor"
+    },
+    "top": {
+     "default": "#050506",
+     "about": "colour at the top"
+    },
+    "strength": {
+     "default": 1.0,
+     "about": "how bright it glows"
+    },
+    "distance": {
+     "default": 4.0,
+     "about": "metres behind the origin"
+    },
+    "width": {
+     "default": 16.0,
+     "about": "metres"
+    },
+    "height": {
+     "default": 8.0,
+     "about": "metres"
+    }
+   }
+  },
+  {
+   "kind": "stage/infinity-cove",
+   "family": "stage",
+   "about": "A seamless studio sweep: floor that curves up into a back wall, so there is no horizon line.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "color": {
+     "default": "#0B0B0D",
+     "about": "wall and floor colour"
+    },
+    "size": {
+     "default": 12.0,
+     "about": "width in metres"
+    },
+    "roughness": {
+     "default": 0.55,
+     "about": "0 = mirror, 1 = matte"
+    },
+    "world": {
+     "default": "#050506",
+     "about": "colour of everything outside the sweep"
+    }
+   }
+  },
+  {
+   "kind": "stage/pedestal",
+   "family": "stage",
+   "about": "A round or square plinth under the subject, with a bevelled edge.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "shape": {
+     "default": "round",
+     "about": "round or square"
+    },
+    "radius": {
+     "default": 0.6,
+     "about": "metres"
+    },
+    "height": {
+     "default": 0.18,
+     "about": "metres"
+    },
+    "color": {
+     "default": "#101012",
+     "about": "colour"
+    },
+    "roughness": {
+     "default": 0.35,
+     "about": "surface roughness"
+    },
+    "metal": {
+     "default": 0.0,
+     "about": "1 = metal"
+    },
+    "at": {
+     "default": [
+      0,
+      0,
+      0
+     ],
+     "about": "where its base centre sits"
+    }
+   }
+  },
+  {
+   "kind": "stage/shadow-catcher",
+   "family": "stage",
+   "about": "An invisible floor that only keeps the shadow, for renders that go on top of a photo or a video.",
+   "wraps": "Cycles shadow catcher",
+   "params": {
+    "size": {
+     "default": 20.0,
+     "about": "side length in metres"
+    },
+    "at": {
+     "default": [
+      0,
+      0,
+      0
+     ],
+     "about": "centre"
+    },
+    "normal": {
+     "default": "up",
+     "about": "up (floor) or a rotation in degrees [x,y,z] for a wall or a tilted desk"
+    }
+   }
+  },
+  {
+   "kind": "text/build-reveal",
+   "family": "text",
+   "about": "Letters rise out of the floor one after another until the word stands complete.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "text": {
+     "default": "CONNECT AI LAB",
+     "about": "the words"
+    },
+    "size": {
+     "default": 0.4,
+     "about": "letter height in metres"
+    },
+    "depth": {
+     "default": 0.08,
+     "about": "thickness in metres"
+    },
+    "tracking": {
+     "default": 1.08,
+     "about": "letter spacing; 1 = normal"
+    },
+    "font": {
+     "default": null,
+     "about": "path to a .ttf/.otf; default = the shot's font or Blender's built-in"
+    },
+    "at": {
+     "default": [
+      0,
+      0,
+      0
+     ],
+     "about": "position; letters stand on the floor at z = 0"
+    },
+    "subject": {
+     "default": true,
+     "about": "the camera frames it"
+    },
+    "stagger": {
+     "default": 0.07,
+     "about": "seconds between letters"
+    },
+    "rise": {
+     "default": 0.5,
+     "about": "seconds each letter takes"
+    },
+    "start": {
+     "default": 0.2,
+     "about": "seconds before the first letter"
+    }
+   }
+  },
+  {
+   "kind": "text/engraved",
+   "family": "text",
+   "about": "Words cut into a slab, like a nameplate or a stone sign. The cut can be filled with a second colour.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "text": {
+     "default": "CONNECT AI LAB",
+     "about": "the words"
+    },
+    "size": {
+     "default": 0.16,
+     "about": "letter height in metres"
+    },
+    "depth": {
+     "default": 0.08,
+     "about": "thickness in metres"
+    },
+    "tracking": {
+     "default": 1.08,
+     "about": "letter spacing; 1 = normal"
+    },
+    "font": {
+     "default": null,
+     "about": "path to a .ttf/.otf; default = the shot's font or Blender's built-in"
+    },
+    "at": {
+     "default": [
+      0,
+      0,
+      0
+     ],
+     "about": "position; letters stand on the floor at z = 0"
+    },
+    "subject": {
+     "default": true,
+     "about": "the camera frames it"
+    },
+    "slab": {
+     "default": [
+      1.9,
+      0.12,
+      0.55
+     ],
+     "about": "slab width, thickness, height in metres"
+    },
+    "slab_color": {
+     "default": "#0A0A0B",
+     "about": "slab colour"
+    },
+    "fill": {
+     "default": "#D6892A",
+     "about": "colour inside the letters; empty = same as the slab"
+    },
+    "cut": {
+     "default": 0.012,
+     "about": "how deep the letters go"
+    }
+   }
+  },
+  {
+   "kind": "text/extruded",
+   "family": "text",
+   "about": "Words as solid bevelled 3D letters standing on the floor.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "text": {
+     "default": "CONNECT AI LAB",
+     "about": "the words"
+    },
+    "size": {
+     "default": 0.4,
+     "about": "letter height in metres"
+    },
+    "depth": {
+     "default": 0.08,
+     "about": "thickness in metres"
+    },
+    "tracking": {
+     "default": 1.08,
+     "about": "letter spacing; 1 = normal"
+    },
+    "font": {
+     "default": null,
+     "about": "path to a .ttf/.otf; default = the shot's font or Blender's built-in"
+    },
+    "at": {
+     "default": [
+      0,
+      0,
+      0
+     ],
+     "about": "position; letters stand on the floor at z = 0"
+    },
+    "subject": {
+     "default": true,
+     "about": "the camera frames it"
+    },
+    "bevel": {
+     "default": 0.004,
+     "about": "edge roundness in metres; catches the light"
+    },
+    "mirrored": {
+     "default": true,
+     "about": "false = the words do not show up in mirror floors and other reflections"
+    }
+   }
+  },
+  {
+   "kind": "text/on-curve",
+   "family": "text",
+   "about": "Words bent around a circle, like the lettering on a coin, a dial or a round sign.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "text": {
+     "default": "CONNECT AI LAB",
+     "about": "the words"
+    },
+    "size": {
+     "default": 0.14,
+     "about": "letter height in metres"
+    },
+    "depth": {
+     "default": 0.02,
+     "about": "thickness"
+    },
+    "tracking": {
+     "default": 1.08,
+     "about": "letter spacing; 1 = normal"
+    },
+    "font": {
+     "default": null,
+     "about": "path to a .ttf/.otf; default = the shot's font or Blender's built-in"
+    },
+    "at": {
+     "default": [
+      0,
+      0,
+      0
+     ],
+     "about": "position; letters stand on the floor at z = 0"
+    },
+    "subject": {
+     "default": true,
+     "about": "the camera frames it"
+    },
+    "radius": {
+     "default": 0.6,
+     "about": "circle radius in metres"
+    },
+    "flat": {
+     "default": false,
+     "about": "true = lying on the floor, false = standing like a dial"
+    },
+    "close": {
+     "default": false,
+     "about": "true = pick the radius so the words go exactly once around"
+    },
+    "spin": {
+     "default": 0.0,
+     "about": "turns over the shot; 0 = still"
+    }
+   }
+  },
+  {
+   "kind": "text/sign-board",
+   "family": "text",
+   "about": "A lit sign: raised letters on a dark panel with a warm light washing up from behind them.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "text": {
+     "default": "CONNECT AI LAB",
+     "about": "the words"
+    },
+    "size": {
+     "default": 0.2,
+     "about": "letter height in metres"
+    },
+    "depth": {
+     "default": 0.05,
+     "about": "letter thickness"
+    },
+    "tracking": {
+     "default": 1.08,
+     "about": "letter spacing; 1 = normal"
+    },
+    "font": {
+     "default": null,
+     "about": "path to a .ttf/.otf; default = the shot's font or Blender's built-in"
+    },
+    "at": {
+     "default": [
+      0,
+      0,
+      0.9
+     ],
+     "about": "centre of the sign"
+    },
+    "subject": {
+     "default": true,
+     "about": "the camera frames it"
+    },
+    "panel": {
+     "default": "#0B0B0C",
+     "about": "panel colour"
+    },
+    "letters": {
+     "default": "#EBE2D2",
+     "about": "letter colour"
+    },
+    "glow": {
+     "default": "#F2B45A",
+     "about": "backlight colour"
+    },
+    "glow_power": {
+     "default": 1.0,
+     "about": "backlight strength"
+    },
+    "lit_letters": {
+     "default": 0.0,
+     "about": "make the letters themselves shine (0 = off, 2 = a lit shop sign that reads from far away)"
+    }
+   }
+  }
+ ]
+}

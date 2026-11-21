@@ -1,0 +1,45 @@
+{
+ "name": "light-gobo",
+ "prompt": "Window-blind shadows across a marble monolith, with visible light beams.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 96
+ },
+ "steps": [
+  {
+   "use": "stage/infinity-cove",
+   "color": "#15130F"
+  },
+  {
+   "use": "object/primitive",
+   "id": "mono",
+   "shape": "monolith",
+   "size": 1.4,
+   "rotate": [
+    0,
+    0,
+    18
+   ],
+   "material": "material/marble"
+  },
+  {
+   "use": "light/gobo",
+   "power": 1.3
+  },
+  {
+   "use": "look/haze",
+   "density": 0.05
+  },
+  {
+   "use": "camera/dolly-in",
+   "start_fill": 0.42,
+   "fill": 0.56,
+   "az": -12
+  }
+ ]
+}

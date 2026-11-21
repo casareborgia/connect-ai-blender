@@ -1,0 +1,37 @@
+{
+ "name": "light-softbox-top",
+ "prompt": "The product-photo look: bottle on a pale sweep, one big light overhead.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64,
+  "look": "Medium Contrast"
+ },
+ "steps": [
+  {
+   "use": "stage/infinity-cove",
+   "color": "#CFCAC2",
+   "world": "#CFCAC2",
+   "roughness": 0.7
+  },
+  {
+   "use": "object/product-bottle",
+   "id": "bottle",
+   "body": "#101012"
+  },
+  {
+   "use": "light/softbox-top",
+   "power": 1.0
+  },
+  {
+   "use": "camera/turntable",
+   "fill": 0.7,
+   "el": 10,
+   "lens": 80
+  }
+ ]
+}

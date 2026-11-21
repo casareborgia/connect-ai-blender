@@ -1,0 +1,29 @@
+{
+ "kind": "material/pbr-textures",
+ "title": "Pbr Textures",
+ "description": "A photo-scanned surface from a folder of texture maps (colour, roughness, normal).",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Principled BSDF + image textures · Poly Haven / ambientCG texture sets (CC0)"
+ },
+ "license": "MIT",
+ "use": "Wrap the test ball in a photo-scanned marble (CC0 texture set).",
+ "props": {
+  "to": "id or list of ids to paint (default null)",
+  "folder": "folder with the maps of one material (CC0 ones: Poly Haven, ambientCG) (default \"\")",
+  "scale": "tiling; 2 = twice as many repeats (default 1)",
+  "bump": "normal map strength (default 1)"
+ },
+ "example": {
+  "use": "material/pbr-textures",
+  "to": "ball",
+  "folder": "../../../assets/cc0/marble_01",
+  "scale": 1.6
+ },
+ "family": "material",
+ "dur": 3,
+ "status": "ok",
+ "assets": "CC0 sample files from assets/cc0 (Poly Haven)"
+}

@@ -1,0 +1,26 @@
+{
+ "kind": "object/shader-ball",
+ "title": "Shader Ball",
+ "description": "The classic material test object: a ball on a small base with a cut ring, so reflections and edges both show.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "Show the material test ball in brushed gold on a black floor.",
+ "props": {
+  "size": "height in metres (default 1)",
+  "at": "position on the floor (default [0,0,0])",
+  "subject": "the camera frames it (default true)"
+ },
+ "example": {
+  "use": "object/shader-ball",
+  "id": "ball",
+  "material": "material/brushed-gold"
+ },
+ "family": "object",
+ "dur": 3,
+ "status": "ok"
+}

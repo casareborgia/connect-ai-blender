@@ -1,0 +1,52 @@
+{
+ "name": "asset-model",
+ "prompt": "Bring in a scanned marble bust (CC0), stand it on a plinth and light it like a museum piece.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/infinity-cove"
+  },
+  {
+   "use": "stage/pedestal",
+   "id": "plinth",
+   "shape": "square",
+   "radius": 0.2,
+   "height": 0.5,
+   "color": "#0C0C0D"
+  },
+  {
+   "use": "asset/model",
+   "id": "bust",
+   "file": "../../../assets/cc0/marble_bust_01/marble_bust_01_2k.gltf",
+   "height": 0.55,
+   "at": [
+    0,
+    0,
+    0.5
+   ],
+   "license": "CC0"
+  },
+  {
+   "use": "light/rim-gold",
+   "target": "bust",
+   "fill": 0.35
+  },
+  {
+   "use": "camera/orbit",
+   "target": "bust",
+   "degrees": 50,
+   "az": -25,
+   "fill": 0.6,
+   "lens": 70,
+   "el": 4
+  }
+ ]
+}

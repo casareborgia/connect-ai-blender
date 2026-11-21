@@ -1,0 +1,26 @@
+{
+ "kind": "material/car-paint",
+ "title": "Car Paint",
+ "description": "Metallic paint under a thick clear coat, with tiny flakes that sparkle as the light moves.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "Deep red metallic paint on a torus under strip lights.",
+ "props": {
+  "to": "id or list of ids to paint (default null)",
+  "color": "paint colour (default \"#7A1410\")",
+  "flakes": "flake strength (default 0.5)",
+  "roughness": "base roughness under the coat (default 0.35)"
+ },
+ "example": {
+  "use": "material/car-paint",
+  "to": "ring"
+ },
+ "family": "material",
+ "dur": 3,
+ "status": "ok"
+}

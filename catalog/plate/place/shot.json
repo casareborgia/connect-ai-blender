@@ -1,0 +1,74 @@
+{
+ "name": "plate-place",
+ "prompt": "Hang a slowly turning gold knot in the air beside me, a little behind my shoulder.",
+ "plate": {
+  "video": "../../../docs/sample/talking_head_night.mp4",
+  "start": 0,
+  "seconds": 4
+ },
+ "render": {
+  "samples": 96,
+  "motion_blur": false
+ },
+ "steps": [
+  {
+   "use": "plate/camera",
+   "lens": 50,
+   "focus": 1.55,
+   "fstop": 2.0
+  },
+  {
+   "use": "object/primitive",
+   "id": "knot",
+   "shape": "knot",
+   "size": 0.3,
+   "rotate": [
+    78,
+    0,
+    20
+   ],
+   "material": {
+    "use": "material/brushed-gold",
+    "brush": 0.2,
+    "roughness": 0.18
+   }
+  },
+  {
+   "use": "plate/place",
+   "what": "knot",
+   "px": [
+    1410,
+    540
+   ],
+   "depth": 1.75,
+   "size": 0.36,
+   "spin": 0.35
+  },
+  {
+   "use": "plate/room-light",
+   "strength": 1.6,
+   "lamps": [
+    {
+     "px": [
+      165,
+      430
+     ],
+     "depth": 3.2,
+     "color": "#FFB067",
+     "power": 700,
+     "size": 0.35
+    },
+    {
+     "px": [
+      -700,
+      -150
+     ],
+     "depth": 0.7,
+     "color": "#FFE9D2",
+     "power": 160,
+     "size": 0.7
+    }
+   ]
+  }
+ ]
+}

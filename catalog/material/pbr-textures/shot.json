@@ -1,0 +1,37 @@
+{
+ "name": "material-pbr-textures",
+ "prompt": "Wrap the test ball in a photo-scanned marble (CC0 texture set).",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "object/shader-ball",
+   "id": "ball"
+  },
+  {
+   "use": "material/pbr-textures",
+   "to": "ball",
+   "folder": "../../../assets/cc0/marble_01",
+   "scale": 1.6
+  },
+  {
+   "use": "light/three-point",
+   "power": 0.7,
+   "rim_color": "#F2B45A"
+  },
+  {
+   "use": "camera/turntable",
+   "fill": 0.6
+  }
+ ]
+}

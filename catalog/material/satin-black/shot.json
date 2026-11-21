@@ -1,0 +1,36 @@
+{
+ "name": "material-satin-black",
+ "prompt": "A satin black knot, edges picked out in gold light.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "object/primitive",
+   "id": "knot",
+   "shape": "knot",
+   "float": 0.1
+  },
+  {
+   "use": "material/satin-black",
+   "to": "knot"
+  },
+  {
+   "use": "light/rim-gold",
+   "fill": 0.1
+  },
+  {
+   "use": "camera/turntable",
+   "fill": 0.55
+  }
+ ]
+}

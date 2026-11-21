@@ -1,0 +1,34 @@
+{
+ "name": "material-brushed-gold",
+ "prompt": "Brushed gold on the test ball, strip lights sliding across it.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "object/shader-ball",
+   "id": "ball"
+  },
+  {
+   "use": "material/brushed-gold",
+   "to": "ball"
+  },
+  {
+   "use": "light/window-strips"
+  },
+  {
+   "use": "camera/orbit",
+   "degrees": 50,
+   "fill": 0.62
+  }
+ ]
+}

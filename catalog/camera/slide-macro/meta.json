@@ -1,0 +1,30 @@
+{
+ "kind": "camera/slide-macro",
+ "title": "Slide Macro",
+ "description": "A close, low sideways slide with a soft background: the product-film detail shot.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "A close slow slide along the engraved letters with a soft background.",
+ "props": {
+  "target": "id (or list of ids, or a point) to frame; default = the subjects (default null)",
+  "lens": "macro-like long lens (default 90)",
+  "fill": "over 1 = closer than the whole object (default 1.25)",
+  "az": "angle (default 0)",
+  "el": "height angle (default 8)",
+  "fstop": "soft background (default 2)",
+  "travel": "slide length as a fraction of the subject width (default 0.6)"
+ },
+ "example": {
+  "use": "camera/slide-macro",
+  "fill": 1.9,
+  "travel": 0.45
+ },
+ "family": "camera",
+ "dur": 3,
+ "status": "ok"
+}

@@ -1,0 +1,32 @@
+{
+ "name": "camera-dolly-in",
+ "prompt": "Push in on a black nameplate engraved with gold letters.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/infinity-cove"
+  },
+  {
+   "use": "text/engraved",
+   "id": "plate"
+  },
+  {
+   "use": "light/three-point"
+  },
+  {
+   "use": "camera/dolly-in",
+   "start_fill": 0.4,
+   "fill": 0.86,
+   "az": 8,
+   "el": 6
+  }
+ ]
+}

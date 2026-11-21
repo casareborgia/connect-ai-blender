@@ -1,0 +1,26 @@
+{
+ "kind": "material/concrete",
+ "title": "Concrete",
+ "description": "Cast concrete: grey, a little uneven, with small pits.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "A concrete block in low sun.",
+ "props": {
+  "to": "id or list of ids to paint (default null)",
+  "color": "colour (default \"#5E5C58\")",
+  "scale": "grain size; higher = finer (default 6)",
+  "bump": "depth of the surface relief (default 0.5)"
+ },
+ "example": {
+  "use": "material/concrete",
+  "to": "block"
+ },
+ "family": "material",
+ "dur": 3,
+ "status": "ok"
+}

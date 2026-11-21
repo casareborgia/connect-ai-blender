@@ -1,0 +1,32 @@
+{
+ "kind": "stage/pedestal",
+ "title": "Pedestal",
+ "description": "A round or square plinth under the subject, with a bevelled edge.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "Stand a product bottle on a round black plinth and orbit it under a soft top light.",
+ "props": {
+  "shape": "round or square (default \"round\")",
+  "radius": "metres (default 0.6)",
+  "height": "metres (default 0.18)",
+  "color": "colour (default \"#101012\")",
+  "roughness": "surface roughness (default 0.35)",
+  "metal": "1 = metal (default 0)",
+  "at": "where its base centre sits (default [0,0,0])"
+ },
+ "example": {
+  "use": "stage/pedestal",
+  "id": "plinth",
+  "radius": 0.22,
+  "height": 0.07,
+  "roughness": 0.25
+ },
+ "family": "stage",
+ "dur": 3,
+ "status": "ok"
+}

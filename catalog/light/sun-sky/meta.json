@@ -1,0 +1,27 @@
+{
+ "kind": "light/sun-sky",
+ "title": "Sun Sky",
+ "description": "A real sky with a sun you place by height and compass angle. Low sun = golden hour.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Cycles sky texture"
+ },
+ "license": "MIT",
+ "use": "A concrete monolith at golden hour, long shadow, camera rising.",
+ "props": {
+  "elevation": "sun height in degrees; 4 to 8 = golden hour, 40+ = midday (default 7)",
+  "azimuth": "compass angle of the sun in degrees (default 205)",
+  "strength": "sky brightness (default 0.35)",
+  "sun_power": "extra sun lamp strength for crisp shadows; 0 = sky only (default 3)"
+ },
+ "example": {
+  "use": "light/sun-sky",
+  "elevation": 6,
+  "azimuth": 235
+ },
+ "family": "light",
+ "dur": 3,
+ "status": "ok"
+}

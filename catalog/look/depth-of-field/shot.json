@@ -1,0 +1,104 @@
+{
+ "name": "look-depth-of-field",
+ "prompt": "A row of gold knots, only the middle one sharp.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "object/primitive",
+   "id": "k0",
+   "shape": "knot",
+   "size": 0.5,
+   "at": [
+    -1.1,
+    -1.8,
+    0
+   ],
+   "float": 0.04,
+   "material": "material/brushed-gold",
+   "subject": false
+  },
+  {
+   "use": "object/primitive",
+   "id": "k1",
+   "shape": "knot",
+   "size": 0.5,
+   "at": [
+    -0.55,
+    -0.9,
+    0
+   ],
+   "float": 0.04,
+   "material": "material/brushed-gold",
+   "subject": false
+  },
+  {
+   "use": "object/primitive",
+   "id": "k2",
+   "shape": "knot",
+   "size": 0.5,
+   "at": [
+    0.0,
+    0.0,
+    0
+   ],
+   "float": 0.04,
+   "material": "material/brushed-gold",
+   "subject": true
+  },
+  {
+   "use": "object/primitive",
+   "id": "k3",
+   "shape": "knot",
+   "size": 0.5,
+   "at": [
+    0.55,
+    0.9,
+    0
+   ],
+   "float": 0.04,
+   "material": "material/brushed-gold",
+   "subject": false
+  },
+  {
+   "use": "object/primitive",
+   "id": "k4",
+   "shape": "knot",
+   "size": 0.5,
+   "at": [
+    1.1,
+    1.8,
+    0
+   ],
+   "float": 0.04,
+   "material": "material/brushed-gold",
+   "subject": false
+  },
+  {
+   "use": "light/window-strips"
+  },
+  {
+   "use": "camera/orbit",
+   "target": "k2",
+   "degrees": 16,
+   "fill": 0.42,
+   "lens": 85,
+   "az": -8
+  },
+  {
+   "use": "look/depth-of-field",
+   "focus": "k2",
+   "fstop": 1.4
+  }
+ ]
+}

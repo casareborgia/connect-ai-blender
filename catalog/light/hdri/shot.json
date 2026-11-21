@@ -1,0 +1,40 @@
+{
+ "name": "light-hdri",
+ "prompt": "Light a chrome-like gold knot with a real photo studio (a CC0 360° photo).",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "object/primitive",
+   "id": "knot",
+   "shape": "knot",
+   "size": 1.0,
+   "float": 0.1,
+   "material": {
+    "use": "material/brushed-gold",
+    "brush": 0,
+    "roughness": 0.08
+   }
+  },
+  {
+   "use": "light/hdri",
+   "file": "../../../assets/cc0/photo_studio_loft_hall_1k.hdr",
+   "strength": 1.0
+  },
+  {
+   "use": "camera/turntable",
+   "fill": 0.55,
+   "el": 12
+  }
+ ]
+}

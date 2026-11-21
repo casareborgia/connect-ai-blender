@@ -1,0 +1,33 @@
+{
+ "name": "text-sign-board",
+ "prompt": "A lit sign that says CONNECT AI LAB, warm light behind the letters.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "text/sign-board",
+   "id": "sign"
+  },
+  {
+   "use": "light/three-point",
+   "power": 0.15
+  },
+  {
+   "use": "camera/dolly-in",
+   "start_fill": 0.5,
+   "fill": 0.74,
+   "az": -14,
+   "el": 2
+  }
+ ]
+}

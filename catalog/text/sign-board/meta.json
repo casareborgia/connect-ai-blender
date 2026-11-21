@@ -1,0 +1,34 @@
+{
+ "kind": "text/sign-board",
+ "title": "Sign Board",
+ "description": "A lit sign: raised letters on a dark panel with a warm light washing up from behind them.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "A lit sign that says CONNECT AI LAB, warm light behind the letters.",
+ "props": {
+  "text": "the words (default \"CONNECT AI LAB\")",
+  "size": "letter height in metres (default 0.2)",
+  "depth": "letter thickness (default 0.05)",
+  "tracking": "letter spacing; 1 = normal (default 1.08)",
+  "font": "path to a .ttf/.otf; default = the shot's font or Blender's built-in (default null)",
+  "at": "centre of the sign (default [0,0,0.9])",
+  "subject": "the camera frames it (default true)",
+  "panel": "panel colour (default \"#0B0B0C\")",
+  "letters": "letter colour (default \"#EBE2D2\")",
+  "glow": "backlight colour (default \"#F2B45A\")",
+  "glow_power": "backlight strength (default 1)",
+  "lit_letters": "make the letters themselves shine (0 = off, 2 = a lit shop sign that reads from far away) (default 0)"
+ },
+ "example": {
+  "use": "text/sign-board",
+  "id": "sign"
+ },
+ "family": "text",
+ "dur": 3,
+ "status": "ok"
+}

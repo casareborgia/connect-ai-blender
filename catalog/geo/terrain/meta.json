@@ -1,0 +1,31 @@
+{
+ "kind": "geo/terrain",
+ "title": "Terrain",
+ "description": "A landscape pushed up from a flat grid by noise: hills, ridges, a horizon.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Geometry Nodes: Grid + Noise Texture + Set Position"
+ },
+ "license": "MIT",
+ "use": "Fly along a dark landscape with gold ridges at low sun.",
+ "props": {
+  "size": "side length in metres (default 8)",
+  "height": "tallest hill in metres (default 0.9)",
+  "scale": "feature size; higher = more, smaller hills (default 0.55)",
+  "detail": "fine detail (default 8)",
+  "seed": "moves the noise to another place (default 0)",
+  "low": "valley colour (default \"#0A0A0B\")",
+  "high": "ridge colour (default \"#D6892A\")",
+  "resolution": "grid points per side (default 260)",
+  "subject": "the camera frames it (default true)"
+ },
+ "example": {
+  "use": "geo/terrain",
+  "id": "land"
+ },
+ "family": "geo",
+ "dur": 3,
+ "status": "ok"
+}

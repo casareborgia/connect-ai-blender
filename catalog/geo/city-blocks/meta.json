@@ -1,0 +1,31 @@
+{
+ "kind": "geo/city-blocks",
+ "title": "City Blocks",
+ "description": "A miniature city: a grid of towers with random heights, tallest in the middle, a few picked out in an accent colour.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Geometry Nodes: Grid + Random Value + Instance on Points"
+ },
+ "license": "MIT",
+ "use": "A miniature night city with a few gold towers, camera circling.",
+ "props": {
+  "count": "blocks per side (default 22)",
+  "size": "side length in metres (default 5)",
+  "height": "tallest tower in metres (default 1.5)",
+  "seed": "change it for another skyline (default 11)",
+  "color": "tower colour (default \"#0D0D0F\")",
+  "accent": "colour of a few towers (default \"#D6892A\")",
+  "accent_share": "share of accent towers, 0 to 1 (default 0.07)",
+  "street": "street width as a share of one block (default 0.3)",
+  "subject": "the camera frames it (default true)"
+ },
+ "example": {
+  "use": "geo/city-blocks",
+  "id": "city"
+ },
+ "family": "geo",
+ "dur": 3,
+ "status": "ok"
+}

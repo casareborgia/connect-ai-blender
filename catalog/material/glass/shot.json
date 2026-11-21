@@ -1,0 +1,47 @@
+{
+ "name": "material-glass",
+ "prompt": "A glass knot in front of an amber wall.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 96
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "stage/gradient-backdrop",
+   "bottom": "#C7742A",
+   "top": "#0A0806",
+   "strength": 1.2,
+   "distance": 2.6,
+   "height": 2.3,
+   "width": 12
+  },
+  {
+   "use": "object/primitive",
+   "id": "head",
+   "shape": "knot",
+   "size": 1.0,
+   "float": 0.12
+  },
+  {
+   "use": "material/glass",
+   "to": "head",
+   "color": "#FFF3E0"
+  },
+  {
+   "use": "light/three-point",
+   "power": 0.6
+  },
+  {
+   "use": "camera/turntable",
+   "fill": 0.55
+  }
+ ]
+}

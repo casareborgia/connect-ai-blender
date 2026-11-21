@@ -1,0 +1,25 @@
+{
+ "kind": "material/ceramic",
+ "title": "Ceramic",
+ "description": "Glazed ivory ceramic: soft body colour under a hard shiny glaze.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "An ivory glazed knot on a pale studio sweep.",
+ "props": {
+  "to": "id or list of ids to paint (default null)",
+  "color": "glaze colour (default \"#EBE2D2\")",
+  "roughness": "body roughness (default 0.5)"
+ },
+ "example": {
+  "use": "material/ceramic",
+  "to": "knot"
+ },
+ "family": "material",
+ "dur": 3,
+ "status": "ok"
+}

@@ -1,0 +1,55 @@
+{
+ "name": "camera-handheld",
+ "prompt": "Walk towards the lit CONNECT AI LAB sign with a wide lens and a little hand shake.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "text/sign-board",
+   "id": "sign",
+   "at": [
+    0,
+    0,
+    1.3
+   ],
+   "size": 0.3
+  },
+  {
+   "use": "geo/scatter",
+   "id": "field",
+   "radius": 5,
+   "density": 3,
+   "spacing": 0.5,
+   "shape": "monolith",
+   "size": 0.5,
+   "scale": [
+    0.5,
+    1.6
+   ],
+   "subject": false,
+   "color": "#0E0E10"
+  },
+  {
+   "use": "light/rim-gold",
+   "target": "sign",
+   "fill": 0.2
+  },
+  {
+   "use": "camera/handheld",
+   "target": "sign",
+   "start_fill": 0.22,
+   "fill": 0.5,
+   "el": -4
+  }
+ ]
+}

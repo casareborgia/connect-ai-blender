@@ -1,0 +1,39 @@
+{
+ "kind": "plate/place",
+ "title": "Place",
+ "description": "Put an object where you point in the video: a pixel and a distance from the lens. Size it in real metres.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "Hang a slowly turning gold knot in the air beside me, a little behind my shoulder.",
+ "props": {
+  "what": "id of the object to place (default null)",
+  "px": "pixel in the video (x from the left, y from the top) where its centre goes (default [960,540])",
+  "depth": "distance from the lens in metres. Your own distance is plate/camera focus; larger = behind you (default 2)",
+  "height": "make it this tall in metres; empty = keep its size (default null)",
+  "size": "or: make its largest side this long in metres (default null)",
+  "rotate": "turn around the vertical axis, degrees; 0 = facing the camera (default 0)",
+  "anchor": "center = the pixel is its middle, bottom = the pixel is where it stands (default \"center\")",
+  "spin": "turns around the vertical axis over the shot; 0 = still (default 0)",
+  "sway": "or: swing gently left and right by this many degrees (default 0)"
+ },
+ "example": {
+  "use": "plate/place",
+  "what": "knot",
+  "px": [
+   1410,
+   540
+  ],
+  "depth": 1.75,
+  "size": 0.36,
+  "spin": 0.35
+ },
+ "family": "plate",
+ "dur": 4,
+ "status": "ok",
+ "needs": "your own tripod video (the sample clip is in the GitHub repository only)"
+}

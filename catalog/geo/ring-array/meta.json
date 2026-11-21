@@ -1,0 +1,31 @@
+{
+ "kind": "geo/ring-array",
+ "title": "Ring Array",
+ "description": "Copies of one object arranged in a ring that slowly turns, like a carousel or a dial of products.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Geometry Nodes: Mesh Circle + Instance on Points"
+ },
+ "license": "MIT",
+ "use": "Twelve gold slabs in a slowly turning ring.",
+ "props": {
+  "instance": "id of the object to copy; default = a built-in shape (default null)",
+  "shape": "built-in shape when `instance` is empty (default \"monolith\")",
+  "size": "size of the built-in shape (default 0.5)",
+  "count": "copies (default 12)",
+  "radius": "ring radius in metres (default 1.4)",
+  "turns": "turns over the shot; 0 = still (default 0.25)",
+  "color": "colour of the built-in shape (default \"#D6892A\")",
+  "face_center": "each copy turns to face the middle (default true)",
+  "subject": "the camera frames it (default true)"
+ },
+ "example": {
+  "use": "geo/ring-array",
+  "id": "ring"
+ },
+ "family": "geo",
+ "dur": 3,
+ "status": "ok"
+}

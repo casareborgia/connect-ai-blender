@@ -1,0 +1,26 @@
+{
+ "kind": "material/satin-black",
+ "title": "Satin Black",
+ "description": "Soft black with a clear coat: reads as expensive plastic or lacquer, never as a hole in the picture.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "A satin black knot, edges picked out in gold light.",
+ "props": {
+  "to": "id or list of ids to paint (default null)",
+  "color": "base colour (default \"#070708\")",
+  "roughness": "base roughness (default 0.42)",
+  "coat": "clear coat amount (default 0.6)"
+ },
+ "example": {
+  "use": "material/satin-black",
+  "to": "knot"
+ },
+ "family": "material",
+ "dur": 3,
+ "status": "ok"
+}

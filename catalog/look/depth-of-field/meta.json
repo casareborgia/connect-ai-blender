@@ -1,0 +1,26 @@
+{
+ "kind": "look/depth-of-field",
+ "title": "Depth Of Field",
+ "description": "Real lens blur: one thing sharp, the rest soft. Works on the camera the shot already has.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "A row of gold knots, only the middle one sharp.",
+ "props": {
+  "focus": "id of the object to keep sharp; default = what the camera looks at (default null)",
+  "fstop": "lower = more blur; 1.4 very soft, 8 almost all sharp (default 1.8)",
+  "blades": "aperture blades for the shape of blurred lights; 0 = round (default 0)"
+ },
+ "example": {
+  "use": "look/depth-of-field",
+  "focus": "k2",
+  "fstop": 1.4
+ },
+ "family": "look",
+ "dur": 3,
+ "status": "ok"
+}

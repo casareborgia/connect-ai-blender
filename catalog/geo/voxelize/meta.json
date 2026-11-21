@@ -1,0 +1,30 @@
+{
+ "kind": "geo/voxelize",
+ "title": "Voxelize",
+ "description": "Rebuild any object out of small cubes that pop in from the ground up: the object as data.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Python inside-test (BVH) + Geometry Nodes: Instance on Points + Scene Time"
+ },
+ "license": "MIT",
+ "use": "Rebuild the monkey head from small gold cubes, bottom to top.",
+ "props": {
+  "target": "id of the object to rebuild (it is hidden afterwards) (default null)",
+  "voxel": "cube size in metres; smaller = more cubes (default 0.05)",
+  "build": "seconds the build takes; 0 = already built (default 1.6)",
+  "gap": "space between cubes, 0 to 0.9 (default 0.1)",
+  "color": "cube colour (default \"#D6892A\")",
+  "keep": "keep the original object visible too (default false)"
+ },
+ "example": {
+  "use": "geo/voxelize",
+  "id": "vox",
+  "target": "head",
+  "voxel": 0.04
+ },
+ "family": "geo",
+ "dur": 3,
+ "status": "ok"
+}

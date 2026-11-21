@@ -1,0 +1,37 @@
+{
+ "name": "text-extruded",
+ "prompt": "CONNECT AI LAB in solid gold letters, lit from behind.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "text/extruded",
+   "id": "logo",
+   "text": "CONNECT AI LAB",
+   "size": 0.36,
+   "depth": 0.1,
+   "material": "material/brushed-gold"
+  },
+  {
+   "use": "light/rim-gold",
+   "fill": 0.18
+  },
+  {
+   "use": "camera/crane-up",
+   "el": 3,
+   "end_el": 14,
+   "swing": 22,
+   "fill": 0.76
+  }
+ ]
+}

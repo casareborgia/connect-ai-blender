@@ -1,0 +1,29 @@
+{
+ "kind": "object/product-bottle",
+ "title": "Product Bottle",
+ "description": "A product bottle turned on a lathe from a profile curve: glass or metal body, separate cap, label band.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "A black bottle with a gold cap and the label CONNECT AI LAB, turning once.",
+ "props": {
+  "height": "metres (default 0.24)",
+  "body": "body colour (default \"#0B0B0C\")",
+  "cap": "cap colour (metal) (default \"#D6892A\")",
+  "label": "text on the label band; empty = no label (default \"CONNECT AI LAB\")",
+  "label_color": "label text colour (default \"#EBE2D2\")",
+  "at": "position on the floor (default [0,0,0])",
+  "subject": "the camera frames it (default true)"
+ },
+ "example": {
+  "use": "object/product-bottle",
+  "id": "bottle"
+ },
+ "family": "object",
+ "dur": 3,
+ "status": "ok"
+}

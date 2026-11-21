@@ -1,0 +1,34 @@
+{
+ "kind": "physics/cloth-drape",
+ "title": "Cloth Drape",
+ "description": "A sheet of cloth falls over the subject and settles on it, showing the shape underneath. The classic product unveil, in reverse.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender cloth simulation, baked"
+ },
+ "license": "MIT",
+ "use": "A gold cloth falls over the test ball and settles.",
+ "props": {
+  "over": "id (or list) of what the cloth lands on (default null)",
+  "size": "cloth side length in metres (default 2.4)",
+  "height": "how far above the subject it starts, in metres (default 0.35)",
+  "color": "cloth colour (default \"#D6892A\")",
+  "sheen": "velvet-like sheen, 0 to 1 (default 0.8)",
+  "resolution": "cloth grid; higher = finer folds, slower (default 70)",
+  "stiffness": "1 = cotton, 0.3 = silk, 3 = canvas (default 1)",
+  "subject": "the camera frames it (default true)"
+ },
+ "example": {
+  "use": "physics/cloth-drape",
+  "id": "cloth",
+  "over": "ball",
+  "size": 2.2,
+  "color": "#B8731C",
+  "sheen": 0.5
+ },
+ "family": "physics",
+ "dur": 3.5,
+ "status": "ok"
+}

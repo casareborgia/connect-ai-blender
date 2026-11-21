@@ -1,0 +1,33 @@
+{
+ "name": "text-engraved",
+ "prompt": "A black stone nameplate with CONNECT AI LAB cut in and filled with gold.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/infinity-cove"
+  },
+  {
+   "use": "text/engraved",
+   "id": "plate"
+  },
+  {
+   "use": "light/window-strips",
+   "power": 0.9
+  },
+  {
+   "use": "camera/orbit",
+   "degrees": 36,
+   "az": -18,
+   "fill": 0.72,
+   "el": 8
+  }
+ ]
+}

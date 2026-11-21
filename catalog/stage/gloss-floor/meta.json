@@ -1,0 +1,26 @@
+{
+ "kind": "stage/gloss-floor",
+ "title": "Gloss Floor",
+ "description": "A dark polished floor that mirrors the subject and fades into black.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "Gold 3D letters CONNECT AI LAB on a black mirror floor, camera pushing in.",
+ "props": {
+  "color": "floor colour (default \"#060607\")",
+  "roughness": "0 = mirror, higher = softer reflection (default 0.12)",
+  "size": "side length in metres (default 60)",
+  "world": "background colour (default \"#050506\")",
+  "catch_lights": "false = a pure black mirror (lamps do not show in it); true = lamps and shadows show on the floor (default false)"
+ },
+ "example": {
+  "use": "stage/gloss-floor"
+ },
+ "family": "stage",
+ "dur": 3,
+ "status": "ok"
+}

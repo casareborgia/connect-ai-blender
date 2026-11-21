@@ -1,0 +1,28 @@
+{
+ "kind": "light/window-strips",
+ "title": "Window Strips",
+ "description": "Tall thin strip lights that draw long clean reflections down glossy and metal surfaces.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "Long strip reflections sliding over deep red car paint.",
+ "props": {
+  "target": "id to light (default null)",
+  "power": "brightness multiplier (default 1)",
+  "count": "how many strips (default 3)",
+  "color": "strip colour (default \"#FFFFFF\")",
+  "side": "left, right or both (default \"both\")",
+  "visible": "strips show up in the camera (default false)"
+ },
+ "example": {
+  "use": "light/window-strips",
+  "count": 3
+ },
+ "family": "light",
+ "dur": 3,
+ "status": "ok"
+}

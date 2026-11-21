@@ -1,0 +1,24 @@
+{
+ "kind": "material/clay",
+ "title": "Clay",
+ "description": "Plain matte clay for checking shape and light before any colour goes on.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "A plain clay render to check shape and light.",
+ "props": {
+  "to": "id or list of ids to paint (default null)",
+  "color": "clay colour (default \"#B8B2A8\")"
+ },
+ "example": {
+  "use": "material/clay",
+  "to": "ball"
+ },
+ "family": "material",
+ "dur": 3,
+ "status": "ok"
+}

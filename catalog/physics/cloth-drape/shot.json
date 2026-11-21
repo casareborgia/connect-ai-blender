@@ -1,0 +1,41 @@
+{
+ "name": "physics-cloth-drape",
+ "prompt": "A gold cloth falls over the test ball and settles.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3.5,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/infinity-cove"
+  },
+  {
+   "use": "object/shader-ball",
+   "id": "ball",
+   "material": "material/satin-black"
+  },
+  {
+   "use": "physics/cloth-drape",
+   "id": "cloth",
+   "over": "ball",
+   "size": 2.2,
+   "color": "#B8731C",
+   "sheen": 0.5
+  },
+  {
+   "use": "light/three-point"
+  },
+  {
+   "use": "camera/orbit",
+   "target": "ball",
+   "degrees": 30,
+   "fill": 0.42,
+   "el": 16
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "name": "stage-gloss-floor",
+ "prompt": "Gold 3D letters CONNECT AI LAB on a black mirror floor, camera pushing in.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "text/extruded",
+   "id": "logo",
+   "text": "CONNECT AI LAB",
+   "size": 0.36,
+   "depth": 0.1,
+   "material": "material/brushed-gold"
+  },
+  {
+   "use": "light/rim-gold",
+   "fill": 0.12
+  },
+  {
+   "use": "camera/dolly-in",
+   "az": 14,
+   "el": 7,
+   "fill": 0.8
+  }
+ ]
+}

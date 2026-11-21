@@ -1,0 +1,27 @@
+{
+ "kind": "material/marble",
+ "title": "Marble",
+ "description": "Marble drawn by noise: a base stone colour with veins running through the whole block.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "A black marble sphere with gold veins.",
+ "props": {
+  "to": "id or list of ids to paint (default null)",
+  "color": "stone colour (default \"#0C0C0E\")",
+  "vein": "vein colour (default \"#F2B45A\")",
+  "scale": "vein size; higher = finer (default 2.2)",
+  "roughness": "polish (default 0.14)"
+ },
+ "example": {
+  "use": "material/marble",
+  "to": "ball"
+ },
+ "family": "material",
+ "dur": 3,
+ "status": "ok"
+}

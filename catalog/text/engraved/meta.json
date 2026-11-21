@@ -1,0 +1,33 @@
+{
+ "kind": "text/engraved",
+ "title": "Engraved",
+ "description": "Words cut into a slab, like a nameplate or a stone sign. The cut can be filled with a second colour.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "A black stone nameplate with CONNECT AI LAB cut in and filled with gold.",
+ "props": {
+  "text": "the words (default \"CONNECT AI LAB\")",
+  "size": "letter height in metres (default 0.16)",
+  "depth": "thickness in metres (default 0.08)",
+  "tracking": "letter spacing; 1 = normal (default 1.08)",
+  "font": "path to a .ttf/.otf; default = the shot's font or Blender's built-in (default null)",
+  "at": "position; letters stand on the floor at z = 0 (default [0,0,0])",
+  "subject": "the camera frames it (default true)",
+  "slab": "slab width, thickness, height in metres (default [1.9,0.12,0.55])",
+  "slab_color": "slab colour (default \"#0A0A0B\")",
+  "fill": "colour inside the letters; empty = same as the slab (default \"#D6892A\")",
+  "cut": "how deep the letters go (default 0.012)"
+ },
+ "example": {
+  "use": "text/engraved",
+  "id": "plate"
+ },
+ "family": "text",
+ "dur": 3,
+ "status": "ok"
+}

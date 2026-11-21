@@ -1,0 +1,85 @@
+{
+ "name": "logo-hero",
+ "prompt": "Make a 3D logo intro: the letters CONNECT AI LAB rise out of a black mirror floor in brushed gold, a thin line of small text above them, edge-lit, camera pushing in.",
+ "render": {
+  "size": [
+   1920,
+   1080
+  ],
+  "fps": 24,
+  "seconds": 5,
+  "samples": 128
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor",
+   "roughness": 0.1
+  },
+  {
+   "use": "text/build-reveal",
+   "id": "logo",
+   "text": "CONNECT AI LAB",
+   "size": 0.4,
+   "depth": 0.11,
+   "stagger": 0.085,
+   "rise": 0.6,
+   "start": 0.25,
+   "material": {
+    "use": "material/brushed-gold",
+    "brush": 0.5
+   }
+  },
+  {
+   "use": "text/extruded",
+   "id": "tag",
+   "text": "AI EDUCATION FOR EVERYONE",
+   "size": 0.062,
+   "depth": 0.012,
+   "tracking": 2.2,
+   "at": [
+    0,
+    0,
+    0.56
+   ],
+   "bevel": 0.0008,
+   "subject": false,
+   "material": {
+    "use": "material/ceramic",
+    "color": "#EBE2D2"
+   },
+   "mirrored": false
+  },
+  {
+   "use": "light/rim-gold",
+   "target": "logo",
+   "fill": 0.12,
+   "power": 0.9,
+   "cool": "#FFDDAA"
+  },
+  {
+   "use": "light/window-strips",
+   "target": "logo",
+   "power": 0.45,
+   "count": 2
+  },
+  {
+   "use": "camera/dolly-in",
+   "target": [
+    "logo",
+    "tag"
+   ],
+   "start_fill": 0.5,
+   "fill": 0.74,
+   "az": 13,
+   "el": 7,
+   "lens": 50,
+   "fstop": 2.8
+  },
+  {
+   "use": "look/color",
+   "view": "AgX",
+   "look": "Punchy",
+   "exposure": -0.2
+  }
+ ]
+}

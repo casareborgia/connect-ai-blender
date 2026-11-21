@@ -1,0 +1,37 @@
+{
+ "kind": "geo/scatter",
+ "title": "Scatter",
+ "description": "Scatter many copies of one object over a surface, each with its own size and turn.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Geometry Nodes: Distribute Points on Faces + Instance on Points"
+ },
+ "license": "MIT",
+ "use": "Scatter hundreds of small gold shapes over a dark ground.",
+ "props": {
+  "on": "id of the surface to scatter on; default = a new round ground of `radius` (default null)",
+  "radius": "ground radius when `on` is empty (default 2.5)",
+  "instance": "id of the object to copy; default = a small built-in shape (default null)",
+  "shape": "built-in shape when `instance` is empty (default \"ico\")",
+  "size": "size of the built-in shape in metres (default 0.12)",
+  "density": "copies per square metre before spacing (default 40)",
+  "spacing": "smallest distance between copies (default 0.14)",
+  "scale": "random size range (default [0.5,1.4])",
+  "seed": "change it for a different layout (default 3)",
+  "color": "colour of the copies (built-in shape) (default \"#D6892A\")",
+  "ground_color": "colour of the new ground (default \"#0A0A0B\")",
+  "subject": "the camera frames it (default true)"
+ },
+ "example": {
+  "use": "geo/scatter",
+  "id": "field",
+  "radius": 2.2,
+  "density": 60,
+  "spacing": 0.13
+ },
+ "family": "geo",
+ "dur": 3,
+ "status": "ok"
+}

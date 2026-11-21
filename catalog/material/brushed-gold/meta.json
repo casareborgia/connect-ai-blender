@@ -1,0 +1,26 @@
+{
+ "kind": "material/brushed-gold",
+ "title": "Brushed Gold",
+ "description": "Deep orange gold with fine brushing lines: the CONNECT AI LAB brand metal.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "Brushed gold on the test ball, strip lights sliding across it.",
+ "props": {
+  "to": "id or list of ids to paint (default null)",
+  "color": "gold colour (default \"#D6892A\")",
+  "roughness": "0.1 polished, 0.5 satin (default 0.26)",
+  "brush": "strength of the brushing lines, 0 = polished (default 0.5)"
+ },
+ "example": {
+  "use": "material/brushed-gold",
+  "to": "ball"
+ },
+ "family": "material",
+ "dur": 3,
+ "status": "ok"
+}

@@ -1,0 +1,33 @@
+{
+ "kind": "camera/handheld",
+ "title": "Handheld",
+ "description": "A wide lens walking forward with a little human shake, like a small action camera.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "Walk towards the lit CONNECT AI LAB sign with a wide lens and a little hand shake.",
+ "props": {
+  "target": "id (or list of ids, or a point) to frame; default = the subjects (default null)",
+  "lens": "wide lens (default 20)",
+  "fill": "subject size at the end (default 0.55)",
+  "az": "camera angle around the subject, degrees; 0 = front, 90 = from the right (default 20)",
+  "el": "height angle (default 6)",
+  "fstop": "aperture for depth of field; 0 = everything sharp, 1.4 = very soft background (default 0)",
+  "start_fill": "subject size at the start (default 0.3)",
+  "shake": "0 = tripod, 1 = strong; keep it low (default 0.35)"
+ },
+ "example": {
+  "use": "camera/handheld",
+  "target": "sign",
+  "start_fill": 0.22,
+  "fill": 0.5,
+  "el": -4
+ },
+ "family": "camera",
+ "dur": 3,
+ "status": "ok"
+}

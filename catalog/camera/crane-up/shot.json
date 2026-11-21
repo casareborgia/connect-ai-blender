@@ -1,0 +1,35 @@
+{
+ "name": "camera-crane-up",
+ "prompt": "Rise over a miniature city.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "geo/city-blocks",
+   "id": "city"
+  },
+  {
+   "use": "light/sun-sky",
+   "elevation": 14,
+   "azimuth": 240,
+   "strength": 0.25
+  },
+  {
+   "use": "camera/crane-up",
+   "el": 8,
+   "end_el": 42,
+   "fill": 0.86,
+   "lens": 35
+  }
+ ]
+}

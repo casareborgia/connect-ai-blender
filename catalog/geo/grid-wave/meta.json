@@ -1,0 +1,31 @@
+{
+ "kind": "geo/grid-wave",
+ "title": "Grid Wave",
+ "description": "A field of blocks whose heights ripple outward from the centre like a pulse through data.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Geometry Nodes: Grid + Instance on Points + Scene Time"
+ },
+ "license": "MIT",
+ "use": "A field of blocks pulsing like a signal from the centre.",
+ "props": {
+  "count": "blocks per side (default 28)",
+  "size": "side length of the field in metres (default 3.6)",
+  "height": "tallest block in metres (default 0.5)",
+  "speed": "ripple speed (default 2.4)",
+  "rings": "how many ripples fit across the field (default 2.2)",
+  "color": "block colour (default \"#0E0E10\")",
+  "accent": "colour of the tallest blocks (default \"#D6892A\")",
+  "gap": "space between blocks, 0 to 0.9 (default 0.18)",
+  "subject": "the camera frames it (default true)"
+ },
+ "example": {
+  "use": "geo/grid-wave",
+  "id": "wave"
+ },
+ "family": "geo",
+ "dur": 3,
+ "status": "ok"
+}

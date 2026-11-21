@@ -1,0 +1,32 @@
+{
+ "kind": "camera/orbit",
+ "title": "Orbit",
+ "description": "The camera swings around the subject by some degrees, easing in and out.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "Swing around the gold CONNECT AI LAB letters.",
+ "props": {
+  "target": "id (or list of ids, or a point) to frame; default = the subjects (default null)",
+  "lens": "focal length in mm (36 mm sensor): 24 wide, 50 normal, 85 portrait (default 50)",
+  "fill": "how much of the frame the subject takes, 0.1 to 1 (default 0.62)",
+  "az": "start angle (default -35)",
+  "el": "camera height angle, degrees; 0 = level, 90 = top down (default 12)",
+  "fstop": "aperture for depth of field; 0 = everything sharp, 1.4 = very soft background (default 0)",
+  "degrees": "how far it swings; negative = the other way (default 70)"
+ },
+ "example": {
+  "use": "camera/orbit",
+  "degrees": 64,
+  "az": -32,
+  "fill": 0.7,
+  "el": 9
+ },
+ "family": "camera",
+ "dur": 3,
+ "status": "ok"
+}

@@ -1,0 +1,45 @@
+{
+ "name": "geo-voxelize",
+ "prompt": "Rebuild the monkey head from small gold cubes, bottom to top.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "object/primitive",
+   "id": "head",
+   "shape": "monkey",
+   "size": 1.2,
+   "float": 0.05,
+   "rotate": [
+    -20,
+    0,
+    0
+   ]
+  },
+  {
+   "use": "geo/voxelize",
+   "id": "vox",
+   "target": "head",
+   "voxel": 0.04
+  },
+  {
+   "use": "light/three-point"
+  },
+  {
+   "use": "camera/orbit",
+   "target": "vox",
+   "degrees": 40,
+   "fill": 0.6
+  }
+ ]
+}

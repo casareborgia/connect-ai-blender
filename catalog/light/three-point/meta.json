@@ -1,0 +1,27 @@
+{
+ "kind": "light/three-point",
+ "title": "Three Point",
+ "description": "Key, fill and rim: the standard rig that makes any object read clearly.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "Light a clay monkey head with key, fill and rim, and circle it.",
+ "props": {
+  "target": "id to light (default: the subjects) (default null)",
+  "power": "overall brightness multiplier (default 1)",
+  "key_side": "left or right (default \"left\")",
+  "key_color": "key light colour (default \"#FFF1DE\")",
+  "rim_color": "rim light colour (default \"#FFFFFF\")",
+  "fill": "fill brightness relative to the key (default 0.25)"
+ },
+ "example": {
+  "use": "light/three-point"
+ },
+ "family": "light",
+ "dur": 3,
+ "status": "ok"
+}

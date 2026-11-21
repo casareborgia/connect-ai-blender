@@ -1,0 +1,6 @@
+Everything in this folder is CC0 (public domain dedication): https://creativecommons.org/publicdomain/zero/1.0/
+No credit is needed. Sources, so you can find the originals:
+
+marble_bust_01/                 Marble Bust 01 by Rico Cilliers, Poly Haven   https://polyhaven.com/a/marble_bust_01
+photo_studio_loft_hall_1k.hdr   Photo Studio Loft Hall by Sergej Majboroda, Poly Haven   https://polyhaven.com/a/photo_studio_loft_hall
+marble_01/                      Marble 01, Poly Haven   https://polyhaven.com/a/marble_01

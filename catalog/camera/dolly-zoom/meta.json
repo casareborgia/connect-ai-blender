@@ -1,0 +1,32 @@
+{
+ "kind": "camera/dolly-zoom",
+ "title": "Dolly Zoom",
+ "description": "The camera pulls back while the lens zooms in, so the subject stays the same size and the room stretches behind it.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "The subject stays the same size while the city behind it stretches away.",
+ "props": {
+  "target": "id (or list of ids, or a point) to frame; default = the subjects (default null)",
+  "lens": "lens at the start (default 24)",
+  "fill": "subject size (stays the same) (default 0.5)",
+  "az": "camera angle around the subject, degrees; 0 = front, 90 = from the right (default 20)",
+  "el": "camera height angle, degrees; 0 = level, 90 = top down (default 12)",
+  "fstop": "aperture for depth of field; 0 = everything sharp, 1.4 = very soft background (default 0)",
+  "end_lens": "lens at the end (default 85)"
+ },
+ "example": {
+  "use": "camera/dolly-zoom",
+  "target": "ball",
+  "fill": 0.42,
+  "el": 5,
+  "az": 0
+ },
+ "family": "camera",
+ "dur": 3,
+ "status": "ok"
+}

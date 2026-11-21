@@ -1,0 +1,25 @@
+{
+ "kind": "stage/shadow-catcher",
+ "title": "Shadow Catcher",
+ "description": "An invisible floor that only keeps the shadow, for renders that go on top of a photo or a video.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Cycles shadow catcher"
+ },
+ "license": "MIT",
+ "use": "Render only the gold knot and its shadow on a transparent background, ready to lay over a photo.",
+ "props": {
+  "size": "side length in metres (default 20)",
+  "at": "centre (default [0,0,0])",
+  "normal": "up (floor) or a rotation in degrees [x,y,z] for a wall or a tilted desk (default \"up\")"
+ },
+ "example": {
+  "use": "stage/shadow-catcher"
+ },
+ "family": "stage",
+ "dur": 3,
+ "status": "ok",
+ "assets": "CC0 sample files from assets/cc0 (Poly Haven)"
+}

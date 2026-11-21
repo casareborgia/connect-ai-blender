@@ -1,0 +1,46 @@
+{
+ "name": "material-hologram-wire",
+ "prompt": "Turn the monkey head into a gold wireframe hologram.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "object/primitive",
+   "id": "head",
+   "shape": "monkey",
+   "size": 1.1,
+   "float": 0.12,
+   "rotate": [
+    -20,
+    0,
+    0
+   ],
+   "detail": 0
+  },
+  {
+   "use": "material/hologram-wire",
+   "to": "head",
+   "thickness": 0.003,
+   "glow": 2.6,
+   "face": 0.02
+  },
+  {
+   "use": "light/rim-gold",
+   "power": 0.3
+  },
+  {
+   "use": "camera/turntable",
+   "fill": 0.55
+  }
+ ]
+}

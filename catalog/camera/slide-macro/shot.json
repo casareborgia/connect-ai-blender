@@ -1,0 +1,32 @@
+{
+ "name": "camera-slide-macro",
+ "prompt": "A close slow slide along the engraved letters with a soft background.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/infinity-cove"
+  },
+  {
+   "use": "text/engraved",
+   "id": "plate",
+   "slab_color": "#0B0B0C"
+  },
+  {
+   "use": "light/window-strips",
+   "power": 0.9
+  },
+  {
+   "use": "camera/slide-macro",
+   "fill": 1.9,
+   "travel": 0.45
+  }
+ ]
+}

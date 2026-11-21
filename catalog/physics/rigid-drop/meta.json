@@ -1,0 +1,44 @@
+{
+ "kind": "physics/rigid-drop",
+ "title": "Rigid Drop",
+ "description": "Pieces fall from above, hit the floor and each other, and come to rest. Use shapes, or drop the letters of a word.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender rigid body simulation (Bullet), baked to keyframes"
+ },
+ "license": "MIT",
+ "use": "Drop sixty gold, ivory and black pieces onto the floor and let them pile up.",
+ "props": {
+  "letters": "a word to drop letter by letter; empty = drop shapes (default \"\")",
+  "count": "number of shapes (when letters is empty) (default 40)",
+  "shapes": "which shapes to mix (default [\"rounded-cube\",\"sphere\",\"torus\"])",
+  "size": "piece size (or letter height) in metres (default 0.22)",
+  "height": "drop height in metres (default 2.2)",
+  "spread": "how wide the pieces start (default 0.7)",
+  "onto": "id (or list) of objects the pieces land on, besides the floor (default null)",
+  "seed": "change it for another fall (default 7)",
+  "colors": "piece colours, used in turn (default [\"#D6892A\",\"#0B0B0C\",\"#EBE2D2\"])",
+  "font": "font file for letters (default null)",
+  "bounce": "0 = dead, 0.8 = rubber (default 0.15)",
+  "subject": "the camera frames where the pieces end up (default true)"
+ },
+ "example": {
+  "use": "physics/rigid-drop",
+  "id": "pile",
+  "count": 60,
+  "size": 0.2,
+  "height": 1.4,
+  "spread": 0.3,
+  "colors": [
+   "#D6892A",
+   "#EBE2D2",
+   "#D6892A",
+   "#1A1A1C"
+  ]
+ },
+ "family": "physics",
+ "dur": 4,
+ "status": "ok"
+}

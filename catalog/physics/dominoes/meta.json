@@ -1,0 +1,30 @@
+{
+ "kind": "physics/dominoes",
+ "title": "Dominoes",
+ "description": "A line of dominoes along a curve; the first one tips and the wave runs to the end.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender rigid body simulation (Bullet), baked to keyframes"
+ },
+ "license": "MIT",
+ "use": "A curved line of black and gold dominoes falling one after another.",
+ "props": {
+  "count": "number of dominoes (default 34)",
+  "size": "width, thickness, height of one domino in metres (default [0.24,0.05,0.5])",
+  "gap": "distance between dominoes in metres (default 0.26)",
+  "curve": "0 = straight line, 1 = an S-bend, 2 = tighter (default 1)",
+  "colors": "domino colours, used in turn (default [\"#0B0B0C\",\"#D6892A\"])",
+  "start": "seconds before the first one tips (default 0.3)",
+  "subject": "the camera frames it (default true)"
+ },
+ "example": {
+  "use": "physics/dominoes",
+  "id": "line",
+  "count": 30
+ },
+ "family": "physics",
+ "dur": 4,
+ "status": "ok"
+}

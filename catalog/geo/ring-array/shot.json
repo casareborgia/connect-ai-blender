@@ -1,0 +1,32 @@
+{
+ "name": "geo-ring-array",
+ "prompt": "Twelve gold slabs in a slowly turning ring.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "geo/ring-array",
+   "id": "ring"
+  },
+  {
+   "use": "light/window-strips"
+  },
+  {
+   "use": "camera/crane-up",
+   "el": 6,
+   "end_el": 30,
+   "fill": 0.85,
+   "lens": 35
+  }
+ ]
+}

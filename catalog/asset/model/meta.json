@@ -1,0 +1,38 @@
+{
+ "kind": "asset/model",
+ "title": "Model",
+ "description": "Load a 3D model file from your computer, scale it to a real height and stand it on the floor.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender importers (glTF, OBJ, FBX, STL, PLY, USD) · CC0 model libraries such as Poly Haven"
+ },
+ "license": "MIT",
+ "use": "Bring in a scanned marble bust (CC0), stand it on a plinth and light it like a museum piece.",
+ "props": {
+  "file": "path to the model (glb, gltf, obj, fbx, stl, ply, usd, blend) (default \"\")",
+  "height": "how tall it should be in metres (its largest side if `fit` is size) (default 1)",
+  "fit": "height = scale by height, size = scale by the largest side (default \"height\")",
+  "at": "where it stands (default [0,0,0])",
+  "rotate": "turn around the vertical axis, degrees (default 0)",
+  "license": "the model's licence, written into the shot's credits file (for example CC0) (default \"\")",
+  "subject": "the camera frames it (default true)"
+ },
+ "example": {
+  "use": "asset/model",
+  "id": "bust",
+  "file": "../../../assets/cc0/marble_bust_01/marble_bust_01_2k.gltf",
+  "height": 0.55,
+  "at": [
+   0,
+   0,
+   0.5
+  ],
+  "license": "CC0"
+ },
+ "family": "asset",
+ "dur": 3,
+ "status": "ok",
+ "assets": "CC0 sample files from assets/cc0 (Poly Haven)"
+}

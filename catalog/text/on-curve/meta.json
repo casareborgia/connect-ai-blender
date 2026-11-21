@@ -1,0 +1,38 @@
+{
+ "kind": "text/on-curve",
+ "title": "On Curve",
+ "description": "Words bent around a circle, like the lettering on a coin, a dial or a round sign.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "The words CONNECT AI LAB and VISUAL VIBE CODING running once around a turning dial.",
+ "props": {
+  "text": "the words (default \"CONNECT AI LAB\")",
+  "size": "letter height in metres (default 0.14)",
+  "depth": "thickness (default 0.02)",
+  "tracking": "letter spacing; 1 = normal (default 1.08)",
+  "font": "path to a .ttf/.otf; default = the shot's font or Blender's built-in (default null)",
+  "at": "position; letters stand on the floor at z = 0 (default [0,0,0])",
+  "subject": "the camera frames it (default true)",
+  "radius": "circle radius in metres (default 0.6)",
+  "flat": "true = lying on the floor, false = standing like a dial (default false)",
+  "close": "true = pick the radius so the words go exactly once around (default false)",
+  "spin": "turns over the shot; 0 = still (default 0)"
+ },
+ "example": {
+  "use": "text/on-curve",
+  "id": "dial",
+  "text": "CONNECT AI LAB  ·  VISUAL VIBE CODING  ·  ",
+  "spin": 0.25,
+  "close": true,
+  "size": 0.16,
+  "material": "material/brushed-gold"
+ },
+ "family": "text",
+ "dur": 3,
+ "status": "ok"
+}

@@ -1,0 +1,29 @@
+{
+ "kind": "light/hdri",
+ "title": "Hdri",
+ "description": "Light the scene with a 360° photo (HDRI). Reflections become a real place.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Cycles environment texture · Poly Haven HDRIs (CC0)"
+ },
+ "license": "MIT",
+ "use": "Light a chrome-like gold knot with a real photo studio (a CC0 360° photo).",
+ "props": {
+  "file": "path to a .hdr or .exr file (CC0 ones: Poly Haven) (default \"\")",
+  "strength": "brightness (default 1)",
+  "rotate": "turn the photo, degrees (default 0)",
+  "visible": "show the photo as the background; false keeps the background colour (default false)",
+  "background": "background colour when the photo is hidden (default \"#050506\")"
+ },
+ "example": {
+  "use": "light/hdri",
+  "file": "../../../assets/cc0/photo_studio_loft_hall_1k.hdr",
+  "strength": 1
+ },
+ "family": "light",
+ "dur": 3,
+ "status": "ok",
+ "assets": "CC0 sample files from assets/cc0 (Poly Haven)"
+}

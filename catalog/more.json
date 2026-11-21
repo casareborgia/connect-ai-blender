@@ -1,0 +1,42 @@
+[
+ {
+  "kind": "plate/track-camera",
+  "title": "Moving camera",
+  "family": "plate",
+  "status": "unsupported",
+  "license": "MIT",
+  "reasons": [
+   "A moving camera needs a camera solve (3D tracking). This version only matches a camera that stands still: use a tripod shot."
+  ]
+ },
+ {
+  "kind": "asset/generate",
+  "title": "Generate a model",
+  "family": "asset",
+  "status": "unsupported",
+  "license": "MIT",
+  "reasons": [
+   "Text-to-3D and image-to-3D generators cost credits or need large model downloads. This kit only uses files you already have: asset/model."
+  ]
+ },
+ {
+  "kind": "object/character",
+  "title": "Characters and rigs",
+  "family": "object",
+  "status": "unsupported",
+  "license": "MIT",
+  "reasons": [
+   "The kit lights, shoots and places things; it does not sculpt or rig them. Bring a finished model with asset/model."
+  ]
+ },
+ {
+  "kind": "plate/auto-matte-windows-linux",
+  "title": "Automatic person matte outside macOS",
+  "family": "plate",
+  "status": "needs-download",
+  "license": "MIT",
+  "reasons": [
+   "Outside macOS a person matte needs a segmentation model you download yourself (for example rembg, MIT, about 170 MB). Until then: render --matte <folder of grey PNGs>."
+  ]
+ }
+]

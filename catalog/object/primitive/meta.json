@@ -1,0 +1,37 @@
+{
+ "kind": "object/primitive",
+ "title": "Primitive",
+ "description": "A clean basic shape to light and shoot: sphere, cube, monolith, torus, knot and more.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "Line up a sphere, a rounded cube, a torus and a monolith in three materials and slide past them.",
+ "props": {
+  "shape": "sphere, ico, cube, rounded-cube, monolith, cylinder, cone, torus, knot, monkey, plane (default \"knot\")",
+  "size": "largest side in metres (default 1)",
+  "at": "position; z = 0 puts it on the floor unless float is set (default [0,0,0])",
+  "float": "metres above the floor (default 0)",
+  "rotate": "degrees (default [0,0,0])",
+  "detail": "smoothing levels for the monkey head; 0 = the raw low-poly head (default 2)",
+  "subject": "the camera frames it and the checks watch it (default true)"
+ },
+ "example": {
+  "use": "object/primitive",
+  "id": "a",
+  "shape": "sphere",
+  "size": 0.6,
+  "at": [
+   -1.35,
+   0,
+   0
+  ],
+  "material": "material/brushed-gold"
+ },
+ "family": "object",
+ "dur": 3,
+ "status": "ok"
+}

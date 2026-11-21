@@ -1,0 +1,53 @@
+{
+ "name": "material-concrete",
+ "prompt": "A concrete block in low sun.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "object/primitive",
+   "id": "ground",
+   "shape": "plane",
+   "size": 60,
+   "subject": false,
+   "material": {
+    "use": "material/concrete",
+    "scale": 2,
+    "color": "#4A4845"
+   }
+  },
+  {
+   "use": "object/primitive",
+   "id": "block",
+   "shape": "rounded-cube",
+   "size": 1.0,
+   "rotate": [
+    0,
+    0,
+    30
+   ]
+  },
+  {
+   "use": "material/concrete",
+   "to": "block"
+  },
+  {
+   "use": "light/sun-sky",
+   "elevation": 14,
+   "azimuth": 240
+  },
+  {
+   "use": "camera/orbit",
+   "degrees": 40,
+   "fill": 0.5,
+   "el": 14
+  }
+ ]
+}

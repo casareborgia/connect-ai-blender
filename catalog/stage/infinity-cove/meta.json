@@ -1,0 +1,25 @@
+{
+ "kind": "stage/infinity-cove",
+ "title": "Infinity Cove",
+ "description": "A seamless studio sweep: floor that curves up into a back wall, so there is no horizon line.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "Put an ivory ceramic knot in a seamless dark studio and swing the camera around it.",
+ "props": {
+  "color": "wall and floor colour (default \"#0B0B0D\")",
+  "size": "width in metres (default 12)",
+  "roughness": "0 = mirror, 1 = matte (default 0.55)",
+  "world": "colour of everything outside the sweep (default \"#050506\")"
+ },
+ "example": {
+  "use": "stage/infinity-cove"
+ },
+ "family": "stage",
+ "dur": 3,
+ "status": "ok"
+}

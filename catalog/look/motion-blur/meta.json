@@ -1,0 +1,22 @@
+{
+ "kind": "look/motion-blur",
+ "title": "Motion Blur",
+ "description": "Fast things smear the way a real shutter records them.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "A ring of slabs spinning fast, smeared by the shutter.",
+ "props": {
+  "shutter": "0.5 = the film standard (180°); higher = more smear (default 0.5)"
+ },
+ "example": {
+  "use": "look/motion-blur"
+ },
+ "family": "look",
+ "dur": 3,
+ "status": "ok"
+}

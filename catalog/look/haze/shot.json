@@ -1,0 +1,43 @@
+{
+ "name": "look-haze",
+ "prompt": "Light beams through thin haze onto a black knot.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 96
+ },
+ "steps": [
+  {
+   "use": "stage/infinity-cove",
+   "color": "#0A0A0B"
+  },
+  {
+   "use": "object/primitive",
+   "id": "knot",
+   "shape": "knot",
+   "size": 1.0,
+   "float": 0.25,
+   "material": "material/satin-black"
+  },
+  {
+   "use": "light/gobo",
+   "power": 1.2,
+   "slats": 6,
+   "color": "#F2B45A"
+  },
+  {
+   "use": "look/haze",
+   "density": 0.035
+  },
+  {
+   "use": "camera/orbit",
+   "degrees": 24,
+   "fill": 0.45,
+   "az": 10
+  }
+ ]
+}

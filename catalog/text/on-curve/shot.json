@@ -1,0 +1,47 @@
+{
+ "name": "text-on-curve",
+ "prompt": "The words CONNECT AI LAB and VISUAL VIBE CODING running once around a turning dial.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "text/on-curve",
+   "id": "dial",
+   "text": "CONNECT AI LAB  ·  VISUAL VIBE CODING  ·  ",
+   "spin": 0.25,
+   "close": true,
+   "size": 0.16,
+   "material": "material/brushed-gold"
+  },
+  {
+   "use": "object/primitive",
+   "id": "core",
+   "shape": "sphere",
+   "size": 0.56,
+   "float": 0.32,
+   "material": "material/satin-black",
+   "subject": false
+  },
+  {
+   "use": "light/window-strips"
+  },
+  {
+   "use": "camera/dolly-in",
+   "target": "dial",
+   "start_fill": 0.7,
+   "fill": 0.82,
+   "az": 0,
+   "el": 3
+  }
+ ]
+}

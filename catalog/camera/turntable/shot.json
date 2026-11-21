@@ -1,0 +1,35 @@
+{
+ "name": "camera-turntable",
+ "prompt": "A marble bust turns once on a black floor and loops.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "asset/model",
+   "id": "bust",
+   "file": "../../../assets/cc0/marble_bust_01/marble_bust_01_2k.gltf",
+   "height": 0.6,
+   "license": "CC0"
+  },
+  {
+   "use": "light/three-point",
+   "rim_color": "#F2B45A"
+  },
+  {
+   "use": "camera/turntable",
+   "fill": 0.72,
+   "el": 6,
+   "lens": 70
+  }
+ ]
+}

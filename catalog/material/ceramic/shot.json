@@ -1,0 +1,39 @@
+{
+ "name": "material-ceramic",
+ "prompt": "An ivory glazed knot on a pale studio sweep.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64,
+  "look": "Medium Contrast"
+ },
+ "steps": [
+  {
+   "use": "stage/infinity-cove",
+   "color": "#8F8A82",
+   "world": "#8F8A82"
+  },
+  {
+   "use": "object/primitive",
+   "id": "knot",
+   "shape": "knot",
+   "float": 0.1
+  },
+  {
+   "use": "material/ceramic",
+   "to": "knot"
+  },
+  {
+   "use": "light/softbox-top",
+   "cards": false
+  },
+  {
+   "use": "camera/turntable",
+   "fill": 0.55
+  }
+ ]
+}

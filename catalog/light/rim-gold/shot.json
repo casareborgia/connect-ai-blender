@@ -1,0 +1,31 @@
+{
+ "name": "light-rim-gold",
+ "prompt": "Only the edges lit: a black test ball cut out of darkness by a gold and a cool rim light.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "object/shader-ball",
+   "id": "ball",
+   "material": "material/satin-black"
+  },
+  {
+   "use": "light/rim-gold"
+  },
+  {
+   "use": "camera/orbit",
+   "degrees": 40,
+   "fill": 0.6
+  }
+ ]
+}

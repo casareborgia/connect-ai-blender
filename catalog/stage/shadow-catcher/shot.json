@@ -1,0 +1,41 @@
+{
+ "name": "stage-shadow-catcher",
+ "prompt": "Render only the gold knot and its shadow on a transparent background, ready to lay over a photo.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64,
+  "transparent": true
+ },
+ "steps": [
+  {
+   "use": "stage/shadow-catcher"
+  },
+  {
+   "use": "object/primitive",
+   "id": "knot",
+   "shape": "knot",
+   "size": 1.0,
+   "float": 0.1,
+   "material": "material/brushed-gold"
+  },
+  {
+   "use": "light/three-point",
+   "power": 1.2
+  },
+  {
+   "use": "light/hdri",
+   "file": "../../../assets/cc0/photo_studio_loft_hall_1k.hdr",
+   "strength": 0.6
+  },
+  {
+   "use": "camera/turntable",
+   "fill": 0.5,
+   "el": 22
+  }
+ ]
+}

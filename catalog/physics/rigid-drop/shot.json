@@ -1,0 +1,42 @@
+{
+ "name": "physics-rigid-drop",
+ "prompt": "Drop sixty gold, ivory and black pieces onto the floor and let them pile up.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 4,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "physics/rigid-drop",
+   "id": "pile",
+   "count": 60,
+   "size": 0.2,
+   "height": 1.4,
+   "spread": 0.3,
+   "colors": [
+    "#D6892A",
+    "#EBE2D2",
+    "#D6892A",
+    "#1A1A1C"
+   ]
+  },
+  {
+   "use": "light/three-point",
+   "power": 1.2
+  },
+  {
+   "use": "camera/still",
+   "fill": 0.62,
+   "el": 16,
+   "lens": 40
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "kind": "camera/turntable",
+ "title": "Turntable",
+ "description": "The subject turns once in front of a fixed camera and ends where it began, so the clip loops.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "A marble bust turns once on a black floor and loops.",
+ "props": {
+  "target": "id (or list of ids, or a point) to frame; default = the subjects (default null)",
+  "lens": "focal length in mm (36 mm sensor): 24 wide, 50 normal, 85 portrait (default 50)",
+  "fill": "how much of the frame the subject takes, 0.1 to 1 (default 0.62)",
+  "az": "camera angle around the subject, degrees; 0 = front, 90 = from the right (default 20)",
+  "el": "camera height angle, degrees; 0 = level, 90 = top down (default 12)",
+  "fstop": "aperture for depth of field; 0 = everything sharp, 1.4 = very soft background (default 0)",
+  "turns": "full turns over the shot (default 1)",
+  "spin": "subject = the object turns, camera = the camera circles it (default \"subject\")"
+ },
+ "example": {
+  "use": "camera/turntable",
+  "fill": 0.72,
+  "el": 6,
+  "lens": 70
+ },
+ "family": "camera",
+ "dur": 3,
+ "status": "ok",
+ "assets": "CC0 sample files from assets/cc0 (Poly Haven)"
+}

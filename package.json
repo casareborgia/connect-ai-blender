@@ -1,0 +1,52 @@
+{
+  "name": "connect-ai-blender",
+  "version": "0.1.0",
+  "description": "Say it, and Blender builds and renders it. 57 scene recipes (light rigs, camera moves, materials, geometry nodes, 3D text, physics, CC0 assets) behind one JSON shot file, 3D placed inside your own video behind you (camera match), and a self-check that reads every frame.",
+  "type": "module",
+  "bin": {
+    "connect-ai-blender": "bin/cli.mjs"
+  },
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "doctor": "node bin/cli.mjs doctor",
+    "demo": "node bin/cli.mjs demo"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "blender/",
+    "catalog/",
+    "shots/",
+    "assets/",
+    "skill/",
+    "licenses/",
+    "tests/",
+    "NOTICE.md",
+    "README.md",
+    "README.ko.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "author": "CONNECT AI LAB",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wonseokjung/connect-ai-blender.git"
+  },
+  "homepage": "https://github.com/wonseokjung/connect-ai-blender#readme",
+  "keywords": [
+    "blender",
+    "bpy",
+    "cycles",
+    "geometry-nodes",
+    "3d",
+    "camera-match",
+    "vfx",
+    "motion-graphics",
+    "agent-skill",
+    "mcp",
+    "visual-vibe-coding"
+  ]
+}

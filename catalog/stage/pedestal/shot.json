@@ -1,0 +1,56 @@
+{
+ "name": "stage-pedestal",
+ "prompt": "Stand a product bottle on a round black plinth and orbit it under a soft top light.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/infinity-cove"
+  },
+  {
+   "use": "stage/pedestal",
+   "id": "plinth",
+   "radius": 0.22,
+   "height": 0.07,
+   "roughness": 0.25
+  },
+  {
+   "use": "object/product-bottle",
+   "id": "bottle",
+   "at": [
+    0,
+    0,
+    0.07
+   ]
+  },
+  {
+   "use": "light/softbox-top",
+   "target": "bottle",
+   "cards": false,
+   "power": 1.2
+  },
+  {
+   "use": "light/rim-gold",
+   "target": "bottle",
+   "power": 0.35
+  },
+  {
+   "use": "camera/orbit",
+   "target": [
+    "bottle",
+    "plinth"
+   ],
+   "degrees": 40,
+   "az": -20,
+   "fill": 0.72,
+   "lens": 70
+  }
+ ]
+}

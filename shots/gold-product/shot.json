@@ -1,0 +1,80 @@
+{
+ "name": "gold-product",
+ "prompt": "A product turntable: a black bottle with a gold cap and my brand on the label, on a brushed gold plinth, amber wall behind it, one full turn that loops.",
+ "render": {
+  "size": [
+   1920,
+   1080
+  ],
+  "fps": 24,
+  "seconds": 5,
+  "samples": 96
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor",
+   "roughness": 0.14
+  },
+  {
+   "use": "stage/gradient-backdrop",
+   "bottom": "#9A5414",
+   "top": "#050505",
+   "strength": 1.0,
+   "distance": 1.5,
+   "width": 8,
+   "height": 0.95
+  },
+  {
+   "use": "stage/pedestal",
+   "id": "plinth",
+   "radius": 0.12,
+   "height": 0.022,
+   "material": {
+    "use": "material/brushed-gold",
+    "brush": 0.7,
+    "roughness": 0.3
+   }
+  },
+  {
+   "use": "object/product-bottle",
+   "id": "bottle",
+   "at": [
+    0,
+    0,
+    0.022
+   ],
+   "body": "#060607",
+   "cap": "#D6892A"
+  },
+  {
+   "use": "light/softbox-top",
+   "target": "bottle",
+   "cards": false,
+   "power": 0.3
+  },
+  {
+   "use": "light/window-strips",
+   "target": "bottle",
+   "power": 0.8,
+   "count": 1
+  },
+  {
+   "use": "light/rim-gold",
+   "target": "bottle",
+   "power": 0.35,
+   "fill": 0.0
+  },
+  {
+   "use": "camera/turntable",
+   "target": [
+    "bottle",
+    "plinth"
+   ],
+   "fill": 0.8,
+   "el": 7,
+   "lens": 85,
+   "az": 0,
+   "fstop": 4.0
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "kind": "light/rim-gold",
+ "title": "Rim Gold",
+ "description": "A dark scene cut out by two edge lights from behind, one gold and one cool white, with a whisper of fill.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "Only the edges lit: a black test ball cut out of darkness by a gold and a cool rim light.",
+ "props": {
+  "target": "id to light (default null)",
+  "power": "brightness multiplier (default 1)",
+  "gold": "warm rim colour (default \"#F2B45A\")",
+  "cool": "cool rim colour (default \"#CFE0FF\")",
+  "fill": "front fill relative to the rims (default 0.05)"
+ },
+ "example": {
+  "use": "light/rim-gold"
+ },
+ "family": "light",
+ "dur": 3,
+ "status": "ok"
+}

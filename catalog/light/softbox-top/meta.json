@@ -1,0 +1,26 @@
+{
+ "kind": "light/softbox-top",
+ "title": "Softbox Top",
+ "description": "One big soft light overhead plus white cards on both sides: the clean product-photo look.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "The product-photo look: bottle on a pale sweep, one big light overhead.",
+ "props": {
+  "target": "id to light (default null)",
+  "power": "brightness multiplier (default 1)",
+  "color": "light colour (default \"#FFFFFF\")",
+  "cards": "white bounce cards left and right (default true)"
+ },
+ "example": {
+  "use": "light/softbox-top",
+  "power": 1
+ },
+ "family": "light",
+ "dur": 3,
+ "status": "ok"
+}

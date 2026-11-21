@@ -1,0 +1,51 @@
+{
+ "name": "light-sun-sky",
+ "prompt": "A concrete monolith at golden hour, long shadow, camera rising.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "object/primitive",
+   "id": "ground",
+   "shape": "plane",
+   "size": 80,
+   "subject": false,
+   "material": {
+    "use": "material/concrete",
+    "scale": 1.5
+   }
+  },
+  {
+   "use": "object/primitive",
+   "id": "mono",
+   "shape": "monolith",
+   "size": 2.2,
+   "rotate": [
+    0,
+    0,
+    28
+   ],
+   "material": "material/concrete"
+  },
+  {
+   "use": "light/sun-sky",
+   "elevation": 6,
+   "azimuth": 235
+  },
+  {
+   "use": "camera/crane-up",
+   "el": 3,
+   "end_el": 16,
+   "fill": 0.55,
+   "lens": 35,
+   "az": 10
+  }
+ ]
+}

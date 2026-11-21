@@ -1,0 +1,35 @@
+{
+ "name": "text-build-reveal",
+ "prompt": "The letters of CONNECT AI LAB rise out of the floor one by one.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "text/build-reveal",
+   "id": "word",
+   "material": "material/brushed-gold",
+   "size": 0.36
+  },
+  {
+   "use": "light/rim-gold",
+   "fill": 0.2
+  },
+  {
+   "use": "camera/dolly-in",
+   "start_fill": 0.62,
+   "fill": 0.78,
+   "az": 10,
+   "el": 8
+  }
+ ]
+}

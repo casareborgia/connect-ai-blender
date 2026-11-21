@@ -1,0 +1,40 @@
+{
+ "name": "light-three-point",
+ "prompt": "Light a clay monkey head with key, fill and rim, and circle it.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/infinity-cove"
+  },
+  {
+   "use": "object/primitive",
+   "id": "head",
+   "shape": "monkey",
+   "size": 1.0,
+   "float": 0.05,
+   "rotate": [
+    -20,
+    0,
+    0
+   ],
+   "material": "material/clay"
+  },
+  {
+   "use": "light/three-point"
+  },
+  {
+   "use": "camera/orbit",
+   "degrees": 60,
+   "az": -30,
+   "fill": 0.55
+  }
+ ]
+}

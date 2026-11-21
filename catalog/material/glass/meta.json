@@ -1,0 +1,27 @@
+{
+ "kind": "material/glass",
+ "title": "Glass",
+ "description": "Clear or tinted glass with real refraction.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "A glass knot in front of an amber wall.",
+ "props": {
+  "to": "id or list of ids to paint (default null)",
+  "color": "tint (default \"#FFFFFF\")",
+  "roughness": "0 clear, 0.3 frosted (default 0)",
+  "ior": "bending strength; glass 1.45, water 1.33, diamond 2.4 (default 1.45)"
+ },
+ "example": {
+  "use": "material/glass",
+  "to": "head",
+  "color": "#FFF3E0"
+ },
+ "family": "material",
+ "dur": 3,
+ "status": "ok"
+}

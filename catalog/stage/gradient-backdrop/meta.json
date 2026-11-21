@@ -1,0 +1,33 @@
+{
+ "kind": "stage/gradient-backdrop",
+ "title": "Gradient Backdrop",
+ "description": "A tall curved wall behind the subject that glows from one colour to another.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "A glass sphere in front of a wall that glows from deep amber to black.",
+ "props": {
+  "bottom": "colour at the floor (default \"#3A1F08\")",
+  "top": "colour at the top (default \"#050506\")",
+  "strength": "how bright it glows (default 1)",
+  "distance": "metres behind the origin (default 4)",
+  "width": "metres (default 16)",
+  "height": "metres (default 8)"
+ },
+ "example": {
+  "use": "stage/gradient-backdrop",
+  "bottom": "#B5651D",
+  "top": "#050506",
+  "strength": 1.3,
+  "distance": 2.6,
+  "height": 2.3,
+  "width": 12
+ },
+ "family": "stage",
+ "dur": 3,
+ "status": "ok"
+}

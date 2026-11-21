@@ -1,0 +1,32 @@
+{
+ "kind": "plate/camera",
+ "title": "Camera",
+ "description": "A camera that matches the one that shot your video: same lens, same tilt, same focus. Everything rendered through it lines up with the footage.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender camera · pinhole camera model"
+ },
+ "license": "MIT",
+ "use": "Stand a CONNECT AI LAB sign on the shelf behind me and let the lens blur it like the rest of the room.",
+ "props": {
+  "lens": "focal length of the real lens in mm (full-frame equivalent) (default 50)",
+  "sensor": "sensor width in mm; 36 = full frame (default 36)",
+  "tilt": "how many degrees the real camera looked down (negative = up) (default 0)",
+  "roll": "degrees the horizon is tilted (default 0)",
+  "focus": "distance from the lens to what is sharp in the video (usually you), in metres (default 1.5)",
+  "fstop": "the real aperture; 0 = no lens blur. With it, 3D things far behind you blur like the real room (default 0)",
+  "height": "how high the real camera stood above the floor in metres (for floor shadows) (default 1.2)"
+ },
+ "example": {
+  "use": "plate/camera",
+  "lens": 50,
+  "focus": 1.55,
+  "fstop": 2
+ },
+ "family": "plate",
+ "dur": 4,
+ "status": "ok",
+ "needs": "your own tripod video (the sample clip is in the GitHub repository only)"
+}

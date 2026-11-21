@@ -1,0 +1,33 @@
+{
+ "kind": "camera/crane-up",
+ "title": "Crane Up",
+ "description": "The camera rises from low to high while it keeps looking at the subject.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "Rise over a miniature city.",
+ "props": {
+  "target": "id (or list of ids, or a point) to frame; default = the subjects (default null)",
+  "lens": "focal length in mm (36 mm sensor): 24 wide, 50 normal, 85 portrait (default 50)",
+  "fill": "how much of the frame the subject takes, 0.1 to 1 (default 0.62)",
+  "az": "camera angle around the subject, degrees; 0 = front, 90 = from the right (default 20)",
+  "el": "start height angle (default 4)",
+  "fstop": "aperture for depth of field; 0 = everything sharp, 1.4 = very soft background (default 0)",
+  "end_el": "end height angle (default 38)",
+  "swing": "degrees it also moves sideways (default 18)"
+ },
+ "example": {
+  "use": "camera/crane-up",
+  "el": 8,
+  "end_el": 42,
+  "fill": 0.86,
+  "lens": 35
+ },
+ "family": "camera",
+ "dur": 3,
+ "status": "ok"
+}

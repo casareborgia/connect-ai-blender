@@ -1,0 +1,42 @@
+{
+ "name": "material-car-paint",
+ "prompt": "Deep red metallic paint on a torus under strip lights.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "object/primitive",
+   "id": "ring",
+   "shape": "torus",
+   "size": 1.1,
+   "rotate": [
+    78,
+    0,
+    0
+   ],
+   "float": 0.02
+  },
+  {
+   "use": "material/car-paint",
+   "to": "ring"
+  },
+  {
+   "use": "light/window-strips"
+  },
+  {
+   "use": "camera/turntable",
+   "fill": 0.6,
+   "el": 10
+  }
+ ]
+}

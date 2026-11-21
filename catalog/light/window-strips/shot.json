@@ -1,0 +1,35 @@
+{
+ "name": "light-window-strips",
+ "prompt": "Long strip reflections sliding over deep red car paint.",
+ "render": {
+  "size": [
+   1280,
+   720
+  ],
+  "fps": 24,
+  "seconds": 3,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor"
+  },
+  {
+   "use": "object/primitive",
+   "id": "ball",
+   "shape": "sphere",
+   "size": 1.0,
+   "material": "material/car-paint"
+  },
+  {
+   "use": "light/window-strips",
+   "count": 3
+  },
+  {
+   "use": "camera/orbit",
+   "degrees": 70,
+   "fill": 0.55,
+   "el": 6
+  }
+ ]
+}

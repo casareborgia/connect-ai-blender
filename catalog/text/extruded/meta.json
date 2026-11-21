@@ -1,0 +1,35 @@
+{
+ "kind": "text/extruded",
+ "title": "Extruded",
+ "description": "Words as solid bevelled 3D letters standing on the floor.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "CONNECT AI LAB in solid gold letters, lit from behind.",
+ "props": {
+  "text": "the words (default \"CONNECT AI LAB\")",
+  "size": "letter height in metres (default 0.4)",
+  "depth": "thickness in metres (default 0.08)",
+  "tracking": "letter spacing; 1 = normal (default 1.08)",
+  "font": "path to a .ttf/.otf; default = the shot's font or Blender's built-in (default null)",
+  "at": "position; letters stand on the floor at z = 0 (default [0,0,0])",
+  "subject": "the camera frames it (default true)",
+  "bevel": "edge roundness in metres; catches the light (default 0.004)",
+  "mirrored": "false = the words do not show up in mirror floors and other reflections (default true)"
+ },
+ "example": {
+  "use": "text/extruded",
+  "id": "logo",
+  "text": "CONNECT AI LAB",
+  "size": 0.36,
+  "depth": 0.1,
+  "material": "material/brushed-gold"
+ },
+ "family": "text",
+ "dur": 3,
+ "status": "ok"
+}

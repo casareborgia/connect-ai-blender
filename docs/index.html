@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>connect-ai-blender · Open source by CONNECT AI LAB</title>
+<meta name="description" content="Say it, and Blender builds and renders it. 57 scene recipes, 3D inside your own video, and a self-check that reads every frame.">
+<style>
+  :root { --ink: #050506; --panel: #0c0c0e; --line: #1d1d21; --gold: #D6892A; --gold-hi: #F2B45A; --ivory: #EBE2D2; --dim: #8d8a84; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ink); color: var(--ivory); font-family: "Pretendard", "Inter", -apple-system, "Helvetica Neue", "Apple SD Gothic Neo", "Segoe UI", sans-serif; font-weight: 300; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  body::after { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .07; z-index: 50; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); }
+  a { color: inherit; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 28px; }
+  .top { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; align-items: center; padding: 22px 0; font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--dim); }
+  .top b { color: var(--ivory); font-weight: 400; }
+  .top .by { display: flex; align-items: center; gap: 12px; }
+  .top .by::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+  .top nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+  .top nav a { text-decoration: none; }
+  .top nav a:hover { color: var(--gold-hi); }
+  header.hero { padding: 54px 0 34px; }
+  h1 { font-weight: 200; font-size: clamp(38px, 6.4vw, 92px); line-height: 1.02; letter-spacing: -.02em; margin: 0 0 22px; }
+  h1 em { font-style: normal; color: var(--gold); }
+  .lead { font-size: clamp(16px, 1.55vw, 21px); max-width: 780px; color: #cfc8ba; margin: 0 0 30px; }
+  .npx { display: inline-flex; align-items: stretch; border: 1px solid var(--line); background: var(--panel); border-radius: 3px; overflow: hidden; max-width: 100%; }
+  .npx code { padding: 15px 20px; font: 400 15px/1.2 "SF Mono", ui-monospace, Menlo, Consolas, monospace; color: var(--ivory); white-space: nowrap; overflow-x: auto; }
+  .npx code i { color: var(--gold); font-style: normal; }
+  button.copy { border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--gold-hi); font: 400 11px/1 inherit; letter-spacing: .24em; text-transform: uppercase; padding: 0 18px; cursor: pointer; }
+  button.copy:hover { background: #15130f; }
+  button.copy.done { color: var(--ivory); }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 34px; margin-top: 26px; font-size: 13px; color: var(--dim); letter-spacing: .06em; }
+  .facts b { color: var(--ivory); font-weight: 400; }
+  .stage { position: relative; margin: 26px 0 8px; border: 1px solid var(--line); background: #000; aspect-ratio: 16 / 9; overflow: hidden; }
+  .stage video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .stage .cap { position: absolute; left: 18px; bottom: 14px; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--ivory); text-shadow: 0 1px 12px #000; }
+  .stage .cap span { color: var(--gold-hi); }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0 0; }
+  .three button { all: unset; cursor: pointer; display: block; border: 1px solid var(--line); background: var(--panel); padding: 14px 16px; }
+  .three button.on { border-color: var(--gold); }
+  .three small { display: block; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-hi); margin-bottom: 6px; }
+  .three span { font-size: 14px; color: #cfc8ba; }
+  section { padding: 64px 0 0; }
+  h2 { font-weight: 200; font-size: clamp(26px, 3.2vw, 44px); margin: 0 0 8px; letter-spacing: -.01em; }
+  .sub { color: var(--dim); max-width: 760px; margin: 0 0 26px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; position: sticky; top: 0; z-index: 5; background: linear-gradient(var(--ink) 78%, transparent); padding: 12px 0 16px; }
+  .chips button { border: 1px solid var(--line); background: transparent; color: var(--dim); font: 400 11px/1 inherit; letter-spacing: .22em; text-transform: uppercase; padding: 9px 13px; cursor: pointer; border-radius: 2px; }
+  .chips button.on { color: var(--ink); background: var(--gold); border-color: var(--gold); }
+  .chips button b { font-weight: 400; opacity: .6; margin-left: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  .card { border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; }
+  .card .v { aspect-ratio: 16 / 9; background: #000; position: relative; overflow: hidden; }
+  .card video, .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card .b { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+  .card .k { font: 400 13px/1.2 "SF Mono", ui-monospace, Menlo, monospace; color: var(--gold-hi); }
+  .card .k i { color: var(--dim); font-style: normal; }
+  .card p { margin: 0; font-size: 14px; color: #cfc8ba; }
+  .say { border-left: 1px solid var(--gold); padding: 2px 0 2px 12px; font-size: 14px; color: var(--ivory); }
+  .say small { display: block; font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: var(--dim); margin-bottom: 3px; }
+  .row { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
+  .row button { flex: 1; border: 1px solid var(--line); background: transparent; color: var(--dim); font: 400 10px/1 inherit; letter-spacing: .2em; text-transform: uppercase; padding: 10px 6px; cursor: pointer; }
+  .row button:hover { color: var(--gold-hi); border-color: #3a2c17; }
+  .row button.done { color: var(--ivory); border-color: var(--gold); }
+  pre { margin: 0; padding: 14px 16px; background: #08080a; border-top: 1px solid var(--line); font: 400 12px/1.55 "SF Mono", ui-monospace, Menlo, monospace; color: #bdb6a8; overflow-x: auto; display: none; }
+  .card.open pre { display: block; }
+  .how { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line); }
+  .how div { padding: 22px 20px 24px; border-right: 1px solid var(--line); }
+  .how div:last-child { border-right: 0; }
+  .how small { font-size: 10px; letter-spacing: .3em; color: var(--gold-hi); text-transform: uppercase; }
+  .how h3 { font-weight: 300; font-size: 19px; margin: 8px 0 6px; }
+  .how p { margin: 0; font-size: 14px; color: var(--dim); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td { border-top: 1px solid var(--line); padding: 12px 14px 12px 0; vertical-align: top; color: #cfc8ba; }
+  td:first-child { color: var(--ivory); width: 54%; font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 12.5px; }
+  footer { margin-top: 84px; border-top: 1px solid var(--line); padding: 34px 0 60px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; font-size: 13px; color: var(--dim); }
+  footer a { text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 2px; color: var(--ivory); margin-right: 22px; }
+  footer .mark { letter-spacing: .34em; text-transform: uppercase; color: var(--ivory); font-size: 12px; }
+  @media (max-width: 760px) {
+    .wrap { padding: 0 16px; }
+    .top { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .three, .how { grid-template-columns: 1fr; }
+    .how div { border-right: 0; border-bottom: 1px solid var(--line); }
+    .grid { grid-template-columns: 1fr; }
+    td:first-child { width: auto; }
+    table, tbody, tr, td { display: block; }
+    td { padding: 8px 0; border: 0; }
+    tr { border-top: 1px solid var(--line); padding: 8px 0; }
+    .npx { display: flex; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="by"><span>Open source by <b>CONNECT AI LAB</b></span></div>
+    <nav><a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube</a><a href="https://www.aicitybuilders.com">aicitybuilders.com</a><a href="https://github.com/wonseokjung/connect-ai-blender">GitHub</a></nav>
+  </div>
+
+  <header class="hero">
+    <h1>Say it, and <em>Blender</em><br>builds and renders it.</h1>
+    <p class="lead">The tool to use when you want a 3D shot (a logo intro, a product turntable, a 3D object inside your own video) and you would rather ask for it than learn every menu in Blender.</p>
+    <div class="npx"><code><i>npx</i> connect-ai-blender demo</code><button class="copy" data-copy="npx connect-ai-blender demo">Copy</button></div>
+    <div class="facts"><span><b id="n-recipes">57</b> recipes, every one rendered below</span><span><b>1</b> JSON file per shot</span><span><b>0</b> npm dependencies</span><span>Blender is started as a program, your open Blender is not touched</span></div>
+
+    <div class="stage"><video id="hero" muted playsinline autoplay loop poster="media/logo-hero.jpg" src="media/logo-hero.mp4"></video><div class="cap" id="hero-cap"><span>shots/logo-hero</span> · 7 lines of JSON</div></div>
+    <div class="three" id="three"></div>
+  </header>
+
+  <section>
+    <h2>How it works</h2>
+    <p class="sub">A shot is a list of recipes. Change one line and only that part of the scene changes.</p>
+    <div class="how">
+      <div><small>01</small><h3>Say it</h3><p>You or your coding agent turn the request into <code>shot.json</code>: a stage, a subject, a light rig, a camera move.</p></div>
+      <div><small>02</small><h3>Draft</h3><p><code>render --draft</code> gives a half-size preview in seconds per frame, with a contact sheet.</p></div>
+      <div><small>03</small><h3>Render</h3><p>Blender runs in the background on your GPU. One render at a time, always.</p></div>
+      <div><small>04</small><h3>Check</h3><p>Every frame is read from disk: black frames, framing, text size, time, and in your own video: your face.</p></div>
+    </div>
+  </section>
+
+  <section id="catalog">
+    <h2>The catalog</h2>
+    <p class="sub">Every clip is the example shot of that recipe, rendered with Blender Cycles. Copy the sentence for your agent, or the JSON for yourself.</p>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <h2>What the self-check says</h2>
+    <p class="sub">Problems come back as sentences you can act on.</p>
+    <table>
+      <tr><td>Frame 37 is black. Render again, alone: render --frames 37</td><td>Two GPU renders at once can leave black frames without any error. The check finds them; the lock prevents them.</td></tr>
+      <tr><td>"logo" takes only 3% of the frame. Small reads as unfinished: raise the camera "fill"</td><td>Cameras frame the subject by a number, so the fix is a number.</td></tr>
+      <tr><td>A frame takes 74 s (your budget is 30 s). Lower "samples" from 256 to 128</td><td>Render time is measured per frame against your own budget.</td></tr>
+      <tr><td>The render shows inside the face area in 12 frame(s)</td><td>In your own video nothing may lie on your face. This is an error, not advice.</td></tr>
+      <tr><td>person pixels changed: 0</td><td>You are never re-rendered. Your pixels are copied back on top of the 3D, untouched.</td></tr>
+    </table>
+  </section>
+
+  <footer>
+    <div><div class="mark">CONNECT AI LAB</div><div style="margin-top:8px">AI education for everyone · the tool for lessons 8 and 9 of Visual Vibe Coding by AI Mentor Jay · MIT License</div></div>
+    <div><a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube channel</a><a href="https://www.aicitybuilders.com">Courses: aicitybuilders.com</a><a href="https://github.com/wonseokjung/connect-ai-blender">GitHub</a></div>
+  </footer>
+</div>
+
+<script src="catalog.js"></script>
+<script>
+const C = window.CATALOG || {items: [], shots: []};
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+function copy(btn, text) {
+  const done = () => { const o = btn.textContent; btn.textContent = 'Copied'; btn.classList.add('done'); setTimeout(() => { btn.textContent = o; btn.classList.remove('done'); }, 1400); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+  else fallback();
+  function fallback() { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); }
+}
+document.querySelectorAll('button.copy').forEach((b) => b.addEventListener('click', () => copy(b, b.dataset.copy)));
+$('#n-recipes').textContent = C.items.length || 57;
+
+// the three finished shots
+const three = $('#three'), hero = $('#hero'), cap = $('#hero-cap');
+C.shots.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.innerHTML = `<small>${esc(s.label)}</small><span>${esc(s.prompt)}</span>`;
+  if (i === 0) b.classList.add('on');
+  b.addEventListener('click', () => {
+    three.querySelectorAll('button').forEach((x) => x.classList.remove('on'));
+    b.classList.add('on');
+    hero.poster = `media/${s.name}.jpg`; hero.src = `media/${s.name}.mp4`; hero.play().catch(() => {});
+    cap.innerHTML = `<span>shots/${esc(s.name)}</span> · ${s.lines} lines of JSON`;
+  });
+  three.appendChild(b);
+});
+
+// the catalog
+const fams = [...new Set(C.items.map((i) => i.family))];
+const chips = $('#chips'), grid = $('#grid');
+let cur = 'all';
+const chip = (id, label, n) => { const b = document.createElement('button'); b.innerHTML = `${label}<b>${n}</b>`; b.dataset.f = id; if (id === cur) b.classList.add('on'); b.addEventListener('click', () => { cur = id; chips.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x.dataset.f === cur)); draw(); }); chips.appendChild(b); };
+chip('all', 'all', C.items.length);
+fams.forEach((f) => chip(f, f, C.items.filter((i) => i.family === f).length));
+const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), {rootMargin: '120px'}) : null;
+function draw() {
+  grid.innerHTML = '';
+  C.items.filter((i) => cur === 'all' || i.family === cur).forEach((it) => {
+    const el = document.createElement('div');
+    el.className = 'card';
+    const [fam, name] = it.kind.split('/');
+    const json = JSON.stringify({render: it.render, steps: it.steps}, null, 1).replace(/\n\s+(?=[^\[\]{}]*[\]])/g, ' ');
+    el.innerHTML = `<div class="v"><video muted loop playsinline preload="none" poster="media/c/${it.slug}.jpg" data-src="media/c/${it.slug}.mp4"></video></div>
+      <div class="b"><div class="k"><i>${esc(fam)}/</i>${esc(name)}</div><p>${esc(it.about)}</p>
+      <div class="say"><small>Say</small>${esc(it.prompt)}</div>
+      <div class="row"><button data-a="say">Copy prompt</button><button data-a="json">Copy JSON</button><button data-a="show">Show JSON</button></div></div><pre>${esc(json)}</pre>`;
+    el.querySelector('[data-a=say]').addEventListener('click', (e) => copy(e.target, `Use connect-ai-blender. ${it.prompt}`));
+    el.querySelector('[data-a=json]').addEventListener('click', (e) => copy(e.target, json));
+    el.querySelector('[data-a=show]').addEventListener('click', (e) => { el.classList.toggle('open'); e.target.textContent = el.classList.contains('open') ? 'Hide JSON' : 'Show JSON'; });
+    grid.appendChild(el);
+    const v = el.querySelector('video');
+    if (io) io.observe(v); else { v.src = v.dataset.src; v.autoplay = true; }
+  });
+}
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+ "kind": "light/gobo",
+ "title": "Gobo",
+ "description": "A spotlight shining through slats, so striped window-blind shadows fall across the subject and the wall.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "Window-blind shadows across a marble monolith, with visible light beams.",
+ "props": {
+  "target": "id to light (default null)",
+  "power": "brightness multiplier (default 1)",
+  "color": "light colour (default \"#FFD9A8\")",
+  "slats": "number of slats (default 9)",
+  "angle": "tilt of the stripes in degrees (default 18)",
+  "side": "left or right (default \"left\")"
+ },
+ "example": {
+  "use": "light/gobo",
+  "power": 1.3
+ },
+ "family": "light",
+ "dur": 3,
+ "status": "ok"
+}
