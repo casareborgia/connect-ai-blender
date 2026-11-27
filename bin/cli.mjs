@@ -9,6 +9,7 @@ import {resolveShot, renderShot, plateShot, readJson, writeJson} from '../lib/pi
 import {check, report, loadFacts} from '../lib/check.mjs';
 import {searchAssets, libraryPaths} from '../lib/assets.mjs';
 import {installSkill, removeSkill} from '../lib/install.mjs';
+import {banner} from '../lib/banner.mjs';
 
 const argv = process.argv.slice(2);
 const VAL = ['out', 'frames', 'still', 'samples', 'scale', 'every', 'video', 'start', 'seconds', 'matte', 'face', 'from', 'agent', 'dir', 'library', 'engine', 'device', 'limit', 'only'];
@@ -193,6 +194,7 @@ async function main() {
       break;
     }
     case 'install-skill':
+      log(banner());
       installSkill({agent: opt('agent', 'all'), dir: opt('dir'), project: flag('project'), dryRun: flag('dry-run')});
       log(`  then ask your agent: "make a 3D logo intro for my channel in Blender"`);
       break;
@@ -205,6 +207,7 @@ async function main() {
       const ex = readJson(path.join(KIT, 'shots', 'logo-hero', 'shot.json'));
       ex.name = 'logo-hero';
       writeJson(path.join(dir, 'shot.json'), ex);
+      log(banner());
       log(`demo: the CONNECT AI LAB logo shot, as a quick draft, in ${dir}`);
       printResult(await renderShot(resolveShot(dir), {...renderOpts(), draft: !flag('final')}));
       log(`  change a word or a colour in ${path.join(dir, 'shot.json')} and run: ${KIT_NAME} render ${path.relative(process.cwd(), dir) || '.'} --draft`);
@@ -214,6 +217,7 @@ async function main() {
       log(version);
       break;
     default:
+      log(banner());
       log(`${KIT_NAME} ${version}  ·  Open source by CONNECT AI LAB
 Say it, and Blender builds and renders it: lights, camera moves, materials, geometry nodes, 3D text, physics, your own video.
 
