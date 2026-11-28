@@ -1,8 +1,8 @@
 {
   "kit": "connect-ai-blender",
   "employee": {
-    "ko": "AI 블렌더 직원",
-    "en": "AI Blender artist"
+    "ko": "AI Blender 에이전트",
+    "en": "AI Blender Agent"
   },
   "by": "AI Mentor Jay",
   "brand": "CONNECT AI LAB",
