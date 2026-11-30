@@ -1,0 +1,70 @@
+{
+ "name": "gold-fractal",
+ "title": "Gold fractal with a glowing heart",
+ "titleKo": "가운데가 빛나는 금색 프랙탈",
+ "prompt": "Make a title background for my AI lecture: a gold fractal cube whose holes go on forever, turning slowly in the dark, light shafts through it, the camera pushing in towards its glowing heart.",
+ "promptKo": "내 AI 강의 타이틀 배경 만들어 줘. 구멍이 끝없이 이어지는 금색 프랙탈 큐브가 어둠 속에서 천천히 돌고, 그 사이로 빛줄기가 새어 나오고, 카메라가 빛나는 가운데 구멍으로 다가가게.",
+ "tags": [
+  "fractal",
+  "math",
+  "gold",
+  "infinite",
+  "pattern",
+  "title",
+  "background",
+  "lecture"
+ ],
+ "base": {
+  "what": "our own scene.py, inspired by Blender's CC0 demo file Repeat Zone Raymarch Fractal (library D12)",
+  "license": "CC0 idea, MIT code",
+  "url": "https://www.blender.org/download/demo-files/"
+ },
+ "render": {
+  "size": [
+   1920,
+   1080
+  ],
+  "fps": 30,
+  "seconds": 6,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "scene/script",
+   "id": "sponge",
+   "file": "scene.py",
+   "args": {
+    "level": 3,
+    "size": 2.0,
+    "spin": 25
+   },
+   "subject": "fractal"
+  },
+  {
+   "use": "camera/dolly-in",
+   "target": "fractal",
+   "start_fill": 0.6,
+   "fill": 2.6,
+   "az": 28,
+   "el": 16,
+   "lens": 40,
+   "fstop": 0
+  },
+  {
+   "use": "look/haze",
+   "density": 0.012,
+   "color": "#FFE2B8",
+   "size": 12,
+   "forward": 0.6
+  },
+  {
+   "use": "look/color",
+   "view": "AgX",
+   "look": "Punchy",
+   "exposure": 0.0
+  }
+ ],
+ "vertical": {
+  "fill": 1.45
+ }
+}

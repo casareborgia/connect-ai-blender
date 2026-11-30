@@ -1,0 +1,32 @@
+{
+ "kind": "light/sweep",
+ "title": "Sweep",
+ "description": "A bright strip of light that glides across the subject once, so a gold or chrome surface flashes from one side to the other (the classic logo shine).",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "A line of light sweeps across gold letters on a black mirror.",
+ "props": {
+  "target": "id to light (default null)",
+  "power": "brightness multiplier (default 1)",
+  "color": "light colour (default \"#FFE6BF\")",
+  "start": "when the sweep starts (seconds or %) (default \"20%\")",
+  "end": "when it ends (default \"80%\")",
+  "width": "strip width relative to the subject (default 0.12)",
+  "height": "how high above the subject it passes, in degrees (default 35)"
+ },
+ "example": {
+  "use": "light/sweep",
+  "target": "logo",
+  "start": "10%",
+  "end": "90%",
+  "power": 1.4
+ },
+ "family": "light",
+ "dur": 3,
+ "status": "ok"
+}

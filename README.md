@@ -1,8 +1,13 @@
-<p align="center"><b>Open source by CONNECT AI LAB</b> · <a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube</a> · <a href="https://www.aicitybuilders.com">aicitybuilders.com</a> · <a href="README.ko.md">한국어</a></p>
+<p align="center">
+  <b>CONNECT AI LAB</b> · AI education for everyone · 모두를 위한 AI 교육<br>
+  <a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube: CONNECT AI LAB</a> · <a href="https://www.aicitybuilders.com/vibecoding">Course: Visual Vibe Coding</a> · <a href="README.ko.md">한국어</a>
+</p>
 
-# connect-ai-blender
+# connect-ai-blender · AI Blender Agent
 
-**Say it, and Blender builds and renders it.** Light rigs, camera moves, materials, geometry nodes, 3D text, physics and your own 3D files are 57 small recipes. You (or your coding agent) list the ones you want in one JSON file. The kit starts Blender in the background, renders, and then checks every frame of its own work.
+**Say one sentence, get a finished Blender video.** The AI Blender Agent starts from the best base it can find for that sentence (our examples, a library of 122 licence-checked community Blender works, or a fresh find on GitHub), builds your version, renders it in 16:9 and 9:16 (frame-exact H.264, BT.709), checks every frame of its own work, and credits the authors it built on.
+
+Under it: 60 small recipes (light rigs, camera moves, materials, geometry nodes, 3D text, physics, your own 3D files) behind one JSON shot file, Blender started in the background (`blender -b`), or your open Blender through MCP when you want to watch.
 
 ![three finished shots: a logo intro, a product turntable, 3D letters inside the author's own video](docs/media/hero.webp)
 
@@ -16,7 +21,7 @@ flowchart LR
   S["shot.json<br/>one line per recipe"] --> K
   subgraph K["connect-ai-blender"]
     direction TB
-    R["57 recipes<br/>stage · light · camera · material<br/>geo nodes · text · physics · asset · look · plate"]
+    R["60 recipes<br/>stage · light · camera · material<br/>geo nodes · text · physics · asset · look · plate"]
     C["self-check<br/>black frames · framing · face · time"]
   end
   V["your own video<br/>(optional)"] --> K
@@ -43,14 +48,68 @@ Like mixed martial arts took the best moves of every style and made them work to
 
 > **Licences.** This kit is MIT. Blender is not part of it: you install Blender yourself (free, GPL) and the kit starts it as a program. No code from Blender or from any add-on is in this repository. The Python files that run inside Blender are MIT, which is GPL-compatible. Blender's licence does not apply to what you render or to the .blend files you save; the rights in models, textures and footage you bring in stay what they are. Details: [NOTICE.md](NOTICE.md).
 
+## From one sentence to a video
+
+| | Say | Base · credit |
+|---|---|---|
+| <img src="examples/01-logo-film/preview.jpg" width="260" alt="Gold logo film"> | "Make the opening of my channel: my name rises letter by letter out of a black mirror floor in brushed gold, a line of light sweeps across it, the camera pushes in slowly." | our recipes · idea from [mominbot999/blender-studio-skills](https://github.com/mominbot999/blender-studio-skills) (MIT) |
+| <img src="examples/02-night-shop/preview.jpg" width="260" alt="Rainy night shop diorama"> | "Make a night opening for my shop: a miniature street in the rain on a black stand, my shop sign glowing in gold, wet road with puddles, a street lamp and a parked car, the camera slowly circling." | our scene.py · inspired by [JiaYang-BUAA/blender-code-dioramas](https://github.com/JiaYang-BUAA/blender-code-dioramas) (MIT), no code copied |
+| <img src="examples/03-gold-fractal/preview.jpg" width="260" alt="Gold fractal"> | "Make a title background for my AI lecture: a gold fractal cube whose holes go on forever, turning slowly in the dark, light shafts through it, the camera pushing in towards its glowing heart." | our scene.py · idea from Blender's CC0 demo file Repeat Zone Raymarch Fractal |
+| <img src="examples/04-pocket-watch/preview.jpg" width="260" alt="Antique pocket watch"> | "Make a luxury product film for my watch shop: an antique pocket watch standing on a black pedestal, gold edge light, the camera gliding slowly around it, a soft shine passing over the case." | [Vintage Pocket Watch](https://polyhaven.com/a/vintage_pocket_watch) by Tal Swicegood, Poly Haven (CC0, download once) |
+
+```bash
+npx connect-ai-blender examples                          # the four, with the sentence and the credit
+npx connect-ai-blender find "a rainy night sign for my cafe"   # rank our examples, the library and GitHub for a sentence
+npx connect-ai-blender example night-shop --copy my-shop  # make it yours: change "sign" in my-shop/shot.json
+npx connect-ai-blender render my-shop --draft             # half size, quick look
+npx connect-ai-blender render my-shop                     # 16:9 final + check + mp4
+npx connect-ai-blender render my-shop --9x16              # the same shot as a 1080x1920 short
+npx connect-ai-blender example logo-film --video logo.mp4 # film a kit example as it is
+```
+
+With a coding agent (Claude Code, Codex, Antigravity, Cursor): `npx connect-ai-blender install`, open a new chat and say the sentence. The agent follows the same steps: find, pick the base and say why, build, draft, film 16:9 and 9:16, check, credit.
+
+## The community library
+
+`npx connect-ai-blender library` lists 122 Blender works, each with its repository, its licence (read from the licence text, not the GitHub label) and the lane it may be used in. 117 more were checked and left out, each with the reason, in [catalog/rejected.json](catalog/rejected.json) (most often: credit-required CC BY assets, or no licence shown).
+
+| Lane | Count | What you may do |
+|---|---|---|
+| adapt | 56 | MIT, Apache-2.0, BSD, ISC, Zlib, Unlicense or CC0 code: `fetch` copies it into your folder with the licence text and SOURCES.md, and runs nothing |
+| install | 30 | GPL add-ons (Sverchok, FLIP Fluids, Gaffer …): you install them in Blender yourself; their code is never copied |
+| assets | 25 | CC0 libraries and Blender's own demo files: download when you choose, keep the licence note |
+| inspired | 11 | prompts people shared: the agent writes its own code from the idea and credits "inspired by" |
+
+| Category | Works | For example |
+|---|---|---|
+| Geometry Nodes and procedural | 25 | Sverchok, Building Tools, tree-gen |
+| Agent and MCP tools | 22 | MCP for Blender, Blender Agent Skills |
+| Blender official demo files | 16 | Classroom, Fishy Cat |
+| Shared prompts | 11 | low-poly dungeon with a dragon, studio light and isometric camera |
+| Light, world and look | 9 | Gaffer, HDRI Sun Aligner |
+| Free asset libraries (CC0) | 9 | Poly Haven, ambientCG, Kenney |
+| Physics and simulation | 7 | FLIP Fluids, Molecular Nodes |
+| Letters and logos | 6 | Animation Nodes, Commotion |
+| Code-made dioramas and films | 6 | MIDIAnimator, Blender Code Dioramas |
+| Product and brand | 5 | Blender studio skills, product film skill |
+| Camera and cinematography | 3 | Camera Shakify, AutoCam Free |
+| Worlds and nature | 3 | Infinigen, earth-sim |
+
+## Find and fetch
+
+- `find "<sentence>"` turns the sentence into Blender words (Korean too), ranks our examples, the library and fresh GitHub repositories (`blender … stars:>5 pushed:>12mo`), and says the next command for each. GPL repositories come back in the install lane; repositories without a licence are skipped and named. `--offline` uses the library only.
+- `fetch <owner/repo> --to <folder>` makes a shallow copy in a temporary folder, reads the licence text, copies only code files (no .blend, models, textures or video unless you pass `--with-assets` after reading its credits), writes `LICENSE-<repo>.txt` and `SOURCES.md`, and never runs anything from the repository.
+- Browser mode (in the agent skill): with [ELDO Browser](https://eldobrowser.com) or Ego Lite, the agent also reads X and Threads for fresh Blender work and shared prompts, read only, in its own tab space.
+
 ## See it
 
 | | File | What to look at |
 |---|---|---|
+| Examples | [night-shop](docs/media/ex-night-shop.mp4) · [9:16](docs/media/ex-night-shop-9x16.mp4) · [logo-film](docs/media/ex-logo-film.mp4) · [gold-fractal](docs/media/ex-gold-fractal.mp4) · [pocket-watch](docs/media/ex-pocket-watch.mp4) | the four examples above, 6 s each, rendered by `example <name> --video` (1280-wide copies) |
 | Logo intro | [logo-hero.mp4](docs/media/logo-hero.mp4) | `shots/logo-hero`: letters rise from a mirror floor, 7 recipes |
 | Product | [gold-product.mp4](docs/media/gold-product.mp4) | `shots/gold-product`: a bottle made from a profile curve, one full turn that loops |
 | In my video | [in-my-video.mp4](docs/media/in-my-video.mp4) | `shots/in-my-video`: gold letters beside the author and a blurred knot on the shelf behind him; he is never re-rendered |
-| Catalog | [docs/index.html](docs/index.html) | all 57 recipes as playing clips, each with the sentence that asks for it |
+| Catalog | [docs/index.html](docs/index.html) | all 60 recipes as playing clips, each with the sentence that asks for it |
 | Sheet | [catalog_sheet.jpg](docs/media/catalog_sheet.jpg) | one still per recipe |
 
 ## Try it
@@ -75,9 +134,9 @@ npx connect-ai-blender render my-intro --draft     # half size, seconds per fram
 npx connect-ai-blender render my-intro             # the final + check + mp4
 ```
 
-With a coding agent (Claude Code, Codex, Antigravity): `npx connect-ai-blender install-skill`, then ask it to "make a 3D logo intro for my channel" or "put a gold 3D object in my video, behind me".
+With a coding agent (Claude Code, Codex, Antigravity, Cursor): `npx connect-ai-blender install`, then ask it to "make a 3D logo intro for my channel" or "put a gold 3D object in my video, behind me".
 
-## The catalog
+## The recipe catalog
 
 `npx connect-ai-blender catalog` lists everything. Every recipe has an example shot in `catalog/<kind>/shot.json` that was rendered for [the catalog page](docs/index.html).
 
@@ -176,19 +235,22 @@ The `.glb` opens in a web page, in three.js and in AR viewers: shapes, simple ma
 - A tripod shot only for camera match. No camera tracking yet.
 - The person matte is automatic on macOS only.
 - Tested on macOS with Apple Silicon and Blender 5.2 LTS. The Windows and Linux paths are written but were not run by us.
-- Blender's Metal backend sometimes stops while it compiles its render kernels. The kit starts it again (up to three times) and keeps the frames already on disk.
+- On Apple GPUs Blender sometimes stops (a kernel compile abort, a "Command buffer not completed" GPU fault, or a hang). The kit starts it again and keeps the frames already on disk; a hang is stopped after 5 minutes without output. `CAB_METALRT=off` turns hardware ray tracing off on a Mac that keeps faulting.
+- The library is a list we checked on 2026-11-30; licences and repositories can change. `fetch` reads the licence again when it copies.
 - No characters, no rigs, no model generation. This kit lights, shoots and places things; it does not sculpt them.
 - Not everything should be 3D. Titles, numbers and explanations on screen are a job for 2D motion graphics ([connect-ai-video-motion](https://github.com/wonseokjung/connect-ai-video-motion)).
 
 ## What is in here
 
 ```
-bin/cli.mjs        the command: doctor, demo, catalog, new, render, check, export, gallery, assets, live, install-skill
+bin/cli.mjs        the command: doctor, demo, catalog, new, render, check, export, gallery, assets, live, examples, example, library, find, fetch, install
 lib/               find Blender, run it, check, ffmpeg, asset search, camera-match pipeline, skill installer
 blender/run.py     entry point inside Blender
 blender/cab/       the recipes (Python, bpy)
-catalog/           per recipe: shot.json (the example) + meta.json; catalog.json; more.json (what is not in the kit, and why)
+catalog/           community.json (122 works) and rejected.json (117, with reasons); per recipe: shot.json (the example) + meta.json; catalog.json; more.json (what is not in the kit, and why)
 shots/             three finished shots
+examples/          four sentences that became videos (shot.json, scene.py, credit)
+assets/fonts/      Libre Bodoni (SIL OFL), the brand serif for "font": "brand"
 assets/cc0/        three small CC0 files so the examples run
 docs/sample/       5 s of the author for the camera-match examples (repository only, not in the npm package)
 skill/SKILL.md     what a coding agent reads
@@ -196,11 +258,40 @@ tests/             node tests/run.mjs  (add --blender to build every recipe with
 docs/              the catalog page and media
 ```
 
-## Made by
+<!-- team:start -->
+## CONNECT AI LAB's AI agents · ELDO Browser
 
-**CONNECT AI LAB**, AI education for everyone. This kit is the tool for lessons 8 and 9 of the Visual Vibe Coding course by AI Mentor Jay.
+I build AI agents in the open, one by one: agents become a team, and teams become an AI company. Grab the one you need, or install the 14 in the ELDO set with [ELDO Browser](https://eldobrowser.com) and [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo) (`npx github:wonseokjung/eldo`). The AI Blender Agent is not in that set yet.
 
-- YouTube: [youtube.com/@CONNECT-AI-LAB](https://www.youtube.com/@CONNECT-AI-LAB)
-- Courses: [aicitybuilders.com](https://www.aicitybuilders.com)
+<table>
+<tr><td width="34%" valign="top"><b>ELDO Browser · Open-Source Hub</b><br><a href="https://eldobrowser.com"><code>eldobrowser.com</code></a> · <a href="https://github.com/wonseokjung/eldo"><code>eldo</code></a></td><td valign="top">The free Browser for AI Agents (Apple Notarized macOS &amp; Windows). Sign in once; AI agents work in isolated gold spaces and hand off auth and payments to you.</td></tr>
+<tr><td width="34%" valign="top"><b>AI autonomous company HQ</b><br><a href="https://github.com/wonseokjung/connect-ai-autonomous-company"><code>connect-ai-autonomous-company</code></a></td><td valign="top">Local AI company OS connecting your life, AI agents, automations, and ELDO browser.</td></tr>
+<tr><td width="34%" valign="top"><b>AI Developer Agent</b><br><a href="https://github.com/wonseokjung/connect-ai-developer"><code>connect-ai-developer</code></a></td><td valign="top">One sentence in, a service with sign-up, database, test payments, GitHub and deploy plans out.</td></tr>
+<tr><td width="34%" valign="top"><b>AI Accounting Agent</b><br><a href="https://github.com/wonseokjung/connect-ai-accountant"><code>connect-ai-accountant</code></a></td><td valign="top">Receipts, 홈택스, card and bank in. A monthly sheet and a package for your tax accountant out.</td></tr>
+<tr><td width="34%" valign="top"><b>AI Marketing Agent</b><br><a href="https://github.com/wonseokjung/connect-ai-marketer"><code>connect-ai-marketer</code></a></td><td valign="top">A team of 8 agents handling replies, social listening and YouTube uploads 24/7 in your browser.</td></tr>
+<tr><td width="34%" valign="top"><b>AI Writing Agent</b><br><a href="https://github.com/wonseokjung/connect-ai-writer"><code>connect-ai-writer</code></a></td><td valign="top">Give it one video or topic; it researches and writes platform posts in your voice, with pictures.</td></tr>
+<tr><td width="34%" valign="top"><b>AI Business Analysis Agent</b><br><a href="https://github.com/wonseokjung/reversebusiness"><code>reversebusiness</code></a></td><td valign="top">Give it a website URL, and it breaks down how that business makes money and designs your version.</td></tr>
+<tr><td width="34%" valign="top"><b>AI Image Agent</b><br><a href="https://github.com/wonseokjung/connect-ai-image"><code>connect-ai-image</code></a></td><td valign="top">Free-first local ComfyUI + FLUX or logged-in browser image series for every platform.</td></tr>
+<tr><td width="34%" valign="top"><b>AI Presentation Agent</b><br><a href="https://github.com/wonseokjung/connect-ai-slides-web"><code>connect-ai-slides-web</code></a></td><td valign="top">Turn a few lines or an old PPT into a motion-first 3D web deck and a real PowerPoint (.pptx) file.</td></tr>
+<tr><td width="34%" valign="top"><b>AI Web 3D Agent</b><br><a href="https://github.com/wonseokjung/connect-ai-three"><code>connect-ai-three</code></a></td><td valign="top">Say it: it finds the best community three.js work, films it in 16:9 and 9:16 and credits the authors.</td></tr>
+<tr><td width="34%" valign="top"><b>AI Blender Agent</b> · <b>this one</b><br><a href="https://github.com/wonseokjung/connect-ai-blender"><code>connect-ai-blender</code></a></td><td valign="top">Say it: it starts from the best community Blender work, renders 16:9 and 9:16, checks every frame and credits the authors.</td></tr>
+<tr><td width="34%" valign="top"><b>AI Motion Graphics Agent</b><br><a href="https://github.com/wonseokjung/connect-ai-motion"><code>connect-ai-motion</code></a></td><td valign="top">Give it a few lines of text, and it makes a 16:9 and 9:16 motion graphics video. No footage needed.</td></tr>
+<tr><td width="34%" valign="top"><b>AI Video Editing Agent</b><br><a href="https://github.com/wonseokjung/connect-ai-video-motion"><code>connect-ai-video-motion</code></a></td><td valign="top">Give it your video, and it puts 80 body-aware motion graphics in the empty space around you.</td></tr>
+<tr><td width="34%" valign="top"><b>AI XR Agent</b><br><a href="https://github.com/wonseokjung/connect-ai-xr"><code>connect-ai-xr</code></a></td><td valign="top">Give it one sentence, and it makes a WebXR app for Meta Quest passthrough AR, VR, and desktop.</td></tr>
+<tr><td width="34%" valign="top"><b>AI Product Photo Agent</b><br><a href="https://github.com/wonseokjung/connect-ai-product-photo"><code>connect-ai-product-photo</code></a></td><td valign="top">Drop phone product photos in a folder and get platform-ready studio shots keeping real sharp labels.</td></tr>
+<tr><td width="34%" valign="top"><b>AI Translation Agent</b><br><a href="https://github.com/wonseokjung/connect-ai-localizer"><code>connect-ai-localizer</code></a></td><td valign="top">Rewrite your Korean post or subtitles natively for English, Japanese and Spanish in your own voice.</td></tr>
+</table>
+<!-- team:end -->
 
-MIT License. See [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
+---
+
+I teach how to build tools like this with your own AI agent in [Visual Vibe Coding](https://www.aicitybuilders.com/vibecoding).
+
+<table><tr>
+<td width="140" valign="top"><img src="docs/brand/jay.jpg" width="128" alt="AI Mentor Jay"></td>
+<td valign="top"><b>Made by AI Mentor Jay</b> · CONNECT AI LAB<br>
+I'll keep releasing AI agents as open source, one by one, growing them from agents into teams and into an AI company, and show how on YouTube and in my course.<br>
+<a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube</a> · <a href="https://www.aicitybuilders.com/vibecoding">Visual Vibe Coding</a> · <a href="https://github.com/wonseokjung">More open source</a></td>
+</tr></table>
+
+MIT · CONNECT AI LAB · [LICENSE](LICENSE) · [NOTICE.md](NOTICE.md)

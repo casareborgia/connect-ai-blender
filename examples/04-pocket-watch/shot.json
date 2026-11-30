@@ -1,0 +1,101 @@
+{
+ "name": "pocket-watch",
+ "title": "Antique pocket watch on a pedestal",
+ "titleKo": "받침대 위 앤티크 회중시계",
+ "prompt": "Make a luxury product film for my watch shop: an antique pocket watch standing on a black pedestal, gold edge light, the camera gliding slowly around it, a soft shine passing over the case.",
+ "promptKo": "우리 시계 가게 고급 제품 영상 만들어 줘. 검은 받침대 위에 세워 둔 앤티크 회중시계, 금빛 테두리 조명, 카메라가 천천히 옆으로 돌고, 케이스 위로 은은한 빛이 지나가게.",
+ "tags": [
+  "watch",
+  "product",
+  "turntable",
+  "luxury",
+  "gold",
+  "shop",
+  "commercial",
+  "jewel"
+ ],
+ "base": {
+  "what": "Vintage Pocket Watch by Tal Swicegood, Poly Haven (CC0 model) + our recipes",
+  "license": "CC0",
+  "url": "https://polyhaven.com/a/vintage_pocket_watch"
+ },
+ "asset": {
+  "name": "Vintage Pocket Watch",
+  "by": "Tal Swicegood",
+  "source": "https://polyhaven.com/a/vintage_pocket_watch",
+  "license": "CC0"
+ },
+ "render": {
+  "size": [
+   1920,
+   1080
+  ],
+  "fps": 30,
+  "seconds": 6,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/infinity-cove",
+   "color": "#070708",
+   "roughness": 0.45
+  },
+  {
+   "use": "stage/pedestal",
+   "id": "base",
+   "shape": "round",
+   "radius": 0.34,
+   "height": 0.08,
+   "color": "#0B0B0C",
+   "roughness": 0.2
+  },
+  {
+   "use": "asset/model",
+   "id": "watch",
+   "file": "models/vintage_pocket_watch/vintage_pocket_watch_2k.gltf",
+   "height": 0.5,
+   "at": [
+    0,
+    0,
+    0.08
+   ],
+   "license": "CC0"
+  },
+  {
+   "use": "light/rim-gold",
+   "target": "watch",
+   "power": 1.1,
+   "fill": 0.12
+  },
+  {
+   "use": "light/window-strips",
+   "target": "watch",
+   "power": 0.35,
+   "count": 2
+  },
+  {
+   "use": "light/sweep",
+   "target": "watch",
+   "power": 0.4,
+   "start": "30%",
+   "end": "85%",
+   "height": 25
+  },
+  {
+   "use": "camera/orbit",
+   "target": "watch",
+   "degrees": 64,
+   "az": -32,
+   "el": 8,
+   "fill": 0.74,
+   "lens": 85,
+   "fstop": 2.8
+  },
+  {
+   "use": "look/color",
+   "view": "AgX",
+   "look": "Medium High Contrast",
+   "exposure": 0.0
+  }
+ ]
+}

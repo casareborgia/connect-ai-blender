@@ -9,17 +9,19 @@ import {resolveShot, renderShot, plateShot, readJson, writeJson} from '../lib/pi
 import {check, report, loadFacts} from '../lib/check.mjs';
 import {searchAssets, libraryPaths} from '../lib/assets.mjs';
 import {installSkill, removeSkill} from '../lib/install.mjs';
-import {banner} from '../lib/banner.mjs';
+import {banner, lang} from '../lib/banner.mjs';
+import {listExamples, findExample, copyExample, formatExamples} from '../lib/examples.mjs';
+import {find, formatFind, fetchRepo, loadLibrary} from '../lib/scout.mjs';
 
 const argv = process.argv.slice(2);
-const VAL = ['out', 'frames', 'still', 'samples', 'scale', 'every', 'video', 'start', 'seconds', 'matte', 'face', 'from', 'agent', 'dir', 'library', 'engine', 'device', 'limit', 'only'];
+const VAL = ['copy', 'video', 'to', 'limit', 'category', 'lane', 'out', 'frames', 'still', 'samples', 'scale', 'every', 'video', 'start', 'seconds', 'matte', 'face', 'from', 'agent', 'dir', 'library', 'engine', 'device', 'limit', 'only'];
 const flag = (n) => argv.includes('--' + n);
 const opt = (n, d = null) => {
   const i = argv.indexOf('--' + n);
   return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : d;
 };
 const pos = argv.filter((a, i) => !a.startsWith('--') && !(i > 0 && argv[i - 1].startsWith('--') && VAL.includes(argv[i - 1].slice(2))));
-const cmd = pos[0] || 'help';
+const cmd = pos[0] || (flag('version') || argv.includes('-v') ? 'version' : 'help');
 const log = (...a) => console.log(...a);
 const version = readJson(path.join(KIT, 'package.json'), {}).version;
 
@@ -43,6 +45,22 @@ function printResult(r) {
   if (!c.ok) process.exitCode = 1;
 }
 
+// --9x16: the same shot as a vertical video (1080x1920). Cameras refit by themselves; the shot file is not changed.
+function vertical(shot, into) {
+  if (!flag('9x16') || shot.spec.plate) return shot;
+  const [w, h] = shot.spec.render?.size || [1920, 1080];
+  const H = Math.max(w, h), W = Math.round(H * 9 / 16 / 2) * 2;   // a real 9:16 canvas, whatever the source shape
+  // "vertical": {"fill": 1.3} in a shot makes its cameras frame the subject closer in the tall frame
+  const k = Number(shot.spec.vertical?.fill) || 1;
+  const steps = (shot.spec.steps || []).map((st) => (k !== 1 && /^camera\//.test(st.use || '') ? {...st, ...(st.fill ? {fill: +(st.fill * k).toFixed(3)} : {}), ...(st.start_fill ? {start_fill: +(st.start_fill * k).toFixed(3)} : {})} : st));
+  const spec = {...shot.spec, steps, name: `${shot.name}-9x16`, render: {...(shot.spec.render || {}), size: [W, H]}};
+  const out = path.resolve(into || opt('out') || path.join(shot.dir, 'out-9x16'));
+  fs.mkdirSync(out, {recursive: true});
+  const file = path.join(out, 'shot-9x16.json');
+  writeJson(file, spec);
+  return {file, dir: shot.dir, spec, name: spec.name, srcDir: shot.dir, out};
+}
+
 function renderOpts() {
   return {out: opt('out'), draft: flag('draft'), still: flag('still') ? (opt('still') ?? true) : null, frames: opt('frames'), every: opt('every') ? Number(opt('every')) : null,
     samples: opt('samples') ? Number(opt('samples')) : null, scale: opt('scale') ? Number(opt('scale')) : null, blend: flag('blend'), fresh: flag('fresh'),
@@ -51,6 +69,10 @@ function renderOpts() {
 
 async function main() {
   switch (cmd) {
+    case 'version': {
+      log(`connect-ai-blender ${version}`);
+      break;
+    }
     case 'doctor': {
       log(`${KIT_NAME} ${version}`);
       const b = findBlender();
@@ -114,14 +136,14 @@ async function main() {
       break;
     }
     case 'render': {
-      const shot = resolveShot(pos[1]);
+      const shot = vertical(resolveShot(pos[1]));
       if (shot.spec.plate?.video || opt('video')) {
         log(`${shot.name}: camera match into ${shot.spec.plate?.video || opt('video')}${flag('draft') ? ' (draft: half size)' : ''}`);
         const abs = (p) => (p ? path.resolve(p) : null); // paths typed on the command line are relative to where you stand, not to the shot
         printResult(await plateShot(shot, {...renderOpts(), video: abs(opt('video')), start: opt('start'), seconds: opt('seconds'), matte: abs(opt('matte')), face: opt('face')}));
       } else {
         log(`${shot.name}: ${shot.spec.steps?.length || 0} steps${flag('draft') ? ' (draft: half size, 16 samples)' : ''}`);
-        printResult(await renderShot(shot, renderOpts()));
+        printResult(await renderShot(shot, {...renderOpts(), ...(shot.srcDir ? {dir: shot.srcDir, out: shot.out} : {})}));
       }
       break;
     }
@@ -193,6 +215,72 @@ async function main() {
       log(code);
       break;
     }
+    case 'examples': {
+      const ko = lang() === 'ko' || flag('ko');
+      log(banner());
+      log(`${listExamples().length} examples. Each is a sentence that became a finished video, with the base it started from.\n`);
+      log(formatExamples(listExamples(), ko));
+      log(`\n  see one: example <name>   copy it: example <name> --copy <folder>   film it: example <name> --video out.mp4 [--9x16] [--draft]`);
+      break;
+    }
+    case 'example': {
+      const ex = findExample(pos[1]);
+      if (!ex) throw new Error(`No example "${pos[1] || ''}". Run "examples" to see them: ${listExamples().map((e) => e.name).join(', ')}`);
+      if (opt('copy')) {
+        const d = copyExample(ex, opt('copy'));
+        log(`  copied ${ex.folder} to ${d}\n  next: ${KIT_NAME} render ${path.relative(process.cwd(), d) || '.'} --draft`);
+        for (const n of ex.needs) log(`  needs: ${n.file} (${n.license}) from ${n.from}: put it at ${path.join(d, n.file)}`);
+        break;
+      }
+      if (opt('video') || flag('video')) {
+        if (ex.needs.length) throw new Error(`${ex.name} needs ${ex.needs.map((n) => `${n.file} (${n.license}, ${n.from})`).join(', ')}. Copy the example (--copy <folder>), put the file there, then render the copy.`);
+        const out = path.resolve(opt('video', `${ex.name}${flag('9x16') ? '-9x16' : ''}.mp4`));
+        const work = path.join(path.dirname(out), `.${path.basename(out, '.mp4')}-frames`);
+        const shot = vertical(resolveShot(ex.dir), work);
+        const r = await renderShot(shot, {...renderOpts(), out: work, ...(shot.srcDir ? {dir: shot.srcDir} : {})});
+        if (r.mp4) { fs.copyFileSync(r.mp4, out); r.mp4 = out; }
+        printResult(r);
+        break;
+      }
+      log(`${ex.folder}  ${ex.title}${ex.titleKo ? '  ·  ' + ex.titleKo : ''}`);
+      log(`  say:  ${ex.prompt}`);
+      if (ex.promptKo) log(`  말:   ${ex.promptKo}`);
+      if (ex.base) log(`  base: ${ex.base.what}\n        ${ex.base.license}${ex.base.url ? ' · ' + ex.base.url : ''}`);
+      log(`  ${ex.size[0]}x${ex.size[1]}, ${ex.seconds} s · files: ${fs.readdirSync(ex.dir).filter((f) => !f.startsWith('.')).join(', ')}`);
+      for (const n of ex.needs) log(`  needs: ${n.file} (${n.license}) from ${n.from}`);
+      log(`  film it: example ${ex.name} --video ${ex.name}.mp4  (add --9x16 for a vertical one, --draft for a quick look)`);
+      break;
+    }
+    case 'library': {
+      const lib = loadLibrary();
+      const ko = lang() === 'ko' || flag('ko');
+      const lane = opt('lane');
+      const items = lib.filter((c) => (!lane || c.use === lane) && (!opt('category') || (c.category + ' ' + c.categoryTitle).toLowerCase().includes(opt('category').toLowerCase())));
+      if (flag('json')) { log(JSON.stringify(items, null, 1)); break; }
+      const cats = [...new Set(items.map((c) => c.categoryTitle))];
+      for (const cat of cats) {
+        const rows = items.filter((c) => c.categoryTitle === cat);
+        log(`\n${ko ? rows[0].categoryKo || cat : cat} (${rows.length})`);
+        for (const c of rows) log(`  ${c.id.padEnd(4)} ${c.use.padEnd(8)} ${(c.license || '').padEnd(12)} ${c.title}${c.stars ? ` · ${c.stars} stars` : ''}\n       ${ko ? c.whatKo || c.what : c.what}`);
+      }
+      const rej = readJson(path.join(KIT, 'catalog', 'rejected.json'), []);
+      log(`\n${items.length} works (${['adapt', 'install', 'assets', 'inspired'].map((l) => `${items.filter((c) => c.use === l).length} ${l}`).join(', ')}), licences read from the licence text on ${lib[0]?.verified || ''}. ${rej.length} more were checked and left out: catalog/rejected.json.`);
+      log('  adapt = permissive code you may change, with credit · install = GPL add-on you install in Blender yourself (its code is never copied) · assets = CC0 files · inspired = an idea or prompt, we write our own');
+      break;
+    }
+    case 'find': {
+      const sentence = pos.slice(1).join(' ');
+      if (!sentence) throw new Error('find "<one sentence>", for example: find "a rainy night shop with a gold sign"');
+      const r = await find(sentence, {offline: flag('offline'), limit: Number(opt('limit', 6)), onNote: () => {}});
+      if (flag('json')) log(JSON.stringify(r, null, 1)); else log(formatFind(r));
+      break;
+    }
+    case 'fetch': {
+      const r = await fetchRepo(pos[1], opt('to'), {withAssets: flag('with-assets')});
+      log(`  ${r.repo} @ ${r.sha.slice(0, 12)}, ${r.license}: ${r.copied} files copied to ${r.to}, ${r.left} left out (see SOURCES.md). Nothing was run.`);
+      break;
+    }
+    case 'install':
     case 'install-skill':
       log(banner());
       installSkill({agent: opt('agent', 'all'), dir: opt('dir'), project: flag('project'), dryRun: flag('dry-run')});
@@ -219,7 +307,8 @@ async function main() {
     default:
       log(banner());
       log(`${KIT_NAME} ${version}  ·  Open source by CONNECT AI LAB
-Say it, and Blender builds and renders it: lights, camera moves, materials, geometry nodes, 3D text, physics, your own video.
+The AI Blender Agent: one sentence becomes a finished Blender video (16:9 and 9:16, H.264 BT.709), starting from the
+best base it can find (our examples, a licence-checked community library, or a fresh GitHub find), always with credit.
 
   doctor [--gpu]                 is Blender found, is ffmpeg found, does a test frame render
   demo                           render the built-in logo shot as a draft
@@ -229,13 +318,19 @@ Say it, and Blender builds and renders it: lights, camera moves, materials, geom
          --still [frame]         one frame only          --frames 1-24,48   only these frames
          --samples N --scale 0.5 quality overrides       --blend            also save scene.blend
          --video clip.mp4        camera match: render into your own video, behind you (--start, --seconds, --matte, --face)
+         --9x16                  the same shot as a vertical 1080x1920 video (cameras refit)
          --layer                 also write a transparent ProRes 4444 .mov for an editor
   check <shot>                   run the self-check again on what is on disk
   export <shot> [--blend]        the scene as out/<name>.glb (web, three.js, AR), and a .blend with --blend
   gallery [dir]                  a small still of every catalog example on one sheet
   assets [model|hdri|material] [words]   search the 3D files you already have (CC0 / your own by default)
   live <shot>                    print the Python to build this shot inside an open Blender (for MCP for Blender)
-  install-skill [--agent claude|codex|antigravity]   teach your coding agent this kit
+  examples                       our working examples: each one a sentence, its base and its credit
+  example <name> [--video out.mp4] [--9x16] [--draft] [--copy <folder>]   see, film or copy one
+  library [--lane adapt|install|assets|inspired] [--category words]   community Blender works, licence-checked
+  find "<one sentence>" [--offline]   rank our examples, the library and fresh GitHub finds for that sentence
+  fetch <owner/repo> --to <folder>    copy licence-cleared code only, with the licence text and SOURCES.md (nothing is run)
+  install [--agent claude|codex|cursor|antigravity]   teach your coding agent this kit (same as install-skill)
 
 A shot is one JSON file: {"render": {...}, "steps": [{"use": "text/extruded", "text": "HELLO"}, {"use": "light/rim-gold"}, {"use": "camera/dolly-in"}]}
 YouTube: https://www.youtube.com/@CONNECT-AI-LAB  ·  Courses: https://www.aicitybuilders.com`);

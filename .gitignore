@@ -5,3 +5,8 @@ cab-gallery/
 *.log
 .DS_Store
 .connect-ai-blender.json
+__pycache__/
+*.pyc
+.*-frames/
+out-9x16/
+examples/*/models/

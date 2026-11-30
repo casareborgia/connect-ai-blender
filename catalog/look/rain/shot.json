@@ -1,0 +1,12 @@
+{
+ "name": "look-rain",
+ "prompt": "Rain falls around a black knot under a cold light.",
+ "render": {"size": [1280, 720], "fps": 24, "seconds": 3, "samples": 96, "motion_blur": true},
+ "steps": [
+  {"use": "stage/gloss-floor"},
+  {"use": "object/primitive", "id": "knot", "shape": "knot", "size": 1.0, "float": 0.25, "material": "material/satin-black"},
+  {"use": "light/rim-gold", "power": 1.2},
+  {"use": "look/rain", "target": "knot", "count": 900, "speed": 6.5, "length": 0.14, "glow": 0.3, "margin": 0.6},
+  {"use": "camera/still", "fill": 0.5, "el": 8}
+ ]
+}

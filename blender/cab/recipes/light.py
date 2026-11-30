@@ -239,3 +239,25 @@ def gobo(ctx, oid, target, power, color, slats, angle, side):
     ctx.facts["lights"] += 1
     ctx.objects[oid] = ob
     return None
+
+
+@recipe("light/sweep", "A bright strip of light that glides across the subject once, so a gold or chrome surface flashes from one side to the other (the classic logo shine).",
+        {"target": [None, "id to light"], "power": [1.0, "brightness multiplier"], "color": ["#FFE6BF", "light colour"],
+         "start": ["20%", "when the sweep starts (seconds or %)"], "end": ["80%", "when it ends"], "width": [0.12, "strip width relative to the subject"],
+         "height": [35.0, "how high above the subject it passes, in degrees"]})
+def sweep(ctx, oid, target, power, color, start, end, width, height):
+    c, r = ctx.center_radius(target)
+    d = max(r * 2.4, 1.0)
+    P = power * 400 * d * d
+    ob = area(ctx, oid, polar(c, d, -70, height), c, r * width * 2, P, color, size_y=r * 4.0)
+    f0, f1 = ctx.frame(start), ctx.frame(end)
+    for f, az in ((f0, -70), (f1, 70)):
+        ob.location = polar(c, d, az, height)
+        ob.rotation_euler = (c - ob.location).to_track_quat("-Z", "Y").to_euler()
+        ob.keyframe_insert("location", frame=f)
+        ob.keyframe_insert("rotation_euler", frame=f)
+    try:
+        ob.visible_camera = False
+    except Exception:
+        pass
+    return None

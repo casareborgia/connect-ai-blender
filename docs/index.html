@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>connect-ai-blender · Open source by CONNECT AI LAB</title>
-<meta name="description" content="Say it, and Blender builds and renders it. 57 scene recipes, 3D inside your own video, and a self-check that reads every frame.">
+<title>AI Blender Agent · CONNECT AI LAB</title>
+<meta name="description" content="The AI Blender Agent of CONNECT AI LAB: one sentence becomes a finished Blender video in 16:9 and 9:16, built on the best community work it can find, checked frame by frame, with credit.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root { --ink: #050506; --panel: #0c0c0e; --line: #1d1d21; --gold: #D6892A; --gold-hi: #F2B45A; --ivory: #EBE2D2; --dim: #8d8a84; }
   * { box-sizing: border-box; }
@@ -89,6 +91,40 @@
     tr { border-top: 1px solid var(--line); padding: 8px 0; }
     .npx { display: flex; }
   }
+  h1, h2, .serif { font-family: "Libre Bodoni", "Bodoni 72", "Didot", Georgia, serif; }
+  h1 { font-weight: 400; letter-spacing: -.01em; }
+  h1 em { font-style: italic; }
+  h2 { font-weight: 400; }
+  .stage.v916 { aspect-ratio: auto; display: flex; justify-content: center; background: #000; }
+  .stage.v916 video { width: auto; height: min(78vh, 900px); aspect-ratio: 9 / 16; object-fit: cover; }
+  .ratio { position: absolute; right: 14px; top: 14px; display: flex; gap: 6px; z-index: 2; }
+  .ratio button { border: 1px solid #3a2c17; background: rgba(5,5,6,.7); color: var(--ivory); font: 400 10px/1 inherit; letter-spacing: .24em; padding: 8px 10px; cursor: pointer; }
+  .ratio button.on { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  .three.four { grid-template-columns: repeat(4, 1fr); }
+  .three .base { display: block; margin-top: 8px; font-size: 11px; color: var(--dim); letter-spacing: .02em; }
+  .stage .soon { position: absolute; inset: 0; display: grid; place-items: center; color: var(--dim); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; }
+  .how.five { grid-template-columns: repeat(5, 1fr); }
+  .lanes { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); margin-bottom: 22px; }
+  .lanes div { padding: 20px; border-right: 1px solid var(--line); }
+  .lanes div:last-child { border-right: 0; }
+  .lanes b { display: block; font-family: "Libre Bodoni", Georgia, serif; font-weight: 400; font-size: 44px; color: var(--gold); line-height: 1; }
+  .lanes small { display: block; margin: 8px 0 6px; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-hi); }
+  .lanes p { margin: 0; font-size: 13px; color: var(--dim); }
+  .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .cats div { border: 1px solid var(--line); background: var(--panel); padding: 16px; }
+  .cats h3 { margin: 0 0 4px; font-weight: 400; font-size: 17px; }
+  .cats h3 i { font-style: normal; color: var(--gold); margin-left: 8px; font-size: 13px; }
+  .cats ul { margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; color: #cfc8ba; }
+  .cats li { padding: 3px 0; }
+  .cats li span { color: var(--dim); font-size: 11px; margin-left: 6px; }
+  @media (max-width: 760px) {
+    .three.four, .how.five, .lanes { grid-template-columns: 1fr; }
+    .lanes div { border-right: 0; border-bottom: 1px solid var(--line); }
+    .stage.v916 video { height: 70vh; }
+    .stage .cap { display: none; }
+    .ratio { right: 8px; top: 8px; }
+    .ratio button { padding: 5px 7px; font-size: 9px; }
+  }
 </style>
 </head>
 <body>
@@ -99,28 +135,41 @@
   </div>
 
   <header class="hero">
-    <h1>Say it, and <em>Blender</em><br>builds and renders it.</h1>
-    <p class="lead">The tool to use when you want a 3D shot (a logo intro, a product turntable, a 3D object inside your own video) and you would rather ask for it than learn every menu in Blender.</p>
-    <div class="npx"><code><i>npx</i> connect-ai-blender demo</code><button class="copy" data-copy="npx connect-ai-blender demo">Copy</button></div>
-    <div class="facts"><span><b id="n-recipes">57</b> recipes, every one rendered below</span><span><b>1</b> JSON file per shot</span><span><b>0</b> npm dependencies</span><span>Blender is started as a program, your open Blender is not touched</span></div>
+    <h1>One sentence.<br>A finished <em>Blender</em> film.</h1>
+    <p class="lead">The AI Blender Agent starts from the best base it can find for your sentence (our examples, 122 licence-checked community Blender works, or a fresh GitHub find), builds your version, renders it in 16:9 and 9:16, checks every frame, and credits the authors.</p>
+    <div class="npx"><code><i>npx</i> connect-ai-blender find "a rainy night sign for my cafe"</code><button class="copy" data-copy='npx connect-ai-blender find "a rainy night sign for my cafe"'>Copy</button></div>
+    <div class="facts"><span><b id="n-ex">4</b> examples, each a sentence</span><span><b id="n-lib">122</b> community works, licence read</span><span><b id="n-recipes">60</b> recipes</span><span><b>16:9</b> and <b>9:16</b>, H.264 BT.709</span></div>
 
-    <div class="stage"><video id="hero" muted playsinline autoplay loop poster="media/logo-hero.jpg" src="media/logo-hero.mp4"></video><div class="cap" id="hero-cap"><span>shots/logo-hero</span> · 7 lines of JSON</div></div>
-    <div class="three" id="three"></div>
+    <div class="stage" id="stage"><div class="ratio"><button data-r="169" class="on">16:9</button><button data-r="916">9:16</button></div><video id="hero" muted playsinline autoplay loop></video><div class="cap" id="hero-cap"></div></div>
+    <div class="three four" id="three"></div>
   </header>
 
   <section>
-    <h2>How it works</h2>
-    <p class="sub">A shot is a list of recipes. Change one line and only that part of the scene changes.</p>
-    <div class="how">
-      <div><small>01</small><h3>Say it</h3><p>You or your coding agent turn the request into <code>shot.json</code>: a stage, a subject, a light rig, a camera move.</p></div>
-      <div><small>02</small><h3>Draft</h3><p><code>render --draft</code> gives a half-size preview in seconds per frame, with a contact sheet.</p></div>
-      <div><small>03</small><h3>Render</h3><p>Blender runs in the background on your GPU. One render at a time, always.</p></div>
-      <div><small>04</small><h3>Check</h3><p>Every frame is read from disk: black frames, framing, text size, time, and in your own video: your face.</p></div>
+    <h2>How the agent works</h2>
+    <p class="sub">The same five steps on every prompt, in Claude Code, Codex, Antigravity or Cursor (<code>npx connect-ai-blender install</code>).</p>
+    <div class="how five">
+      <div><small>01</small><h3>Find</h3><p><code>find</code> ranks our examples, the community library and fresh GitHub repositories for your sentence.</p></div>
+      <div><small>02</small><h3>Pick</h3><p>The best base, and why, in one line. Code only under a licence it read; GPL add-ons are installed, never copied.</p></div>
+      <div><small>03</small><h3>Build</h3><p>Your words, your colours, in <code>shot.json</code> and a <code>scene.py</code> when the set needs more than recipes.</p></div>
+      <div><small>04</small><h3>Film</h3><p>Blender in the background, every frame rendered, 16:9 and <code>--9x16</code>. Or your open Blender through MCP.</p></div>
+      <div><small>05</small><h3>Check · credit</h3><p>Frames, colour tags, black or empty frames, framing; then the author, the link and the licence.</p></div>
     </div>
   </section>
 
+  <section id="library">
+    <h2>The community library</h2>
+    <p class="sub"><span id="lib-n">122</span> Blender works, each with its repository and the licence read from the licence text. <span id="rej-n">117</span> more were checked and left out, each with its reason (catalog/rejected.json).</p>
+    <div class="lanes">
+      <div><b id="l-adapt">56</b><small>adapt</small><p>MIT, Apache, BSD, ISC, Zlib, CC0 code. <code>fetch</code> copies it with the licence text and runs nothing.</p></div>
+      <div><b id="l-install">30</b><small>install</small><p>GPL add-ons. You install them in Blender yourself; their code is never copied.</p></div>
+      <div><b id="l-assets">25</b><small>assets</small><p>CC0 libraries and Blender's own demo files, downloaded when you choose.</p></div>
+      <div><b id="l-inspired">11</b><small>inspired</small><p>Prompts people shared. The agent writes its own code from the idea.</p></div>
+    </div>
+    <div class="cats" id="cats"></div>
+  </section>
+
   <section id="catalog">
-    <h2>The catalog</h2>
+    <h2>The 60 recipes underneath</h2>
     <p class="sub">Every clip is the example shot of that recipe, rendered with Blender Cycles. Copy the sentence for your agent, or the JSON for yourself.</p>
     <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
@@ -139,7 +188,7 @@
   </section>
 
   <footer>
-    <div><div class="mark">CONNECT AI LAB</div><div style="margin-top:8px">AI education for everyone · the tool for lessons 8 and 9 of Visual Vibe Coding by AI Mentor Jay · MIT License</div></div>
+    <div><div class="mark">CONNECT AI LAB</div><div style="margin-top:8px">AI education for everyone · the AI Blender Agent of Visual Vibe Coding by AI Mentor Jay · MIT License</div></div>
     <div><a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube channel</a><a href="https://www.aicitybuilders.com">Courses: aicitybuilders.com</a><a href="https://github.com/wonseokjung/connect-ai-blender">GitHub</a></div>
   </footer>
 </div>
@@ -156,22 +205,39 @@ function copy(btn, text) {
   function fallback() { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); }
 }
 document.querySelectorAll('button.copy').forEach((b) => b.addEventListener('click', () => copy(b, b.dataset.copy)));
-$('#n-recipes').textContent = C.items.length || 57;
+$('#n-recipes').textContent = C.items.length || 60;
 
-// the three finished shots
-const three = $('#three'), hero = $('#hero'), cap = $('#hero-cap');
-C.shots.forEach((s, i) => {
+// our examples: the sentence, the base, the video in 16:9 and 9:16
+const three = $('#three'), hero = $('#hero'), cap = $('#hero-cap'), stage = $('#stage');
+const EX = C.examples || [];
+let curEx = EX.find((e) => e.name === 'night-shop') || EX[0], ratio = '169';
+$('#n-ex').textContent = EX.length;
+function show() {
+  if (!curEx) return;
+  const v = ratio === '916' && curEx.vertical ? `-9x16` : '';
+  stage.classList.toggle('v916', ratio === '916' && curEx.vertical);
+  stage.querySelector('.soon')?.remove();
+  if (curEx.video) { hero.poster = `media/ex-${curEx.name}${v}.jpg`; hero.src = `media/ex-${curEx.name}${v}.mp4`; hero.play().catch(() => {}); }
+  else { hero.removeAttribute('src'); const d = document.createElement('div'); d.className = 'soon'; d.textContent = 'rendering'; stage.appendChild(d); }
+  cap.innerHTML = `<span>examples/${esc(curEx.folder)}</span> · ${esc(curEx.title)}`;
+}
+EX.forEach((e) => {
   const b = document.createElement('button');
-  b.innerHTML = `<small>${esc(s.label)}</small><span>${esc(s.prompt)}</span>`;
-  if (i === 0) b.classList.add('on');
-  b.addEventListener('click', () => {
-    three.querySelectorAll('button').forEach((x) => x.classList.remove('on'));
-    b.classList.add('on');
-    hero.poster = `media/${s.name}.jpg`; hero.src = `media/${s.name}.mp4`; hero.play().catch(() => {});
-    cap.innerHTML = `<span>shots/${esc(s.name)}</span> · ${s.lines} lines of JSON`;
-  });
+  b.innerHTML = `<small>${esc(e.title)}</small><span>${esc(e.prompt)}</span><span class="base">${esc(e.base?.what || '')} · ${esc(e.base?.license || '')}</span>`;
+  if (e === curEx) b.classList.add('on');
+  b.addEventListener('click', () => { three.querySelectorAll('button').forEach((x) => x.classList.remove('on')); b.classList.add('on'); curEx = e; show(); });
   three.appendChild(b);
 });
+stage.querySelectorAll('.ratio button').forEach((b) => b.addEventListener('click', () => { stage.querySelectorAll('.ratio button').forEach((x) => x.classList.remove('on')); b.classList.add('on'); ratio = b.dataset.r; show(); }));
+show();
+
+// the community library
+if (C.library) {
+  const L = C.library;
+  $('#lib-n').textContent = L.total; $('#rej-n').textContent = L.rejected; $('#n-lib').textContent = L.total;
+  for (const k of Object.keys(L.lanes)) { const el = $('#l-' + k); if (el) el.textContent = L.lanes[k]; }
+  $('#cats').innerHTML = L.cats.map((c) => `<div><h3>${esc(c.title)}<i>${c.n}</i></h3><ul>${c.top.map((t) => `<li>${t.link ? `<a href="${esc(t.link)}">${esc(t.title)}</a>` : esc(t.title)}<span>${esc(t.license || '')} · ${esc(t.use)}</span></li>`).join('')}</ul></div>`).join('');
+}
 
 // the catalog
 const fams = [...new Set(C.items.map((i) => i.family))];

@@ -8,6 +8,10 @@ import {KIT, withLock, lockPath, findBlender} from '../lib/blender.mjs';
 import {check, LIMITS} from '../lib/check.mjs';
 import {searchAssets, loadLibrary} from '../lib/assets.mjs';
 import {installSkill, removeSkill} from '../lib/install.mjs';
+import {listExamples, findExample, copyExample} from '../lib/examples.mjs';
+import {loadLibrary as loadCommunity, spdxFromText, licenceVerdict, rankLibrary, words} from '../lib/scout.mjs';
+import {probeVideo} from '../lib/pipeline.mjs';
+import {findFfmpeg, BT709_OUT} from '../lib/ffmpeg.mjs';
 
 let pass = 0, fail = 0;
 const t = async (name, fn) => {
@@ -58,8 +62,8 @@ const base = (over = {}) => ({size: [1920, 1080], fps: 24, frames: [1, 10], engi
 const codes = (r) => [...r.errors, ...r.advice].map((e) => e.code);
 
 console.log('catalog');
-await t('57 recipes, every one described', () => {
-  eq(cat.items.length, 57);
+await t('60 recipes, every one described', () => {
+  eq(cat.items.length, 60);
   for (const i of cat.items) ok(i.about.length > 20 && i.wraps && i.params, `${i.kind} is missing its description`);
 });
 await t('every recipe has an example shot that uses only real recipes and fields', () => {
@@ -84,8 +88,89 @@ await t('every recipe has a meta.json in the shared format, with a license from 
   }
   for (const m of read(path.join(KIT, 'catalog', 'more.json'))) ok(['unsupported', 'needs-download'].includes(m.status) && m.reasons?.[0]?.length > 20, `${m.kind} needs a reason`);
 });
-await t('eleven families', () => {
-  eq([...new Set(cat.items.map((i) => i.family))].sort(), ['asset', 'camera', 'geo', 'light', 'look', 'material', 'object', 'physics', 'plate', 'stage', 'text']);
+await t('twelve families', () => {
+  eq([...new Set(cat.items.map((i) => i.family))].sort(), ['asset', 'camera', 'geo', 'light', 'look', 'material', 'object', 'physics', 'plate', 'scene', 'stage', 'text']);
+});
+
+console.log('agent: examples, library, find');
+await t('four examples, each a sentence (EN and KO), a base with a licence, and valid steps', () => {
+  const ex = listExamples();
+  eq(ex.map((e) => e.name), ['logo-film', 'night-shop', 'gold-fractal', 'pocket-watch']);
+  for (const e of ex) {
+    ok(e.prompt.length > 40 && e.promptKo.length > 20, `${e.name}: say lines`);
+    ok(e.base && e.base.what && e.base.license, `${e.name}: base and licence`);
+    const s = read(path.join(e.dir, 'shot.json'));
+    for (const st of s.steps) ok(kinds.has(st.use), `${e.name}: unknown recipe ${st.use}`);
+    for (const st of s.steps.filter((x) => x.use === 'scene/script')) ok(fs.existsSync(path.join(e.dir, st.file || 'scene.py')), `${e.name}: ${st.file} missing`);
+    eq(s.render.size, [1920, 1080], `${e.name} size`);
+  }
+  ok(findExample('night-shop') && findExample('02') && !findExample('nope'), 'findExample');
+  eq(listExamples().find((e) => e.name === 'pocket-watch').needs.length > 0 || fs.existsSync(path.join(KIT, 'examples', '04-pocket-watch', 'models')), true, 'the watch model is reported as needed');
+});
+await t('example --copy copies the shot and its script, refuses to overwrite', () => {
+  const d = path.join(tmp, 'my-shop');
+  copyExample(findExample('night-shop'), d);
+  ok(fs.existsSync(path.join(d, 'shot.json')) && fs.existsSync(path.join(d, 'scene.py')), 'copied');
+  let threw = false;
+  try { copyExample(findExample('night-shop'), d); } catch { threw = true; }
+  ok(threw, 'overwrote an existing shot');
+  ok(/night-shop/.test(cli(['examples']).stdout), 'examples command');
+});
+await t('the library: 122 works, every lane allowed for its licence, rejected list with reasons', () => {
+  const lib = loadCommunity();
+  eq(lib.length, 122);
+  const ok1 = /^(MIT|Apache-2\.0|BSD-[23]-Clause|ISC|Zlib|Unlicense|CC0(-1\.0)?)$/;
+  for (const c of lib) {
+    ok(['adapt', 'install', 'assets', 'inspired'].includes(c.use), `${c.id}: lane ${c.use}`);
+    if (c.use === 'adapt') ok(ok1.test(c.license), `${c.id}: ${c.license} in the adapt lane`);
+    if (/GPL/.test(c.license || '')) ok(c.use === 'install', `${c.id}: GPL outside the install lane`);
+    ok(c.title && c.what && (c.repo || c.post || c.url), `${c.id}: title, what, link`);
+  }
+  const rej = read(path.join(KIT, 'catalog', 'rejected.json'));
+  eq(rej.length, 117);
+  for (const r of rej) ok((r.reason || r.why || '').length > 5, `rejected ${r.title || r.repo}: no reason`);
+});
+await t('licence text: the GPL title wins over an AGPL mention, MIT / CC0 / NC are read, GPL is never adapted', () => {
+  eq(spdxFromText('GNU GENERAL PUBLIC LICENSE Version 3 ' + 'terms '.repeat(120) + '13. Use with the GNU Affero General Public License'), 'GPL');
+  eq(spdxFromText('Permission is hereby granted, free of charge, to any person obtaining a copy'), 'MIT');
+  eq(spdxFromText('Creative Commons Legal Code CC0 1.0 Universal'), 'CC0-1.0');
+  eq(spdxFromText('Attribution-NonCommercial 4.0'), 'NC');
+  eq(spdxFromText(''), 'NONE');
+  ok(!licenceVerdict('GPL').ok && licenceVerdict('MIT').ok, 'verdicts');
+});
+await t('find (offline): Korean words become Blender words; a rainy cafe sign ranks our night shop first', () => {
+  ok(words('비 오는 밤 우리 카페 간판').includes('rain'), 'words');
+  const r = cli(['find', '비 오는 밤 우리 카페 간판', '--offline']);
+  ok(r.status === 0, r.stderr);
+  ok(/start from: Rainy night shop diorama \(ours\)/.test(r.stdout), r.stdout.slice(0, 400));
+  ok(rankLibrary('gold logo intro').length > 0, 'rankLibrary');
+  ok(/122 works/.test(cli(['library']).stdout), 'library command');
+});
+await t('--9x16 makes a vertical copy of the shot next to the output, never inside the kit', () => {
+  const d = path.join(tmp, 'vert');
+  const r = cli(['render', path.join(KIT, 'examples', '01-logo-film'), '--9x16', '--out', d, '--still', '--scale', '0.1', '--samples', '1'], {BLENDER: '/nonexistent/blender', HOME: tmp, PATH: '/usr/bin:/bin'});
+  ok(/Blender was not found/.test(r.stderr), 'this test must not start Blender: ' + r.stderr.slice(0, 200));
+  const f = path.join(d, 'shot-9x16.json');
+  ok(fs.existsSync(f), (r.stdout + r.stderr).slice(0, 300));
+  eq(read(f).render.size, [1080, 1920]);
+  ok(!fs.existsSync(path.join(KIT, 'examples', '01-logo-film', 'out-9x16')), 'wrote inside the kit');
+});
+await t('a shot can ask for a closer camera in 9:16 ("vertical": {"fill": 1.3})', () => {
+  const d = path.join(tmp, 'vert2');
+  cli(['render', path.join(KIT, 'examples', '02-night-shop'), '--9x16', '--out', d, '--still', '--scale', '0.1', '--samples', '1'], {BLENDER: '/nonexistent/blender', HOME: tmp, PATH: '/usr/bin:/bin'});
+  const cam = read(path.join(d, 'shot-9x16.json')).steps.find((s) => s.use === 'camera/orbit');
+  eq(cam.fill, +(0.86 * 1.3).toFixed(3));
+});
+const ff = findFfmpeg();
+if (ff) await t('the mp4 check: BT.709 limited-range tags and the frame count are read from the file', () => {
+  const f = path.join(tmp, 'c.mp4');
+  const g = spawnSync(ff.path, ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc2=s=320x180:r=30:d=1', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709', '-r', '30', ...BT709_OUT(30), f]);
+  ok(g.status === 0, String(g.stderr));
+  const v = probeVideo(f);
+  ok(v && v.bt709 && v.frames === 30 && v.width === 320, JSON.stringify(v));
+  const h = path.join(tmp, 'srgb.mp4');
+  spawnSync(ff.path, ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc2=s=320x180:r=30:d=1', '-pix_fmt', 'yuv420p', '-color_trc', 'iec61966-2-1', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_range', 'tv', h]);
+  ok(probeVideo(h) && !probeVideo(h).bt709, 'an sRGB transfer tag must not pass');
 });
 
 console.log('self-check');
@@ -250,7 +335,7 @@ await t('SKILL.md front matter names the skill and the recipe count', () => {
 console.log('command line');
 await t('help, catalog, catalog <kind>, new, live', () => {
   ok(/Open source by CONNECT AI LAB/.test(cli([]).stdout), 'help');
-  ok(/57 recipes/.test(cli(['catalog']).stdout), 'catalog');
+  ok(/60 recipes/.test(cli(['catalog']).stdout), 'catalog');
   ok(/start_fill/.test(cli(['catalog', 'camera/dolly-in']).stdout), 'catalog kind');
   const p = path.join(tmp, 'my-shot');
   const r = cli(['new', p, '--from', 'light/hdri']);
@@ -298,6 +383,12 @@ await t('no dependencies to install, MIT, bin points at the CLI', () => {
   eq(p.license, 'MIT');
   eq(p.bin['connect-ai-blender'], 'bin/cli.mjs');
   ok(fs.readFileSync(path.join(KIT, 'LICENSE'), 'utf8').includes('CONNECT AI LAB'), 'LICENSE');
+});
+await t('no compiled Python ships (it carries the folder path of whoever ran it)', () => {
+  const p = read(path.join(KIT, 'package.json'));
+  ok(p.files.includes('!**/__pycache__') && p.files.includes('!**/*.pyc'), 'package.json files must leave out __pycache__');
+  ok(/sys\.dont_write_bytecode = True/.test(fs.readFileSync(path.join(KIT, 'blender', 'run.py'), 'utf8')), 'run.py must not write .pyc');
+  ok(fs.readFileSync(path.join(KIT, '.gitignore'), 'utf8').includes('__pycache__/'), '.gitignore');
 });
 await t('sample assets are small and listed in NOTICE', () => {
   const n = fs.readFileSync(path.join(KIT, 'NOTICE.md'), 'utf8');

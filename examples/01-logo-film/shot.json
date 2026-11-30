@@ -1,0 +1,105 @@
+{
+ "name": "logo-film",
+ "title": "Gold logo film on a black mirror",
+ "titleKo": "검은 거울 위 금색 로고 필름",
+ "prompt": "Make the opening of my channel: my name rises letter by letter out of a black mirror floor in brushed gold, a line of light sweeps across it, the camera pushes in slowly.",
+ "promptKo": "내 채널 오프닝 만들어 줘. 검은 거울 바닥에서 내 이름이 한 글자씩 금색으로 솟아오르고, 빛 한 줄이 글자 위를 쓸고 지나가고, 카메라는 천천히 다가오게.",
+ "tags": [
+  "logo",
+  "intro",
+  "channel",
+  "text",
+  "gold",
+  "opening",
+  "title"
+ ],
+ "base": {
+  "what": "our recipes (text/build-reveal, light/sweep); idea from the gold light-sweep logo prompt in mominbot999/blender-studio-skills (library P4)",
+  "license": "MIT",
+  "url": "https://github.com/mominbot999/blender-studio-skills"
+ },
+ "font": "brand",
+ "render": {
+  "size": [
+   1920,
+   1080
+  ],
+  "fps": 30,
+  "seconds": 6,
+  "samples": 64
+ },
+ "steps": [
+  {
+   "use": "stage/gloss-floor",
+   "roughness": 0.16
+  },
+  {
+   "use": "text/build-reveal",
+   "id": "logo",
+   "text": "CONNECT AI LAB",
+   "size": 0.42,
+   "depth": 0.1,
+   "tracking": 1.12,
+   "stagger": 0.07,
+   "rise": 0.55,
+   "start": 0.2,
+   "material": {
+    "use": "material/brushed-gold",
+    "brush": 0.45
+   }
+  },
+  {
+   "use": "text/extruded",
+   "id": "tag",
+   "text": "AI EDUCATION FOR EVERYONE",
+   "size": 0.06,
+   "depth": 0.01,
+   "tracking": 2.4,
+   "at": [
+    0,
+    0,
+    0.6
+   ],
+   "bevel": 0.0006,
+   "subject": false,
+   "mirrored": false,
+   "material": {
+    "use": "material/ceramic",
+    "color": "#EBE2D2"
+   }
+  },
+  {
+   "use": "light/rim-gold",
+   "target": "logo",
+   "fill": 0.1,
+   "power": 0.85,
+   "cool": "#FFDDAA"
+  },
+  {
+   "use": "light/sweep",
+   "target": "logo",
+   "power": 1.4,
+   "start": "45%",
+   "end": "90%"
+  },
+  {
+   "use": "camera/dolly-in",
+   "target": [
+    "logo",
+    "tag"
+   ],
+   "start_fill": 0.52,
+   "fill": 0.78,
+   "az": 10,
+   "el": 9,
+   "lens": 55,
+   "fstop": 2.8
+  },
+  {
+   "use": "look/color",
+   "view": "AgX",
+   "look": "Punchy",
+   "exposure": -0.15
+  }
+ ]
+}

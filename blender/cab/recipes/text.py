@@ -31,7 +31,8 @@ def make_text(ctx, name, text, size=0.4, depth=0.06, bevel_depth=0.004, tracking
         pass
     f = font or ctx.spec.get("font") or os.environ.get("CAB_FONT")
     if f:
-        p = ctx.path(f)
+        # "brand" = Libre Bodoni (SIL OFL), the serif that ships with the kit in assets/fonts/
+        p = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "assets", "fonts", "LibreBodoni.ttf")) if f == "brand" else ctx.path(f)
         if not os.path.exists(p):
             raise ShotError(f'The font file "{f}" was not found. Give a .ttf or .otf path, or leave "font" out to use Blender\'s built-in font.')
         cu.font = bpy.data.fonts.load(p, check_existing=True)
@@ -148,6 +149,67 @@ def letter_layout(ctx, text, size, depth, tracking, font):
     return out, total
 
 
+def word_letters(ctx, oid, text, size, depth, tracking, font):
+    """The whole word set once (so kerning and spacing are the font's own), then cut into one mesh per letter.
+    Returns the letter objects left to right, or None if the pieces do not match the letters."""
+    import bmesh
+    want = sum(1 for ch in str(text) if not ch.isspace())
+    whole = make_text(ctx, oid + "_word", text, size, depth, 0.003, tracking, font, align="CENTER")
+    whole.rotation_euler = (math.radians(90), 0, 0)
+    me_ob = text_to_mesh(whole)
+    bpy.context.view_layer.update()
+    mw = me_ob.matrix_world.copy()
+    bm = bmesh.new()
+    bm.from_mesh(me_ob.data)
+    bm.transform(mw)
+    bm.verts.ensure_lookup_table()
+    # loose pieces
+    seen, pieces = set(), []
+    for v in bm.verts:
+        if v.index in seen:
+            continue
+        stack, grp = [v], []
+        seen.add(v.index)
+        while stack:
+            a = stack.pop()
+            grp.append(a.index)
+            for e in a.link_edges:
+                b = e.other_vert(a)
+                if b.index not in seen:
+                    seen.add(b.index)
+                    stack.append(b)
+        xs = [bm.verts[i].co.x for i in grp]
+        pieces.append([min(xs), max(xs), set(grp)])
+    pieces.sort(key=lambda p: p[0])
+    groups = []
+    for p in pieces:   # a piece whose middle lies inside the letter before it belongs to that letter (the dot of i, accents)
+        mid = (p[0] + p[1]) / 2
+        if groups and groups[-1][0] <= mid <= groups[-1][1]:
+            g = groups[-1]
+            g[0], g[1] = min(g[0], p[0]), max(g[1], p[1])
+            g[2] |= p[2]
+        else:
+            groups.append(p)
+    if len(groups) != want:
+        bm.free()
+        bpy.data.objects.remove(me_ob)
+        return None
+    out = []
+    for k, (_, _, ids) in enumerate(groups):
+        b2 = bm.copy()
+        b2.verts.ensure_lookup_table()
+        bmesh.ops.delete(b2, geom=[b2.verts[i] for i in range(len(b2.verts)) if i not in ids], context="VERTS")
+        me = bpy.data.meshes.new(f"{oid}_{k}")
+        b2.to_mesh(me)
+        b2.free()
+        for poly in me.polygons:
+            poly.use_smooth = False
+        out.append(link(bpy.data.objects.new(f"{oid}_{k}", me)))
+    bm.free()
+    bpy.data.objects.remove(me_ob)
+    return out
+
+
 def _letter(ctx, name, ch, size, depth, bevel_depth, tracking, font):
     """One letter as its own object, plus the x of its drawn left edge in its own space."""
     lo = make_text(ctx, name, ch, size, depth, bevel_depth, tracking, font, align="LEFT")
@@ -194,13 +256,19 @@ def on_curve(ctx, oid, text, size, depth, tracking, font, at, subject, radius, f
         dict(TXT, stagger=[0.07, "seconds between letters"], rise=[0.5, "seconds each letter takes"], start=[0.2, "seconds before the first letter"]))
 def build_reveal(ctx, oid, text, size, depth, tracking, font, at, subject, stagger, rise, start):
     holder = link(bpy.data.objects.new(oid, None))
-    letters, total = letter_layout(ctx, text, size, depth, tracking, font)
+    parts = word_letters(ctx, oid, text, size, depth, tracking, font)
+    if parts is None:   # the outlines did not split into one piece per letter: place letters one by one
+        letters, total = letter_layout(ctx, text, size, depth, tracking, font)
+        parts = []
+        for k, (ch, x0, w) in enumerate(letters):
+            lo, minx = _letter(ctx, f"{oid}_{k}", ch, size, depth, 0.003, tracking, font)
+            lo.rotation_euler = (math.radians(90), 0, 0)
+            lo.location = (x0 - total / 2 - minx, 0, 0)
+            parts.append(lo)
+    letters = parts
     set_interp("LINEAR")
-    for k, (ch, x0, w) in enumerate(letters):
-        lo, minx = _letter(ctx, f"{oid}_{k}", ch, size, depth, 0.003, tracking, font)
-        lo.rotation_euler = (math.radians(90), 0, 0)
+    for k, lo in enumerate(parts):
         lo.parent = holder
-        lo.location = (x0 - total / 2 - minx, 0, 0)
         fa = ctx.f0 + (start + k * stagger) * ctx.fps
         n = max(2, int(rise * ctx.fps))
         for j in range(n + 1):

@@ -1,5 +1,5 @@
 {
- "version": "0.1.0",
+ "version": "0.2.0",
  "blender": "5.2.2 LTS",
  "items": [
   {
@@ -834,6 +834,42 @@
    }
   },
   {
+   "kind": "light/sweep",
+   "family": "light",
+   "about": "A bright strip of light that glides across the subject once, so a gold or chrome surface flashes from one side to the other (the classic logo shine).",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "target": {
+     "default": null,
+     "about": "id to light"
+    },
+    "power": {
+     "default": 1.0,
+     "about": "brightness multiplier"
+    },
+    "color": {
+     "default": "#FFE6BF",
+     "about": "light colour"
+    },
+    "start": {
+     "default": "20%",
+     "about": "when the sweep starts (seconds or %)"
+    },
+    "end": {
+     "default": "80%",
+     "about": "when it ends"
+    },
+    "width": {
+     "default": 0.12,
+     "about": "strip width relative to the subject"
+    },
+    "height": {
+     "default": 35.0,
+     "about": "how high above the subject it passes, in degrees"
+    }
+   }
+  },
+  {
    "kind": "light/three-point",
    "family": "light",
    "about": "Key, fill and rim: the standard rig that makes any object read clearly.",
@@ -974,6 +1010,46 @@
     "shutter": {
      "default": 0.5,
      "about": "0.5 = the film standard (180°); higher = more smear"
+    }
+   }
+  },
+  {
+   "kind": "look/rain",
+   "family": "look",
+   "about": "Rain: thin bright streaks falling through a box around the subject, looping, the same on every render. Motion blur makes them streak more.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "target": {
+     "default": null,
+     "about": "what the rain falls around (default: all subjects)"
+    },
+    "count": {
+     "default": 1800,
+     "about": "number of drops"
+    },
+    "speed": {
+     "default": 7.0,
+     "about": "metres per second"
+    },
+    "length": {
+     "default": 0.16,
+     "about": "streak length in metres"
+    },
+    "color": {
+     "default": "#CFE0FF",
+     "about": "streak colour (lit by the scene, plus a little glow)"
+    },
+    "glow": {
+     "default": 0.6,
+     "about": "how much the streaks shine by themselves"
+    },
+    "margin": {
+     "default": 0.15,
+     "about": "how far past the subject the rain box reaches (fraction of its size)"
+    },
+    "seed": {
+     "default": 7,
+     "about": "a different seed = different drops"
     }
    }
   },
@@ -1572,6 +1648,26 @@
     "ambient": {
      "default": 0.3,
      "about": "how bright the unseen part of the room is, compared to the seen part"
+    }
+   }
+  },
+  {
+   "kind": "scene/script",
+   "family": "scene",
+   "about": "Run build(ctx, **args) from your own Python file: for a scene that is more than a few recipes (a diorama, a fractal, a set). It returns the ids it made; later steps (lights, cameras, looks) use them.",
+   "wraps": "Blender Python API (bpy)",
+   "params": {
+    "file": {
+     "default": "scene.py",
+     "about": "the .py file, next to shot.json"
+    },
+    "args": {
+     "default": {},
+     "about": "values passed to build() (text, colours, sizes)"
+    },
+    "subject": {
+     "default": "",
+     "about": "id of the object the camera and the checks care about (else what build() returns first)"
     }
    }
   },

@@ -1,7 +1,7 @@
 {
   "name": "connect-ai-blender",
-  "version": "0.1.0",
-  "description": "Say it, and Blender builds and renders it. 57 scene recipes (light rigs, camera moves, materials, geometry nodes, 3D text, physics, CC0 assets) behind one JSON shot file, 3D placed inside your own video behind you (camera match), and a self-check that reads every frame.",
+  "version": "0.2.0",
+  "description": "The AI Blender Agent of CONNECT AI LAB: one sentence becomes a finished Blender video (16:9 and 9:16, frame-exact H.264 BT.709), starting from the best base it can find (our examples, a licence-checked library of 122 community Blender works, or a fresh GitHub find), always with credit. 59 scene recipes behind one JSON shot file, live Blender through MCP or headless, 3D inside your own video (camera match), and a self-check that reads every frame.",
   "type": "module",
   "bin": {
     "connect-ai-blender": "bin/cli.mjs"
@@ -17,14 +17,21 @@
     "blender/",
     "catalog/",
     "shots/",
+    "examples/",
+    "!examples/*/models",
+    "!examples/*/out",
+    "!examples/*/out-9x16",
     "assets/",
     "skill/",
     "licenses/",
     "tests/",
+    "CHANGELOG.md",
     "NOTICE.md",
     "README.md",
     "README.ko.md",
-    "LICENSE"
+    "LICENSE",
+    "!**/__pycache__",
+    "!**/*.pyc"
   ],
   "engines": {
     "node": ">=18"
@@ -49,6 +56,11 @@
     "mcp",
     "visual-vibe-coding",
     "ai-agent",
-    "automation-agent"
+    "automation-agent",
+    "blender-agent",
+    "claude-code",
+    "codex",
+    "community",
+    "video"
   ]
 }

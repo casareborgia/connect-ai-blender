@@ -1,0 +1,30 @@
+{
+ "kind": "scene/script",
+ "title": "Script",
+ "description": "Run build(ctx, **args) from your own Python file: for a scene that is more than a few recipes (a diorama, a fractal, a set). It returns the ids it made; later steps (lights, cameras, looks) use them.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "A gold stepped pyramid built by a few lines of my own Python.",
+ "props": {
+  "file": "the .py file, next to shot.json (default \"scene.py\")",
+  "args": "values passed to build() (text, colours, sizes) (default {})",
+  "subject": "id of the object the camera and the checks care about (else what build() returns first) (default \"\")"
+ },
+ "example": {
+  "use": "scene/script",
+  "id": "pyramid",
+  "file": "scene.py",
+  "args": {
+   "rows": 5
+  },
+  "subject": "stack"
+ },
+ "family": "scene",
+ "dur": 3,
+ "status": "ok"
+}

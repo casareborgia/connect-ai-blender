@@ -9,6 +9,7 @@
 import json
 import os
 import sys
+sys.dont_write_bytecode = True   # no __pycache__ next to the kit or your scene.py (it would carry your folder path)
 import time
 import traceback
 

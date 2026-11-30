@@ -391,6 +391,16 @@ def gpu_setup(scene):
             for d in prefs.devices:
                 d.use = d.type != "CPU"
             chosen = f"{dt}: " + ", ".join(d.name for d in gpus)
+            if dt == "METAL":
+                # CAB_METALRT=off turns Apple hardware ray tracing off (a way round GPU faults seen on some Macs)
+                want = os.environ.get("CAB_METALRT", "").upper()
+                if want in ("ON", "OFF", "AUTO"):
+                    try:
+                        prefs.metalrt = want
+                    except Exception:
+                        pass
+                if hasattr(prefs, "metalrt"):
+                    chosen += f" (MetalRT {prefs.metalrt})"
             break
     if chosen:
         scene.cycles.device = "GPU"
@@ -437,6 +447,11 @@ def setup_render(ctx, overrides=None):
         except Exception:
             pass
         cy.max_bounces = int(r.get("bounces", 8))
+        if "light_tree" in r:
+            try:
+                cy.use_light_tree = bool(r["light_tree"])
+            except Exception:
+                pass
         try:
             cy.caustics_reflective = False
             cy.caustics_refractive = False
@@ -644,9 +659,13 @@ def render_frames(ctx, out_dir, frames=None, resume=True, log=print):
             times.append({"frame": f, "s": 0.0, "skipped": True})
             continue
         sc.frame_set(f)
-        sc.render.filepath = fp
+        # write into a side folder and move it in when done: a frame cut off by a crash is never taken for a finished one
+        part = os.path.join(out_dir, ".part", f"f_{f:05d}.png")
+        os.makedirs(os.path.dirname(part), exist_ok=True)
+        sc.render.filepath = part
         t = time.time()
         bpy.ops.render.render(write_still=True)
+        os.replace(part, fp)
         dt = time.time() - t
         times.append({"frame": f, "s": round(dt, 2)})
         log(f"CAB frame {f}/{frames[-1]} {dt:.1f}s")

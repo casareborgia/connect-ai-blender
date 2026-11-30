@@ -1,0 +1,12 @@
+{
+ "name": "light-sweep",
+ "prompt": "A line of light sweeps across gold letters on a black mirror.",
+ "render": {"size": [1280, 720], "fps": 24, "seconds": 3, "samples": 96},
+ "steps": [
+  {"use": "stage/gloss-floor"},
+  {"use": "text/extruded", "id": "logo", "text": "CONNECT AI LAB", "size": 0.36, "depth": 0.1, "font": "brand", "material": "material/brushed-gold"},
+  {"use": "light/rim-gold", "power": 0.8},
+  {"use": "light/sweep", "target": "logo", "start": "10%", "end": "90%", "power": 1.4},
+  {"use": "camera/still", "fill": 0.7, "el": 6}
+ ]
+}

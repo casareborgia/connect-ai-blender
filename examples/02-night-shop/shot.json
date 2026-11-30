@@ -1,0 +1,84 @@
+{
+ "name": "night-shop",
+ "title": "Rainy night shop diorama",
+ "titleKo": "비 오는 밤 가게 미니어처",
+ "prompt": "Make a night opening for my shop: a miniature street in the rain on a black stand, my shop sign glowing in gold, wet road with puddles, a street lamp and a parked car, the camera slowly circling.",
+ "promptKo": "우리 가게 밤 오프닝 영상 만들어 줘. 검은 받침 위 비 오는 미니어처 거리, 금색으로 빛나는 우리 가게 간판, 웅덩이 있는 젖은 도로, 가로등이랑 세워 둔 차, 카메라는 천천히 돌게.",
+ "tags": [
+  "shop",
+  "cafe",
+  "store",
+  "diorama",
+  "miniature",
+  "night",
+  "rain",
+  "neon",
+  "sign",
+  "street"
+ ],
+ "base": {
+  "what": "our own scene.py, inspired by the rainy-night konbini diorama in JiaYang-BUAA/blender-code-dioramas (library F1); no code copied",
+  "license": "MIT",
+  "url": "https://github.com/JiaYang-BUAA/blender-code-dioramas"
+ },
+ "render": {
+  "size": [
+   1920,
+   1080
+  ],
+  "fps": 30,
+  "seconds": 6,
+  "samples": 64,
+  "motion_blur": true,
+  "shutter": 0.5
+ },
+ "steps": [
+  {
+   "use": "scene/script",
+   "id": "diorama",
+   "file": "scene.py",
+   "args": {
+    "sign": "CONNECT AI LAB",
+    "sub": "AI CAFE  ·  OPEN 24 HOURS",
+    "blade": "AI"
+   },
+   "subject": "plinth"
+  },
+  {
+   "use": "look/rain",
+   "target": [
+    "plinth",
+    "tower"
+   ],
+   "count": 1100,
+   "speed": 6.5,
+   "length": 0.14,
+   "glow": 0.12,
+   "margin": 0.0,
+   "color": "#BFD0EE"
+  },
+  {
+   "use": "camera/orbit",
+   "target": [
+    "plinth",
+    "tower",
+    "sign"
+   ],
+   "fill": 0.86,
+   "az": -42,
+   "el": 21,
+   "degrees": 34,
+   "lens": 60,
+   "fstop": 0
+  },
+  {
+   "use": "look/color",
+   "view": "AgX",
+   "look": "Medium High Contrast",
+   "exposure": 0.45
+  }
+ ],
+ "vertical": {
+  "fill": 1.3
+ }
+}

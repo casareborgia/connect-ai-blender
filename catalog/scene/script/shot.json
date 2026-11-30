@@ -1,0 +1,12 @@
+{
+ "name": "scene-script",
+ "prompt": "A gold stepped pyramid built by a few lines of my own Python.",
+ "render": {"size": [1280, 720], "fps": 24, "seconds": 3, "samples": 96},
+ "steps": [
+  {"use": "stage/infinity-cove", "color": "#0A0A0B"},
+  {"use": "scene/script", "id": "pyramid", "file": "scene.py", "args": {"rows": 5}, "subject": "stack"},
+  {"use": "light/rim-gold", "target": "stack"},
+  {"use": "light/softbox-top", "target": "stack", "power": 0.6},
+  {"use": "camera/orbit", "target": "stack", "degrees": 30, "fill": 0.6, "el": 18}
+ ]
+}

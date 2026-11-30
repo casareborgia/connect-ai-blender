@@ -1,0 +1,35 @@
+{
+ "kind": "look/rain",
+ "title": "Rain",
+ "description": "Rain: thin bright streaks falling through a box around the subject, looping, the same on every render. Motion blur makes them streak more.",
+ "source": {
+  "type": "blender-python",
+  "package": "blender",
+  "version": ">=4.2 (tested on 5.2 LTS)",
+  "api": "Blender Python API (bpy)"
+ },
+ "license": "MIT",
+ "use": "Rain falls around a black knot under a cold light.",
+ "props": {
+  "target": "what the rain falls around (default: all subjects) (default null)",
+  "count": "number of drops (default 1800)",
+  "speed": "metres per second (default 7)",
+  "length": "streak length in metres (default 0.16)",
+  "color": "streak colour (lit by the scene, plus a little glow) (default \"#CFE0FF\")",
+  "glow": "how much the streaks shine by themselves (default 0.6)",
+  "margin": "how far past the subject the rain box reaches (fraction of its size) (default 0.15)",
+  "seed": "a different seed = different drops (default 7)"
+ },
+ "example": {
+  "use": "look/rain",
+  "target": "knot",
+  "count": 900,
+  "speed": 6.5,
+  "length": 0.14,
+  "glow": 0.3,
+  "margin": 0.6
+ },
+ "family": "look",
+ "dur": 3,
+ "status": "ok"
+}
