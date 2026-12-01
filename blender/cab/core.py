@@ -111,7 +111,7 @@ class Ctx:
         for i in ids:
             ob = self.get(i)
             for o in [ob] + list(ob.children_recursive):
-                if o.type not in {"MESH", "CURVE", "FONT", "SURFACE", "META"}:
+                if o.type not in {"MESH", "CURVE", "FONT", "SURFACE", "META"} or o.hide_render:
                     continue
                 oe = o.evaluated_get(dg)
                 pts += world_corners(oe)
@@ -166,14 +166,19 @@ def srgb_to_lin(c):
 
 
 def col(h, alpha=1.0):
-    """'#RRGGBB' or [r,g,b] (sRGB 0..1) -> linear RGBA for shader inputs."""
+    """'#RRGGBB', '#RGB', or [r,g,b] (sRGB 0..1) -> linear RGBA for shader inputs."""
     if isinstance(h, (list, tuple)):
         r, g, b = h[:3]
     else:
-        h = h.lstrip("#")
+        h = str(h).strip().lstrip("#")
+        if len(h) == 3:
+            h = "".join(c * 2 for c in h)
         if len(h) != 6:
             raise ShotError(f'Colour "{h}" is not a 6-digit hex like #D6892A.')
-        r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+        try:
+            r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+        except ValueError:
+            raise ShotError(f'Colour "#{h}" is not a valid hex colour like #D6892A.')
     return (srgb_to_lin(r), srgb_to_lin(g), srgb_to_lin(b), alpha)
 
 
@@ -459,9 +464,10 @@ def setup_render(ctx, overrides=None):
         except Exception:
             pass
     scale = float(r.get("scale", 1.0))
+    pct = max(1, int(round(100 * scale)))
     sc.render.resolution_x = int(ctx.size[0])
     sc.render.resolution_y = int(ctx.size[1])
-    sc.render.resolution_percentage = int(round(100 * scale))
+    sc.render.resolution_percentage = pct
     sc.render.fps = max(1, int(round(ctx.fps)))
     sc.render.fps_base = sc.render.fps / float(ctx.fps)   # 29.97 stays 29.97, not 29
     sc.frame_start, sc.frame_end = ctx.f0, ctx.f1
@@ -491,7 +497,7 @@ def setup_render(ctx, overrides=None):
     if "cab_color_set" not in sc:
         set_color(view=r.get("view", "AgX"), look=r.get("look", "Medium High Contrast"), exposure=r.get("exposure", 0.0))
     ctx.facts.update({"engine": sc.render.engine, "samples": int(r.get("samples", 96)),
-                      "size": [int(ctx.size[0] * scale), int(ctx.size[1] * scale)], "fps": ctx.fps,
+                      "size": [int(ctx.size[0] * pct // 100), int(ctx.size[1] * pct // 100)], "fps": ctx.fps,
                       "frames": [ctx.f0, ctx.f1], "transparent": sc.render.film_transparent})
     return sc
 
@@ -523,49 +529,53 @@ def build(spec, live=False, render_overrides=None):
     """Build the scene a shot describes. live=True adds to the open scene instead of starting empty."""
     from . import recipes  # noqa: F401  (registers everything)
     global LIVE
+    prev_live = LIVE
     LIVE = bool(live)
-    if not live:
-        reset_scene()
-    ctx = Ctx(spec, live=live)
-    if live:
-        # an open scene keeps its own render settings, colour management and world background
-        sc0 = bpy.context.scene
-        ctx.facts.update({"size": [sc0.render.resolution_x, sc0.render.resolution_y], "fps": ctx.fps, "frames": [ctx.f0, ctx.f1], "transparent": sc0.render.film_transparent})
-        ctx.size = (sc0.render.resolution_x, sc0.render.resolution_y)
-    else:
-        setup_render(ctx, render_overrides)
-        world_color(INK, 1.0)
-    steps = spec.get("steps")
-    if not isinstance(steps, list) or not steps:
-        raise ShotError('The shot has no "steps" list. Add at least a subject, a light and a camera.')
-    for n, step in enumerate(steps, 1):
-        use = step.get("use")
-        if use not in RECIPES:
-            near = [k for k in RECIPES if k.split("/")[-1] in str(use) or str(use).split("/")[-1] in k][:4]
-            raise ShotError(f'Step {n} uses "{use}", which is not in the catalog.' + (f' Did you mean {", ".join(near)}?' if near else ' Run "catalog" to see every recipe.'))
-        meta = RECIPES[use]
-        args = {k: v["default"] for k, v in meta["params"].items()}
-        unknown = [k for k in step if k not in args and k not in ("use", "id", "material", "why")]
-        if unknown:
-            ctx.notes.append(f'Step {n} ({use}) has fields it does not use: {", ".join(unknown)}. Its fields are: {", ".join(args) or "none"}.')
-        args.update({k: v for k, v in step.items() if k in args})
-        oid = step.get("id") or f'{use.split("/")[-1]}{n}'
-        try:
-            out = meta["fn"](ctx, oid, **args)
-        except ShotError:
-            raise
-        except Exception as e:  # a recipe bug or a Blender API change: say where
-            raise ShotError(f"Step {n} ({use}) failed inside Blender: {type(e).__name__}: {e}") from e
-        if step.get("material") and out is not None:
-            apply_material(ctx, step["material"], [oid])
-        ctx.facts["recipes"].append(use)
-        bpy.context.view_layer.update()
-    sc = bpy.context.scene
-    if sc.camera is None and not live:
-        raise ShotError("The shot has no camera step. Add one, for example {\"use\": \"camera/still\"}.")
-    if ctx.facts["lights"] == 0:
-        ctx.notes.append("The shot has no light step, so only the world colour lights it. Add for example {\"use\": \"light/three-point\"}.")
-    return ctx
+    try:
+        if not live:
+            reset_scene()
+        ctx = Ctx(spec, live=live)
+        if live:
+            # an open scene keeps its own render settings, colour management and world background
+            sc0 = bpy.context.scene
+            ctx.facts.update({"size": [sc0.render.resolution_x, sc0.render.resolution_y], "fps": ctx.fps, "frames": [ctx.f0, ctx.f1], "transparent": sc0.render.film_transparent})
+            ctx.size = (sc0.render.resolution_x, sc0.render.resolution_y)
+        else:
+            setup_render(ctx, render_overrides)
+            world_color(INK, 1.0)
+        steps = spec.get("steps")
+        if not isinstance(steps, list) or not steps:
+            raise ShotError('The shot has no "steps" list. Add at least a subject, a light and a camera.')
+        for n, step in enumerate(steps, 1):
+            use = step.get("use")
+            if use not in RECIPES:
+                near = [k for k in RECIPES if k.split("/")[-1] in str(use) or str(use).split("/")[-1] in k][:4]
+                raise ShotError(f'Step {n} uses "{use}", which is not in the catalog.' + (f' Did you mean {", ".join(near)}?' if near else ' Run "catalog" to see every recipe.'))
+            meta = RECIPES[use]
+            args = {k: v["default"] for k, v in meta["params"].items()}
+            unknown = [k for k in step if k not in args and k not in ("use", "id", "material", "why")]
+            if unknown:
+                ctx.notes.append(f'Step {n} ({use}) has fields it does not use: {", ".join(unknown)}. Its fields are: {", ".join(args) or "none"}.')
+            args.update({k: v for k, v in step.items() if k in args})
+            oid = step.get("id") or f'{use.split("/")[-1]}{n}'
+            try:
+                out = meta["fn"](ctx, oid, **args)
+            except ShotError:
+                raise
+            except Exception as e:  # a recipe bug or a Blender API change: say where
+                raise ShotError(f"Step {n} ({use}) failed inside Blender: {type(e).__name__}: {e}") from e
+            if step.get("material") and out is not None:
+                apply_material(ctx, step["material"], [oid])
+            ctx.facts["recipes"].append(use)
+            bpy.context.view_layer.update()
+        sc = bpy.context.scene
+        if sc.camera is None and not live:
+            raise ShotError("The shot has no camera step. Add one, for example {\"use\": \"camera/still\"}.")
+        if ctx.facts["lights"] == 0:
+            ctx.notes.append("The shot has no light step, so only the world colour lights it. Add for example {\"use\": \"light/three-point\"}.")
+        return ctx
+    finally:
+        LIVE = prev_live
 
 
 def apply_material(ctx, m, ids):
@@ -587,6 +597,8 @@ def screen_facts(ctx, frames=None):
     """Where the subjects and brand texts land on screen, per sampled frame (pixels, top-left origin)."""
     from bpy_extras.object_utils import world_to_camera_view
     sc = bpy.context.scene
+    if sc.camera is None:
+        return []
     W, H = ctx.facts["size"]
     frames = frames or sorted({ctx.f0, (ctx.f0 + ctx.f1) // 2, ctx.f1})
     out = []
@@ -603,7 +615,7 @@ def screen_facts(ctx, frames=None):
                     continue
                 xs, ys, zs = [], [], []
                 for o in [ob] + list(ob.children_recursive):
-                    if o.type not in {"MESH", "CURVE", "FONT"}:
+                    if o.type not in {"MESH", "CURVE", "FONT", "SURFACE", "META"} or o.hide_render:
                         continue
                     oe = o.evaluated_get(dg)
                     for c in oe.bound_box:

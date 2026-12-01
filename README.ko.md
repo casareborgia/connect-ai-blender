@@ -12,7 +12,8 @@
 ![완성 숏 세 개: 로고 인트로, 제품 턴테이블, 내 영상 속 3D 글자](docs/media/hero.webp)
 
 ```bash
-npx connect-ai-blender demo
+npx github:wonseokjung/connect-ai-blender install   # AI 에이전트 설치 + 로컬 런타임 저장
+npx github:wonseokjung/connect-ai-blender demo      # 로고 숏을 빠른 초안으로 렌더
 ```
 
 숏 하나는 레시피 목록이에요. 한 줄을 바꾸면 장면의 그 부분만 바뀝니다.
@@ -43,20 +44,21 @@ npx connect-ai-blender demo
 | <img src="examples/04-pocket-watch/preview.jpg" width="260" alt="앤티크 회중시계"> | 우리 시계 가게 고급 제품 영상 만들어 줘. 검은 받침대 위에 세워 둔 앤티크 회중시계, 금빛 테두리 조명, 카메라가 천천히 옆으로 돌고, 케이스 위로 은은한 빛이 지나가게. | Poly Haven [Vintage Pocket Watch](https://polyhaven.com/a/vintage_pocket_watch), Tal Swicegood(CC0, 한 번 받기) |
 
 ```bash
-npx connect-ai-blender examples                          # 예제 4개, 문장과 출처
-npx connect-ai-blender find "비 오는 밤 우리 카페 간판"      # 우리 예제 · 도서관 · GitHub 에서 순위
-npx connect-ai-blender example night-shop --copy my-shop  # 내 것으로: my-shop/shot.json 의 "sign" 을 바꾸기
-npx connect-ai-blender render my-shop --draft             # 절반 크기로 빠르게
-npx connect-ai-blender render my-shop                     # 16:9 최종 + 검사 + mp4
-npx connect-ai-blender render my-shop --9x16              # 같은 숏을 1080x1920 쇼츠로
-npx connect-ai-blender example logo-film --video logo.mp4 # 키트 예제를 그대로 영상으로
+npx github:wonseokjung/connect-ai-blender examples                          # 예제 4개, 문장과 출처
+npx github:wonseokjung/connect-ai-blender find "비 오는 밤 우리 카페 간판"      # 우리 예제 · 도서관 · GitHub 에서 순위
+npx github:wonseokjung/connect-ai-blender example night-shop --copy my-shop  # 내 것으로: my-shop/shot.json 의 "sign" 을 바꾸기
+npx github:wonseokjung/connect-ai-blender validate my-shop                  # Blender 없이 0.1초 사전 검사
+npx github:wonseokjung/connect-ai-blender render my-shop --draft            # 절반 크기로 빠르게
+npx github:wonseokjung/connect-ai-blender render my-shop                    # 16:9 최종 + 검사 + mp4
+npx github:wonseokjung/connect-ai-blender render my-shop --9x16             # 같은 숏을 1080x1920 쇼츠로
+npx github:wonseokjung/connect-ai-blender example logo-film --video logo.mp4 # 키트 예제를 그대로 영상으로
 ```
 
-코딩 에이전트(Claude Code, Codex, Antigravity, Cursor)와 함께: `npx connect-ai-blender install` 하고 새 대화에서 문장을 말하면 돼요. 에이전트도 같은 순서로 일해요: 찾기, 바탕 고르기(이유 한 줄), 만들기, 초안, 16:9 · 9:16 영상, 검사, 출처.
+코딩 에이전트(Claude Code, Codex, Antigravity, Cursor, Gemini CLI)와 함께: `npx github:wonseokjung/connect-ai-blender install` 하고 새 대화에서 문장을 말하면 돼요. 설치 시 키트를 `~/.connect-ai/connect-ai-blender/<version>/` 에 영구 복사해 두므로 npm 임시 캐시가 비워져도 끊기지 않아요. 에이전트도 같은 순서로 일해요: 찾기, 바탕 고르기(이유 한 줄), 만들기, 검증, 초안, 16:9 · 9:16 영상, 검사, 출처.
 
 ## 커뮤니티 도서관
 
-`npx connect-ai-blender library` 는 Blender 작품 122개를 보여 줘요. 작품마다 저장소, 라이선스(GitHub 표시가 아니라 라이선스 본문을 읽은 값), 쓸 수 있는 방법(레인)이 있어요. 확인했지만 뺀 117개도 이유와 함께 [catalog/rejected.json](catalog/rejected.json) 에 있어요(가장 많은 이유: 출처 표시가 필요한 CC BY 에셋, 라이선스 없음).
+`npx github:wonseokjung/connect-ai-blender library` 는 Blender 작품 122개를 보여 줘요. 작품마다 저장소, 라이선스(GitHub 표시가 아니라 라이선스 본문을 읽은 값), 쓸 수 있는 방법(레인)이 있어요. 확인했지만 뺀 117개도 이유와 함께 [catalog/rejected.json](catalog/rejected.json) 에 있어요(가장 많은 이유: 출처 표시가 필요한 CC BY 에셋, 라이선스 없음).
 
 | 레인 | 개수 | 할 수 있는 것 |
 |---|---|---|
@@ -104,39 +106,41 @@ npx connect-ai-blender example logo-film --video logo.mp4 # 키트 예제를 그
 ```bash
 git clone https://github.com/wonseokjung/connect-ai-blender.git
 cd connect-ai-blender
-npx connect-ai-blender doctor        # Blender 를 찾았나, ffmpeg 를 찾았나
-npx connect-ai-blender demo          # 로고 숏을 빠른 초안으로
-npx connect-ai-blender catalog       # 레시피 전부
-npx connect-ai-blender catalog camera/rack-focus   # 그 레시피의 칸과 예제
+node bin/cli.mjs doctor                      # Blender 를 찾았나, ffmpeg 를 찾았나
+node bin/cli.mjs demo                        # 로고 숏을 빠른 초안으로
+node bin/cli.mjs catalog                     # 레시피 전부
+node bin/cli.mjs catalog camera/rack-focus   # 그 레시피의 칸과 예제
 ```
 
 내 숏 만들기:
 
 ```bash
-npx connect-ai-blender new my-intro --from text/build-reveal
+node bin/cli.mjs new my-intro --from text/build-reveal
 # my-intro/shot.json 을 고칩니다: 내 글자, 내 색
-npx connect-ai-blender render my-intro --draft     # 절반 크기, 프레임당 몇 초
-npx connect-ai-blender render my-intro             # 최종 + 검사 + mp4
+node bin/cli.mjs validate my-intro           # 레시피·칸·색·파일을 즉시 확인
+node bin/cli.mjs render my-intro --draft     # 절반 크기, 프레임당 몇 초
+node bin/cli.mjs render my-intro             # 최종 + 검사 + mp4
 ```
 
-코딩 에이전트(Claude Code, Codex, Antigravity)와 쓰려면 `npx connect-ai-blender install` 을 하고, "내 채널 3D 로고 인트로 만들어 줘" 또는 "내 영상에 금색 3D 물체를 내 뒤에 넣어 줘" 라고 부탁하세요.
+코딩 에이전트(Claude Code, Codex, Antigravity, Cursor, Gemini CLI)와 쓰려면 `npx github:wonseokjung/connect-ai-blender install` 을 하고, "내 채널 3D 로고 인트로 만들어 줘" 또는 "내 영상에 금색 3D 물체를 내 뒤에 넣어 줘" 라고 부탁하세요.
 
 ## 카탈로그
 
-`npx connect-ai-blender catalog` 로 전부 볼 수 있어요. 레시피마다 `catalog/<종류>/shot.json` 예제가 있고, [카탈로그 페이지](docs/index.html)의 클립은 그 예제를 그대로 렌더한 것입니다.
+`npx github:wonseokjung/connect-ai-blender catalog` 로 전부 볼 수 있어요. 레시피마다 `catalog/<종류>/shot.json` 예제가 있고, [카탈로그 페이지](docs/index.html)의 클립은 그 예제를 그대로 렌더한 것입니다.
 
 | 가족 | 수 | 레시피 |
 |---|---|---|
 | stage (무대) | 5 | infinity-cove, gloss-floor, pedestal, gradient-backdrop, shadow-catcher |
 | object (물체) | 3 | primitive (모양 11가지), shader-ball, product-bottle |
-| light (조명) | 7 | three-point, softbox-top, rim-gold, window-strips, sun-sky, hdri, gobo |
+| light (조명) | 8 | three-point, softbox-top, rim-gold, window-strips, sun-sky, hdri, gobo, sweep |
 | camera (카메라) | 9 | still, turntable, orbit, dolly-in, crane-up, rack-focus, handheld, dolly-zoom, slide-macro |
 | material (재질) | 10 | brushed-gold, satin-black, glass, ceramic, marble, concrete, car-paint, hologram-wire, clay, pbr-textures |
 | geo (지오메트리 노드) | 7 | scatter, grid-wave, ring-array, curve-pipes, terrain, city-blocks, voxelize |
 | text (글자) | 5 | extruded, engraved, on-curve, build-reveal, sign-board |
 | physics (물리) | 3 | rigid-drop, dominoes, cloth-drape |
 | asset (에셋) | 1 | model (glb, gltf, obj, fbx, stl, ply, usd, blend) |
-| look (룩) | 4 | color, depth-of-field, motion-blur, haze |
+| scene (장면 스크립트) | 1 | script (`scene.py` 의 `build(ctx, **args)`) |
+| look (룩) | 5 | color, depth-of-field, motion-blur, haze, rain |
 | plate (내 영상 속) | 3 | camera, place, room-light |
 
 레시피가 대신 해 주는 일:
@@ -146,12 +150,13 @@ npx connect-ai-blender render my-intro             # 최종 + 검사 + mp4
 - **지오메트리 노드를 코드가 짭니다.** `geo/` 레시피는 숫자로 노드 트리를 만들어서, `"count": 40` 으로 바꾸면 도시가 다시 지어집니다.
 - **물리는 키프레임으로 굽습니다.** 한 번 시뮬레이션해서 저장하므로 같은 숏은 언제 렌더해도 같고, 한 프레임만 다시 렌더할 수 있어요.
 - **검은 거울 바닥은 검게 남습니다.** `stage/gloss-floor` 는 라이트 링킹을 써서 조명이 바닥에 흰 얼룩으로 비치지 않고 물체만 비칩니다.
+- **한글·CJK 3D 글자가 바로 나옵니다.** `text/*` 레시피와 `cab.make.text()` 는 한글·일본어·중국어가 들어 있으면 컴퓨터에 깔린 시스템 폰트를 자동으로 골라 빈 글자 없이 렌더해요(`"font"` 로 직접 지정도 가능).
 
 ## 내가 가진 파일
 
 ```bash
-npx connect-ai-blender assets model chair --library ~/my-3d-library
-npx connect-ai-blender assets hdri studio
+npx github:wonseokjung/connect-ai-blender assets model chair --library ~/my-3d-library
+npx github:wonseokjung/connect-ai-blender assets hdri studio
 ```
 
 도서관의 `index.json`(이름, 종류, 라이선스, 경로)을 읽거나 폴더를 그냥 훑어요. 기본으로는 출처 표기가 필요 없는 파일(CC0, 퍼블릭 도메인, 내 것)만 보여 주고, `--any` 를 붙이면 나머지도 보여 줍니다. 아무것도 내려받지 않아요. 예제가 전부 돌도록 [Poly Haven](https://polyhaven.com) 의 작은 CC0 파일 3개가 `assets/cc0/` 에 들어 있습니다.
@@ -202,15 +207,15 @@ npx connect-ai-blender assets hdri studio
 
 ## 열려 있는 Blender 와 (MCP)
 
-키트는 뒤에서 렌더하고, 열어 둔 Blender 는 건드리지 않습니다. 숏을 눈으로 보고 싶고 [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) 를 쓰고 있다면, `npx connect-ai-blender live my-intro` 가 같은 숏을 열린 장면에 짓는 파이썬을 출력해요. 에이전트가 MCP 의 코드 실행 도구로 보내면 됩니다.
+키트는 뒤에서 렌더하고, 열어 둔 Blender 는 건드리지 않습니다. 숏을 눈으로 보고 싶고 [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) 를 쓰고 있다면, `npx github:wonseokjung/connect-ai-blender live my-intro` 가 같은 숏을 열린 장면에 짓는 파이썬을 출력해요. 에이전트가 MCP 의 코드 실행 도구로 보내면 됩니다.
 
 새 장면을 짓는 대신 완성된 세계 안에서 놀고 싶다면 먼저 만든 저장소 [blender-mcp-vibecoding](https://github.com/wonseokjung/blender-mcp-vibecoding) 을 보세요. 완성 장면 6개, 실습 프롬프트, 매일 자동 렌더가 들어 있습니다.
 
 ## 장면을 다른 곳으로
 
 ```bash
-npx connect-ai-blender export my-intro --blend     # out/my-intro.glb + out/my-intro.blend
-npx connect-ai-blender render my-shot --layer      # 편집 프로그램용 투명 ProRes 4444 .mov (투명 숏)
+npx github:wonseokjung/connect-ai-blender export my-intro --blend     # out/my-intro.glb + out/my-intro.blend
+npx github:wonseokjung/connect-ai-blender render my-shot --layer      # 편집 프로그램용 투명 ProRes 4444 .mov (투명 숏)
 ```
 
 `.glb` 는 웹 페이지, three.js, AR 뷰어에서 열려요. 모양, 단순한 재질, 카메라, 키프레임 움직임은 따라가고, 절차적 셰이더와 조명은 따라가지 않습니다. `.blend` 는 Blender 에서 열어 손으로 이어 갈 수 있어요.

@@ -127,7 +127,9 @@ def rigid_drop(ctx, oid, letters, count, shapes, size, height, spread, onto, see
     mats = [_mat(f"{oid}_m{i}", c, 0.3, 1.0 if c.upper() in (GOLD.upper(), GOLD_HI.upper()) else 0.0) for i, c in enumerate(colors)]
     movers = []
     if letters:
-        chars = [c for c in letters if c != " "]
+        chars = [c for c in letters if not c.isspace()]
+        if not chars:
+            raise ShotError('physics/rigid-drop got blank "letters". Give visible characters or leave "letters" empty.')
         for k, ch in enumerate(chars):
             t = make_text(ctx, f"{oid}_{k}", ch, size, size * 0.32, size * 0.012, 1.0, font)
             m = text_to_mesh(t)
@@ -138,6 +140,9 @@ def rigid_drop(ctx, oid, letters, count, shapes, size, height, spread, onto, see
             assign(m, mats[k % len(mats)])
             movers.append(m)
     else:
+        count = int(count)
+        if count < 1 or not shapes:
+            raise ShotError('physics/rigid-drop needs "count" >= 1 and a non-empty "shapes" list.')
         for k in range(count):
             shape = shapes[k % len(shapes)]
             m = make_primitive(f"{oid}_{k}", shape, size * rnd.uniform(0.7, 1.25))
@@ -155,7 +160,6 @@ def rigid_drop(ctx, oid, letters, count, shapes, size, height, spread, onto, see
         _rb(w, m, "ACTIVE", "CONVEX_HULL", mass=1.0, friction=0.55, bounce=bounce)
     moving = _bake_to_keys(ctx, w, movers)
     for m in movers:
-        mw = m.matrix_world.copy()
         m.parent = holder
         m.matrix_parent_inverse.identity()
     ctx.facts["physics"] = {"pieces": len(movers), "still_moving_at_end": moving}
@@ -177,6 +181,9 @@ def rigid_drop(ctx, oid, letters, count, shapes, size, height, spread, onto, see
          "subject": [True, "the camera frames it"]},
         wraps="Blender rigid body simulation (Bullet), baked to keyframes")
 def dominoes(ctx, oid, count, size, gap, curve, colors, start, subject):
+    count = int(count)
+    if count < 2:
+        raise ShotError('physics/dominoes needs "count" of at least 2.')
     w = _rb_world(ctx, substeps=30, iters=40)
     _floor(ctx, w, oid)
     wd, th, ht = size
@@ -317,7 +324,4 @@ def cloth_drape(ctx, oid, over, size, height, color, sheen, resolution, stiffnes
     ctx.facts["physics"] = {"cloth_points": (n + 1) * (n + 1), "baked": baked}
     if not baked:
         ctx.notes.append("The cloth could not be baked, so frames must be rendered in order from the first frame.")
-    for i in ids:
-        if i in ctx.subjects and subject:
-            pass
     return ctx.add(oid, cl, subject=subject)

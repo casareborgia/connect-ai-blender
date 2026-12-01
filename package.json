@@ -1,7 +1,7 @@
 {
   "name": "connect-ai-blender",
-  "version": "0.2.0",
-  "description": "The AI Blender Agent of CONNECT AI LAB: one sentence becomes a finished Blender video (16:9 and 9:16, frame-exact H.264 BT.709), starting from the best base it can find (our examples, a licence-checked library of 122 community Blender works, or a fresh GitHub find), always with credit. 59 scene recipes behind one JSON shot file, live Blender through MCP or headless, 3D inside your own video (camera match), and a self-check that reads every frame.",
+  "version": "0.2.1",
+  "description": "The AI Blender Agent of CONNECT AI LAB: one sentence becomes a finished Blender video (16:9 and 9:16, frame-exact H.264 BT.709), starting from the best base it can find (our examples, a licence-checked library of 122 community Blender works, or a fresh GitHub find), always with credit. 60 scene recipes behind one JSON shot file, live Blender through MCP or headless, 3D inside your own video (camera match), and a self-check that reads every frame.",
   "type": "module",
   "bin": {
     "connect-ai-blender": "bin/cli.mjs"

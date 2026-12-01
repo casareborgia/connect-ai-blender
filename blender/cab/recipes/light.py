@@ -4,7 +4,7 @@ import bpy
 import math
 import os
 from mathutils import Vector
-from ..core import recipe, ShotError, col, link, look_at, world_nodes, world_color, node_of, new_mesh_object, new_material, assign, setin, try_enum, GOLD, GOLD_HI, IVORY, INK
+from ..core import recipe, ShotError, col, link, look_at, world_nodes, world_color, node_of, new_mesh_object, new_material, assign, setin, try_enum, ease, set_interp, GOLD, GOLD_HI, IVORY, INK
 
 
 def area(ctx, name, loc, target, size, power, color="#FFFFFF", size_y=None, spread=None):
@@ -250,12 +250,18 @@ def sweep(ctx, oid, target, power, color, start, end, width, height):
     d = max(r * 2.4, 1.0)
     P = power * 400 * d * d
     ob = area(ctx, oid, polar(c, d, -70, height), c, r * width * 2, P, color, size_y=r * 4.0)
-    f0, f1 = ctx.frame(start), ctx.frame(end)
-    for f, az in ((f0, -70), (f1, 70)):
+    f0, f1 = int(round(ctx.frame(start))), int(round(ctx.frame(end)))
+    n = max(1, f1 - f0)
+    # key along the circular arc so the lamp stays at constant distance d and never cuts across wide subjects
+    set_interp("LINEAR")
+    for f in range(f0, f1 + 1):
+        u = ease((f - f0) / n, "inout")
+        az = -70.0 + 140.0 * u
         ob.location = polar(c, d, az, height)
         ob.rotation_euler = (c - ob.location).to_track_quat("-Z", "Y").to_euler()
         ob.keyframe_insert("location", frame=f)
         ob.keyframe_insert("rotation_euler", frame=f)
+    set_interp("BEZIER")
     try:
         ob.visible_camera = False
     except Exception:

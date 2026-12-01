@@ -12,7 +12,8 @@ Under it: 60 small recipes (light rigs, camera moves, materials, geometry nodes,
 ![three finished shots: a logo intro, a product turntable, 3D letters inside the author's own video](docs/media/hero.webp)
 
 ```bash
-npx connect-ai-blender demo
+npx github:wonseokjung/connect-ai-blender install   # teach your AI agent + install local runtime
+npx github:wonseokjung/connect-ai-blender demo      # render the logo shot as a quick draft
 ```
 
 ```mermaid
@@ -58,20 +59,21 @@ Like mixed martial arts took the best moves of every style and made them work to
 | <img src="examples/04-pocket-watch/preview.jpg" width="260" alt="Antique pocket watch"> | "Make a luxury product film for my watch shop: an antique pocket watch standing on a black pedestal, gold edge light, the camera gliding slowly around it, a soft shine passing over the case." | [Vintage Pocket Watch](https://polyhaven.com/a/vintage_pocket_watch) by Tal Swicegood, Poly Haven (CC0, download once) |
 
 ```bash
-npx connect-ai-blender examples                          # the four, with the sentence and the credit
-npx connect-ai-blender find "a rainy night sign for my cafe"   # rank our examples, the library and GitHub for a sentence
-npx connect-ai-blender example night-shop --copy my-shop  # make it yours: change "sign" in my-shop/shot.json
-npx connect-ai-blender render my-shop --draft             # half size, quick look
-npx connect-ai-blender render my-shop                     # 16:9 final + check + mp4
-npx connect-ai-blender render my-shop --9x16              # the same shot as a 1080x1920 short
-npx connect-ai-blender example logo-film --video logo.mp4 # film a kit example as it is
+npx github:wonseokjung/connect-ai-blender examples                          # the four, with the sentence and the credit
+npx github:wonseokjung/connect-ai-blender find "a rainy night sign for my cafe"   # rank our examples, the library and GitHub for a sentence
+npx github:wonseokjung/connect-ai-blender example night-shop --copy my-shop  # make it yours: change "sign" in my-shop/shot.json
+npx github:wonseokjung/connect-ai-blender validate my-shop                  # instant check (no Blender needed)
+npx github:wonseokjung/connect-ai-blender render my-shop --draft            # half size, quick look
+npx github:wonseokjung/connect-ai-blender render my-shop                    # 16:9 final + check + mp4
+npx github:wonseokjung/connect-ai-blender render my-shop --9x16             # the same shot as a 1080x1920 short
+npx github:wonseokjung/connect-ai-blender example logo-film --video logo.mp4 # film a kit example as it is
 ```
 
-With a coding agent (Claude Code, Codex, Antigravity, Cursor): `npx connect-ai-blender install`, open a new chat and say the sentence. The agent follows the same steps: find, pick the base and say why, build, draft, film 16:9 and 9:16, check, credit.
+With a coding agent (Claude Code, Codex, Antigravity, Cursor, Gemini CLI): `npx github:wonseokjung/connect-ai-blender install`, open a new chat and say the sentence. The installer copies the kit into `~/.connect-ai/connect-ai-blender/<version>/` so your agent never depends on npm's temporary `_npx` cache. The agent follows the same steps: find, pick the base and say why, build, validate, draft, film 16:9 and 9:16, check, credit.
 
 ## The community library
 
-`npx connect-ai-blender library` lists 122 Blender works, each with its repository, its licence (read from the licence text, not the GitHub label) and the lane it may be used in. 117 more were checked and left out, each with the reason, in [catalog/rejected.json](catalog/rejected.json) (most often: credit-required CC BY assets, or no licence shown).
+`npx github:wonseokjung/connect-ai-blender library` lists 122 Blender works, each with its repository, its licence (read from the licence text, not the GitHub label) and the lane it may be used in. 117 more were checked and left out, each with the reason, in [catalog/rejected.json](catalog/rejected.json) (most often: credit-required CC BY assets, or no licence shown).
 
 | Lane | Count | What you may do |
 |---|---|---|
@@ -119,39 +121,41 @@ You need [Blender](https://www.blender.org/download/) (tested on 5.2 LTS; 4.2 or
 ```bash
 git clone https://github.com/wonseokjung/connect-ai-blender.git
 cd connect-ai-blender
-npx connect-ai-blender doctor        # is Blender found? is ffmpeg found?
-npx connect-ai-blender demo          # the logo shot as a quick draft
-npx connect-ai-blender catalog       # every recipe
-npx connect-ai-blender catalog camera/rack-focus   # its fields and an example
+node bin/cli.mjs doctor                      # is Blender found? is ffmpeg found?
+node bin/cli.mjs demo                        # the logo shot as a quick draft
+node bin/cli.mjs catalog                     # every recipe
+node bin/cli.mjs catalog camera/rack-focus   # its fields and an example
 ```
 
 Your own shot:
 
 ```bash
-npx connect-ai-blender new my-intro --from text/build-reveal
+node bin/cli.mjs new my-intro --from text/build-reveal
 # edit my-intro/shot.json: your words, your colours
-npx connect-ai-blender render my-intro --draft     # half size, seconds per frame
-npx connect-ai-blender render my-intro             # the final + check + mp4
+node bin/cli.mjs validate my-intro           # check recipes, fields, colours and files in milliseconds
+node bin/cli.mjs render my-intro --draft     # half size, seconds per frame
+node bin/cli.mjs render my-intro             # the final + check + mp4
 ```
 
-With a coding agent (Claude Code, Codex, Antigravity, Cursor): `npx connect-ai-blender install`, then ask it to "make a 3D logo intro for my channel" or "put a gold 3D object in my video, behind me".
+With a coding agent (Claude Code, Codex, Antigravity, Cursor, Gemini CLI): `npx github:wonseokjung/connect-ai-blender install`, then ask it to "make a 3D logo intro for my channel" or "put a gold 3D object in my video, behind me".
 
 ## The recipe catalog
 
-`npx connect-ai-blender catalog` lists everything. Every recipe has an example shot in `catalog/<kind>/shot.json` that was rendered for [the catalog page](docs/index.html).
+`npx github:wonseokjung/connect-ai-blender catalog` lists everything. Every recipe has an example shot in `catalog/<kind>/shot.json` that was rendered for [the catalog page](docs/index.html).
 
 | Family | Count | Recipes |
 |---|---|---|
 | stage | 5 | infinity-cove, gloss-floor, pedestal, gradient-backdrop, shadow-catcher |
 | object | 3 | primitive (11 shapes), shader-ball, product-bottle |
-| light | 7 | three-point, softbox-top, rim-gold, window-strips, sun-sky, hdri, gobo |
+| light | 8 | three-point, softbox-top, rim-gold, window-strips, sun-sky, hdri, gobo, sweep |
 | camera | 9 | still, turntable, orbit, dolly-in, crane-up, rack-focus, handheld, dolly-zoom, slide-macro |
 | material | 10 | brushed-gold, satin-black, glass, ceramic, marble, concrete, car-paint, hologram-wire, clay, pbr-textures |
 | geo (Geometry Nodes) | 7 | scatter, grid-wave, ring-array, curve-pipes, terrain, city-blocks, voxelize |
 | text | 5 | extruded, engraved, on-curve, build-reveal, sign-board |
 | physics | 3 | rigid-drop, dominoes, cloth-drape |
 | asset | 1 | model (glb, gltf, obj, fbx, stl, ply, usd, blend) |
-| look | 4 | color, depth-of-field, motion-blur, haze |
+| scene | 1 | script (your own `build(ctx, **args)` in `scene.py`) |
+| look | 5 | color, depth-of-field, motion-blur, haze, rain |
 | plate (camera match) | 3 | camera, place, room-light |
 
 Things the recipes do for you:
@@ -161,12 +165,13 @@ Things the recipes do for you:
 - **Geometry Nodes are written by code.** Each `geo/` recipe builds its node tree from numbers, so `"count": 40` rebuilds the city.
 - **Physics is baked to keyframes.** Simulated once, then stored, so the same shot always renders the same and a single frame can be re-rendered.
 - **A black mirror floor stays black.** `stage/gloss-floor` uses light linking so lamps do not show up in it as white blobs, only the subject does.
+- **Korean and CJK 3D text works out of the box.** `text/*` recipes and `cab.make.text()` automatically select an installed system CJK font when your words contain Hangul, Kana or Han (pass `"font"` to override).
 
 ## Your own files
 
 ```bash
-npx connect-ai-blender assets model chair --library ~/my-3d-library
-npx connect-ai-blender assets hdri studio
+npx github:wonseokjung/connect-ai-blender assets model chair --library ~/my-3d-library
+npx github:wonseokjung/connect-ai-blender assets hdri studio
 ```
 
 The search reads a library `index.json` (name, kind, license, paths) or walks a plain folder. By default it only shows files that need no credit line (CC0, public domain, your own); `--any` shows the rest. Nothing is downloaded. Three small CC0 files from [Poly Haven](https://polyhaven.com) come with the kit in `assets/cc0/` so every example runs.
@@ -217,15 +222,15 @@ Only one render runs at a time (a lock file), because two GPU renders side by si
 
 ## With an open Blender (MCP)
 
-The kit renders in the background and never touches a Blender you have open. If you want to look at a shot live and you use [MCP for Blender](https://github.com/ahujasid/mcp-for-blender), `npx connect-ai-blender live my-intro` prints the Python that builds the same shot into the open scene; your agent sends it with the MCP tool that runs code in Blender.
+The kit renders in the background and never touches a Blender you have open. If you want to look at a shot live and you use [MCP for Blender](https://github.com/ahujasid/mcp-for-blender), `npx github:wonseokjung/connect-ai-blender live my-intro` prints the Python that builds the same shot into the open scene; your agent sends it with the MCP tool that runs code in Blender.
 
 Want finished worlds to play in instead of building new ones? See our earlier repo [blender-mcp-vibecoding](https://github.com/wonseokjung/blender-mcp-vibecoding): six ready-made scenes, practice prompts and a daily autopilot.
 
 ## Take the scene elsewhere
 
 ```bash
-npx connect-ai-blender export my-intro --blend     # out/my-intro.glb + out/my-intro.blend
-npx connect-ai-blender render my-shot --layer      # a transparent ProRes 4444 .mov for an editor (transparent shots)
+npx github:wonseokjung/connect-ai-blender export my-intro --blend     # out/my-intro.glb + out/my-intro.blend
+npx github:wonseokjung/connect-ai-blender render my-shot --layer      # a transparent ProRes 4444 .mov for an editor (transparent shots)
 ```
 
 The `.glb` opens in a web page, in three.js and in AR viewers: shapes, simple materials, the camera and keyframed moves travel; procedural shaders and lights do not. The `.blend` opens in Blender if you want to keep going by hand.
@@ -243,8 +248,8 @@ The `.glb` opens in a web page, in three.js and in AR viewers: shapes, simple ma
 ## What is in here
 
 ```
-bin/cli.mjs        the command: doctor, demo, catalog, new, render, check, export, gallery, assets, live, examples, example, library, find, fetch, install
-lib/               find Blender, run it, check, ffmpeg, asset search, camera-match pipeline, skill installer
+bin/cli.mjs        the command: doctor, demo, catalog, new, validate, render, check, export, gallery, assets, live, examples, example, library, find, fetch, install
+lib/               find Blender, run it, validate, check, ffmpeg, asset search, camera-match pipeline, runtime + skill installer
 blender/run.py     entry point inside Blender
 blender/cab/       the recipes (Python, bpy)
 catalog/           community.json (122 works) and rejected.json (117, with reasons); per recipe: shot.json (the example) + meta.json; catalog.json; more.json (what is not in the kit, and why)

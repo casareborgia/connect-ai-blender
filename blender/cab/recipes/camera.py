@@ -21,7 +21,7 @@ def fit_distance(ctx, target, lens, fill=0.7, az=0.0, orbiting=False):
     lo, hi = ctx.bounds(target)
     size = hi - lo
     hf, vf = fovs(ctx, lens)
-    fill = max(0.05, min(1.5, fill))
+    fill = max(0.05, min(4.0, fill))
     if orbiting:
         w = math.hypot(size.x, size.y)
         depth = w
@@ -178,7 +178,7 @@ def handheld(ctx, oid, target, lens, fill, az, el, fstop, start_fill, shake):
     ob, aim, c, r = make_camera(ctx, oid, lens, target, fstop)
     d0, d1 = fit_distance(ctx, target, lens, start_fill, az), fit_distance(ctx, target, lens, fill, az)
     amp = 0.012 * shake * d0
-    step = 2.0 * ctx.fps / 24.0  # about two steps a second
+    steps_per_sec = 2.0  # about two walking steps a second, independent of fps
 
     def wob(f, seed):
         t = f / ctx.fps
@@ -189,8 +189,9 @@ def handheld(ctx, oid, target, lens, fill, az, el, fstop, start_fill, shake):
     n = max(1, ctx.f1 - ctx.f0)
     for f in range(ctx.f0, ctx.f1 + 1):
         u = (f - ctx.f0) / n
+        t = (f - ctx.f0) / ctx.fps
         p = polar(c, d0 + (d1 - d0) * u, az, el)
-        bob = abs(math.sin(math.pi * (f - ctx.f0) / (ctx.fps / step))) * amp * 1.4
+        bob = abs(math.sin(math.pi * t * steps_per_sec)) * amp * 1.4
         ob.location = p + Vector((wob(f, 1.0) * amp, wob(f, 2.0) * amp * 0.4, wob(f, 3.0) * amp * 0.6 + bob))
         ob.keyframe_insert("location", frame=f)
         aim.location = c + Vector((wob(f, 4.0), 0, wob(f, 5.0))) * amp * 0.8

@@ -7,7 +7,9 @@ import zlib from 'node:zlib';
 import {KIT, withLock, lockPath, findBlender} from '../lib/blender.mjs';
 import {check, LIMITS} from '../lib/check.mjs';
 import {searchAssets, loadLibrary} from '../lib/assets.mjs';
-import {installSkill, removeSkill} from '../lib/install.mjs';
+import {installSkill, removeSkill, runtimeRoot} from '../lib/install.mjs';
+import {validateShot as checkShotSpec} from '../lib/validate.mjs';
+import {resolveShot} from '../lib/pipeline.mjs';
 import {listExamples, findExample, copyExample} from '../lib/examples.mjs';
 import {loadLibrary as loadCommunity, spdxFromText, licenceVerdict, rankLibrary, words} from '../lib/scout.mjs';
 import {probeVideo} from '../lib/pipeline.mjs';
@@ -140,6 +142,9 @@ await t('licence text: the GPL title wins over an AGPL mention, MIT / CC0 / NC a
 });
 await t('find (offline): Korean words become Blender words; a rainy cafe sign ranks our night shop first', () => {
   ok(words('비 오는 밤 우리 카페 간판').includes('rain'), 'words');
+  ok(words('내 영상에 금색 로고').includes('camera') && words('내 영상에 금색 로고').includes('match'), 'multi-word Korean phrase');
+  const en = words('glass bottle physics lens focus');
+  for (const w of ['glass', 'bottle', 'physics', 'lens', 'focus']) ok(en.includes(w), `stemmer mangled "${w}": ${JSON.stringify(en)}`);
   const r = cli(['find', '비 오는 밤 우리 카페 간판', '--offline']);
   ok(r.status === 0, r.stderr);
   ok(/start from: Rainy night shop diorama \(ours\)/.test(r.stdout), r.stdout.slice(0, 400));
@@ -317,24 +322,45 @@ await t('a lock left by a dead process is cleared, a foreign lock is respected',
 });
 
 console.log('skill');
-await t('install-skill copies the skill and a marker; remove-skill removes only ours', () => {
+await t('install copies a persistent runtime and pins SKILL.md; remove-skill removes only ours', () => {
+  const fakeHome = path.join(tmp, 'home1');
+  fs.mkdirSync(fakeHome, {recursive: true});
   const dir = path.join(tmp, 'skills');
-  installSkill({dir, log: () => {}});
+  installSkill({dir, home: fakeHome, env: {}, log: () => {}});
   const d = path.join(dir, 'connect-ai-blender');
   ok(fs.existsSync(path.join(d, 'SKILL.md')), 'SKILL.md missing');
-  eq(read(path.join(d, '.connect-ai-blender.json')).package, 'connect-ai-blender');
+  ok(fs.existsSync(path.join(d, 'catalog.json')) && fs.existsSync(path.join(d, 'community.json')), 'catalog/community missing');
+  const marker = read(path.join(d, '.connect-ai-blender.json'));
+  eq(marker.package, 'connect-ai-blender');
+  const rtDir = path.join(runtimeRoot({home: fakeHome, env: {}}), marker.version);
+  eq(marker.kit, rtDir, 'marker kit points to persistent runtime');
+  ok(fs.existsSync(path.join(rtDir, 'bin', 'cli.mjs')) && fs.existsSync(path.join(rtDir, '.runtime.json')), 'runtime files copied');
+  const pinned = fs.readFileSync(path.join(d, 'SKILL.md'), 'utf8');
+  ok(pinned.includes(path.join(rtDir, 'bin', 'cli.mjs')) && pinned.includes('npx github:wonseokjung/connect-ai-blender#'), 'SKILL.md runtime pinned');
   fs.mkdirSync(path.join(dir, 'other'), {recursive: true});
-  removeSkill({dir, log: () => {}});
+  removeSkill({dir, home: fakeHome, env: {}, log: () => {}});
   ok(!fs.existsSync(d) && fs.existsSync(path.join(dir, 'other')), 'remove was wrong');
 });
-await t('SKILL.md front matter names the skill and the recipe count', () => {
+await t('install handles fresh computers and rejects unknown --agent', () => {
+  const emptyHome = path.join(tmp, 'home2');
+  fs.mkdirSync(emptyHome, {recursive: true});
+  const list = installSkill({agent: 'all', home: emptyHome, env: {}, dryRun: true, log: () => {}});
+  ok(list.length >= 3, 'fresh computer defaults to main agents');
+  let threw = false;
+  try { installSkill({agent: 'nope', home: emptyHome, env: {}, dryRun: true, log: () => {}}); } catch { threw = true; }
+  ok(threw, 'unknown agent should throw');
+});
+await t('SKILL.md front matter names the skill, recipe count, and runtime block', () => {
   const s = fs.readFileSync(path.join(KIT, 'skill', 'SKILL.md'), 'utf8');
   ok(/^---\nname: connect-ai-blender\n/.test(s) && s.includes(`${cat.items.length} recipes`), 'front matter');
+  ok(s.includes('<!-- connect-ai-blender:runtime -->') && s.includes('<!-- /connect-ai-blender:runtime -->'), 'runtime markers');
 });
 
 console.log('command line');
-await t('help, catalog, catalog <kind>, new, live', () => {
+await t('help, version, catalog, catalog <kind>, new (including scene/script), validate, live', () => {
   ok(/Open source by CONNECT AI LAB/.test(cli([]).stdout), 'help');
+  ok(/Open source by CONNECT AI LAB/.test(cli(['--help']).stdout), '--help');
+  ok(/connect-ai-blender \d+\.\d+/.test(cli(['-v']).stdout), '-v');
   ok(/60 recipes/.test(cli(['catalog']).stdout), 'catalog');
   ok(/start_fill/.test(cli(['catalog', 'camera/dolly-in']).stdout), 'catalog kind');
   const p = path.join(tmp, 'my-shot');
@@ -343,7 +369,47 @@ await t('help, catalog, catalog <kind>, new, live', () => {
   const s = validateShot(path.join(p, 'shot.json'));
   const h = s.steps.find((x) => x.use === 'light/hdri');
   ok(path.isAbsolute(h.file) && fs.existsSync(h.file), 'sample file path was not made absolute');
+  ok(/VALID/.test(cli(['validate', p]).stdout), 'validate passes on new shot');
+  const p2 = path.join(tmp, 'my-script');
+  ok(cli(['new', p2, '--from', 'scene/script']).status === 0, 'new --from scene/script');
+  ok(fs.existsSync(path.join(p2, 'scene.py')), 'new --from scene/script copied scene.py');
+  ok(/VALID/.test(cli(['validate', p2]).stdout), 'validate passes on copied scene/script');
   ok(/cab\.build\(spec, live=True\)/.test(cli(['live', p]).stdout), 'live');
+});
+await t('validate catches typos, bad colours, missing files, and missing cameras without Blender', () => {
+  for (const i of cat.items) {
+    const res = checkShotSpec(resolveShot(path.join(KIT, 'catalog', ...i.kind.split('/'))));
+    ok(res.ok, `catalog/${i.kind}: ${JSON.stringify(res.errors)}`);
+  }
+  for (const d of ['logo-hero', 'gold-product', 'in-my-video']) {
+    const res = checkShotSpec(resolveShot(path.join(KIT, 'shots', d)));
+    ok(res.ok, `shots/${d}: ${JSON.stringify(res.errors)}`);
+  }
+  const badDir = path.join(tmp, 'bad-spec');
+  fs.mkdirSync(badDir, {recursive: true});
+  fs.writeFileSync(path.join(badDir, 'shot.json'), JSON.stringify({
+    steps: [
+      {use: 'object/primitive', id: 'box1', unknown_knob: 1},
+      {use: 'light/three-points'},
+      {use: 'material/brushed-gold', to: 'missing_id', color: 'not-hex'},
+    ],
+  }));
+  const r = cli(['validate', badDir, '--json']);
+  eq(r.status, 1, 'validate exit code');
+  const j = JSON.parse(r.stdout);
+  ok(!j.ok, 'should be invalid');
+  ok(j.errors.some((e) => e.code === 'unknown-recipe' && /light\/three-point/.test(e.msg)), 'recipe suggestion');
+  ok(j.errors.some((e) => e.code === 'bad-color'), 'bad color');
+  ok(j.errors.some((e) => e.code === 'no-camera'), 'no camera');
+  ok(j.advice.some((a) => a.code === 'unknown-field'), 'unknown field');
+  ok(j.advice.some((a) => a.code === 'unknown-id'), 'unknown id');
+});
+await t('CLI parses --key=value, --still before shot path, and rejects bad numeric flags', () => {
+  const d = path.join(tmp, 'still-arg');
+  const r = cli(['render', '--still', path.join(KIT, 'examples', '01-logo-film'), '--out=' + d, '--scale=0.1', '--samples=1'], {BLENDER: '/nonexistent/blender', HOME: tmp, PATH: '/usr/bin:/bin'});
+  ok(/Blender was not found/.test(r.stderr), 'render --still <shot> parsed shot path: ' + r.stderr);
+  const badNum = cli(['render', path.join(KIT, 'examples', '01-logo-film'), '--samples', 'abc']);
+  ok(badNum.status === 1 && /--samples must be a number/.test(badNum.stderr), badNum.stderr);
 });
 await t('mistakes come back as a sentence, exit code 1', () => {
   const r = cli(['render', path.join(tmp, 'nope')]);
@@ -482,6 +548,31 @@ if (process.argv.includes('--blender')) {
       fs.writeFileSync(path.join(d, 'shot.json'), JSON.stringify({steps: [{use: 'light/three-points'}]}));
       const r = cli(['render', d, '--still'], env);
       ok(/not in the catalog/.test(r.stdout) && /light\/three-point/.test(r.stdout), r.stdout);
+    });
+    await t('Korean 3D text renders cleanly with automatic system CJK font', () => {
+      const d = path.join(tmp, 'ko-text');
+      fs.mkdirSync(d, {recursive: true});
+      fs.writeFileSync(path.join(d, 'shot.json'), JSON.stringify({
+        name: 'ko-text',
+        font: 'brand',
+        render: {size: [1280, 720], fps: 24, seconds: 2, samples: 4},
+        steps: [
+          {use: 'stage/gloss-floor'},
+          {use: 'text/build-reveal', id: 'ko', text: '커넥트 AI', size: 0.4, material: 'material/brushed-gold'},
+          {use: 'light/rim-gold', target: 'ko'},
+          {use: 'camera/still', target: 'ko', fill: 0.7, el: 8},
+        ],
+      }));
+      const r = cli(['render', d, '--still', '48', '--scale', '0.2', '--samples', '4'], env);
+      const facts = read(path.join(d, 'out', 'facts.json'));
+      ok(facts.frame_stats?.length === 1 && !facts.frame_stats[0].nan && facts.frame_stats[0].max > 0.05, r.stdout + r.stderr);
+      const box = facts.screen?.slice(-1)[0]?.subjects?.ko?.box;
+      ok(box && (box[2] - box[0]) > 20, `Korean text had empty bounds: ${JSON.stringify(box)}`);
+    });
+    await t('doctor --gpu renders a test frame in tmpdir without writing inside the kit', () => {
+      const r = cli(['doctor', '--gpu'], env);
+      ok(r.status === 0 && /test render: ok/.test(r.stdout), r.stdout + r.stderr);
+      ok(!fs.existsSync(path.join(KIT, 'out-doctor')), 'doctor wrote out-doctor inside the kit');
     });
   }
 }

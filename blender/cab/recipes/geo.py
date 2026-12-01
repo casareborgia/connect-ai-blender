@@ -159,6 +159,9 @@ def scatter(ctx, oid, on, radius, instance, shape, size, density, spacing, scale
          "accent": [GOLD, "colour of the tallest blocks"], "gap": [0.18, "space between blocks, 0 to 0.9"], "subject": [True, "the camera frames it"]},
         wraps="Geometry Nodes: Grid + Instance on Points + Scene Time")
 def grid_wave(ctx, oid, count, size, height, speed, rings, color, accent, gap, subject):
+    count = int(count)
+    if count < 2:
+        raise ShotError('geo/grid-wave needs "count" of at least 2.')
     ob = new_mesh_object(oid, [(0, 0, 0)], [])
     g = G(oid + "_wave")
     grid = g.node("GeometryNodeMeshGrid")
@@ -342,6 +345,8 @@ def curve_pipes(ctx, oid, count, length, spread, radius, grow, seed, color, acce
         g.attach(ob)
         ob.data.materials.append(mat)
         ob.parent = holder
+    if grow > 0:
+        ctx.bounds_frame = ctx.f1
     return ctx.add(oid, holder, subject=subject)
 
 
@@ -405,6 +410,9 @@ def terrain(ctx, oid, size, height, scale, detail, seed, low, high, resolution, 
          "street": [0.3, "street width as a share of one block"], "subject": [True, "the camera frames it"]},
         wraps="Geometry Nodes: Grid + Random Value + Instance on Points")
 def city_blocks(ctx, oid, count, size, height, seed, color, accent, accent_share, street, subject):
+    count = int(count)
+    if count < 2:
+        raise ShotError('geo/city-blocks needs "count" of at least 2.')
     ob = new_mesh_object(oid, [(0, 0, 0)], [])
     g = G(oid + "_city")
     grid = g.node("GeometryNodeMeshGrid")
@@ -486,6 +494,8 @@ def city_blocks(ctx, oid, count, size, height, seed, color, accent, accent_share
 def voxelize(ctx, oid, target, voxel, build, gap, color, keep):
     if not target:
         raise ShotError('geo/voxelize needs "target": the id of the object to rebuild from cubes.')
+    if voxel <= 0:
+        raise ShotError('geo/voxelize needs "voxel" > 0 (cube size in metres).')
     src = ctx.get(target)
     bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get()
@@ -562,6 +572,8 @@ def voxelize(ctx, oid, target, voxel, build, gap, color, keep):
         src.hide_render = True
         src.hide_viewport = True
     ctx.facts["voxels"] = len(pts)
+    if build > 0:
+        ctx.bounds_frame = ctx.f1
     if target in ctx.subjects:
         ctx.subjects.remove(target)
     return ctx.add(oid, ob, subject=True)

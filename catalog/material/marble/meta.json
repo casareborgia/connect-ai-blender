@@ -15,7 +15,8 @@
   "color": "stone colour (default \"#0C0C0E\")",
   "vein": "vein colour (default \"#F2B45A\")",
   "scale": "vein size; higher = finer (default 2.2)",
-  "roughness": "polish (default 0.14)"
+  "roughness": "polish (default 0.14)",
+  "vein_metal": "1 = gold/metal veins, 0 = stone veins (default 1)"
  },
  "example": {
   "use": "material/marble",

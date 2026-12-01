@@ -137,7 +137,7 @@
   <header class="hero">
     <h1>One sentence.<br>A finished <em>Blender</em> film.</h1>
     <p class="lead">The AI Blender Agent starts from the best base it can find for your sentence (our examples, 122 licence-checked community Blender works, or a fresh GitHub find), builds your version, renders it in 16:9 and 9:16, checks every frame, and credits the authors.</p>
-    <div class="npx"><code><i>npx</i> connect-ai-blender find "a rainy night sign for my cafe"</code><button class="copy" data-copy='npx connect-ai-blender find "a rainy night sign for my cafe"'>Copy</button></div>
+    <div class="npx"><code><i>npx</i> github:wonseokjung/connect-ai-blender install</code><button class="copy" data-copy='npx github:wonseokjung/connect-ai-blender install'>Copy</button></div>
     <div class="facts"><span><b id="n-ex">4</b> examples, each a sentence</span><span><b id="n-lib">122</b> community works, licence read</span><span><b id="n-recipes">60</b> recipes</span><span><b>16:9</b> and <b>9:16</b>, H.264 BT.709</span></div>
 
     <div class="stage" id="stage"><div class="ratio"><button data-r="169" class="on">16:9</button><button data-r="916">9:16</button></div><video id="hero" muted playsinline autoplay loop></video><div class="cap" id="hero-cap"></div></div>
@@ -146,7 +146,7 @@
 
   <section>
     <h2>How the agent works</h2>
-    <p class="sub">The same five steps on every prompt, in Claude Code, Codex, Antigravity or Cursor (<code>npx connect-ai-blender install</code>).</p>
+    <p class="sub">The same five steps on every prompt, in Claude Code, Codex, Antigravity, Cursor or Gemini CLI (<code>npx github:wonseokjung/connect-ai-blender install</code>).</p>
     <div class="how five">
       <div><small>01</small><h3>Find</h3><p><code>find</code> ranks our examples, the community library and fresh GitHub repositories for your sentence.</p></div>
       <div><small>02</small><h3>Pick</h3><p>The best base, and why, in one line. Code only under a licence it read; GPL add-ons are installed, never copied.</p></div>
@@ -197,7 +197,7 @@
 <script>
 const C = window.CATALOG || {items: [], shots: []};
 const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 function copy(btn, text) {
   const done = () => { const o = btn.textContent; btn.textContent = 'Copied'; btn.classList.add('done'); setTimeout(() => { btn.textContent = o; btn.classList.remove('done'); }, 1400); };
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);

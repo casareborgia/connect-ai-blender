@@ -2,26 +2,62 @@
 // connect-ai-blender: say it, and Blender builds and renders it.
 // Blender is called as a program (blender -b). Nothing is installed, downloaded or changed in your open Blender.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import {KIT, KIT_NAME, findBlender, needBlender, runBlender, withLock, lockPath, TESTED_BLENDER} from '../lib/blender.mjs';
 import {findFfmpeg} from '../lib/ffmpeg.mjs';
 import {resolveShot, renderShot, plateShot, readJson, writeJson} from '../lib/pipeline.mjs';
 import {check, report, loadFacts} from '../lib/check.mjs';
+import {validateShot} from '../lib/validate.mjs';
 import {searchAssets, libraryPaths} from '../lib/assets.mjs';
 import {installSkill, removeSkill} from '../lib/install.mjs';
 import {banner, lang} from '../lib/banner.mjs';
 import {listExamples, findExample, copyExample, formatExamples} from '../lib/examples.mjs';
 import {find, formatFind, fetchRepo, loadLibrary} from '../lib/scout.mjs';
 
-const argv = process.argv.slice(2);
-const VAL = ['copy', 'video', 'to', 'limit', 'category', 'lane', 'out', 'frames', 'still', 'samples', 'scale', 'every', 'video', 'start', 'seconds', 'matte', 'face', 'from', 'agent', 'dir', 'library', 'engine', 'device', 'limit', 'only'];
-const flag = (n) => argv.includes('--' + n);
-const opt = (n, d = null) => {
-  const i = argv.indexOf('--' + n);
-  return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : d;
+const rawArgv = process.argv.slice(2);
+// expand --key=value while keeping standalone flags intact
+const VAL = new Set(['copy', 'video', 'to', 'limit', 'category', 'lane', 'out', 'frames', 'samples', 'scale', 'every', 'start', 'seconds', 'matte', 'face', 'from', 'agent', 'dir', 'library', 'engine', 'device', 'only']);
+const flags = new Set();
+const opts = new Map();
+const pos = [];
+for (let i = 0; i < rawArgv.length; i++) {
+  const a = rawArgv[i];
+  if (a === '-h' || a === '--help') { flags.add('help'); continue; }
+  if (a === '-v' || a === '-V' || a === '--version') { flags.add('version'); continue; }
+  if (a.startsWith('--')) {
+    const eq = a.indexOf('=');
+    if (eq > 2) {
+      const k = a.slice(2, eq), v = a.slice(eq + 1);
+      flags.add(k);
+      opts.set(k, v);
+      continue;
+    }
+    const k = a.slice(2);
+    flags.add(k);
+    const next = rawArgv[i + 1];
+    if (k === 'still') {
+      // --still takes an optional frame number or "mid", never a shot path
+      if (next && /^(mid|\d+)$/i.test(next)) { opts.set(k, next); i++; }
+    } else if (VAL.has(k) && next && !next.startsWith('--')) {
+      opts.set(k, next);
+      i++;
+    }
+    continue;
+  }
+  pos.push(a);
+}
+const flag = (n) => flags.has(n);
+const opt = (n, d = null) => (opts.has(n) ? opts.get(n) : d);
+const numOpt = (n, {min = null, def = null} = {}) => {
+  if (!opts.has(n)) return def;
+  const v = Number(opts.get(n));
+  if (!Number.isFinite(v) || (min !== null && v < min)) {
+    throw new Error(`--${n} must be a number${min !== null ? ` >= ${min}` : ''}, got "${opts.get(n)}".`);
+  }
+  return v;
 };
-const pos = argv.filter((a, i) => !a.startsWith('--') && !(i > 0 && argv[i - 1].startsWith('--') && VAL.includes(argv[i - 1].slice(2))));
-const cmd = pos[0] || (flag('version') || argv.includes('-v') ? 'version' : 'help');
+const cmd = flag('help') ? 'help' : (pos[0] || (flag('version') ? 'version' : 'help'));
 const log = (...a) => console.log(...a);
 const version = readJson(path.join(KIT, 'package.json'), {}).version;
 
@@ -47,7 +83,11 @@ function printResult(r) {
 
 // --9x16: the same shot as a vertical video (1080x1920). Cameras refit by themselves; the shot file is not changed.
 function vertical(shot, into) {
-  if (!flag('9x16') || shot.spec.plate) return shot;
+  if (!flag('9x16')) return shot;
+  if (shot.spec.plate) {
+    log('  note: --9x16 does not apply to camera-match shots (they match the size of your video).');
+    return shot;
+  }
   const [w, h] = shot.spec.render?.size || [1920, 1080];
   const H = Math.max(w, h), W = Math.round(H * 9 / 16 / 2) * 2;   // a real 9:16 canvas, whatever the source shape
   // "vertical": {"fill": 1.3} in a shot makes its cameras frame the subject closer in the tall frame
@@ -62,9 +102,32 @@ function vertical(shot, into) {
 }
 
 function renderOpts() {
-  return {out: opt('out'), draft: flag('draft'), still: flag('still') ? (opt('still') ?? true) : null, frames: opt('frames'), every: opt('every') ? Number(opt('every')) : null,
-    samples: opt('samples') ? Number(opt('samples')) : null, scale: opt('scale') ? Number(opt('scale')) : null, blend: flag('blend'), fresh: flag('fresh'),
-    engine: opt('engine'), device: opt('device'), layer: flag('layer'), log};
+  return {
+    out: opt('out'), draft: flag('draft'), still: flag('still') ? (opt('still') ?? true) : null,
+    frames: opt('frames'), every: numOpt('every', {min: 1}),
+    samples: numOpt('samples', {min: 1}), scale: numOpt('scale', {min: 0.05}),
+    blend: flag('blend'), fresh: flag('fresh'),
+    engine: opt('engine'), device: opt('device'), layer: flag('layer'), log,
+  };
+}
+
+// rewrite relative paths into the kit's sample assets/docs recursively when copying a catalog example into a new folder
+function fixKitPaths(v) {
+  if (typeof v === 'string') {
+    if (v.startsWith('../../../assets/')) return path.join(KIT, v.replace('../../../', ''));
+    if (v.startsWith('../../../docs/')) {
+      const p = path.join(KIT, v.replace('../../../', ''));
+      if (fs.existsSync(p)) return p;
+    }
+    return v;
+  }
+  if (Array.isArray(v)) return v.map(fixKitPaths);
+  if (v && typeof v === 'object') {
+    const out = {};
+    for (const [k, val] of Object.entries(v)) out[k] = fixKitPaths(val);
+    return out;
+  }
+  return v;
 }
 
 async function main() {
@@ -85,10 +148,15 @@ async function main() {
       log(`  one render at a time: lock file ${lockPath()}${fs.existsSync(lockPath()) ? ' (held now: ' + fs.readFileSync(lockPath(), 'utf8').trim() + ')' : ''}`);
       log(`  person matte for camera match: ${process.platform === 'darwin' ? 'Apple Vision (built in)' : 'bring your own matte folder (--matte)'}`);
       if (b && flag('gpu')) {
-        const r = await runBlender(['render', exampleOf('object/shader-ball'), '--out', path.join(KIT, 'out-doctor'), '--still', '1', '--scale', '0.25', '--samples', '8']);
-        const facts = readJson(path.join(KIT, 'out-doctor', 'facts.json'), {});
-        log(r.error ? `  test render: FAILED: ${r.error}` : `  test render: ok on ${facts.device} (${facts.render_total_s} s)`);
-        fs.rmSync(path.join(KIT, 'out-doctor'), {recursive: true, force: true});
+        const tmpOut = fs.mkdtempSync(path.join(os.tmpdir(), 'cab-doctor-'));
+        try {
+          const r = await withLock(() => runBlender(['render', exampleOf('object/shader-ball'), '--out', tmpOut, '--still', '1', '--scale', '0.25', '--samples', '8']));
+          const facts = readJson(path.join(tmpOut, 'facts.json'), {});
+          log(r.error ? `  test render: FAILED: ${r.error}` : `  test render: ok on ${facts.device} (${facts.render_total_s} s)`);
+          if (r.error) process.exitCode = 1;
+        } finally {
+          fs.rmSync(tmpOut, {recursive: true, force: true});
+        }
       }
       if (!b) process.exitCode = 1;
       break;
@@ -119,20 +187,41 @@ async function main() {
       }
       break;
     }
+    case 'validate': {
+      const shot = resolveShot(pos[1]);
+      const res = validateShot(shot);
+      if (flag('json')) {
+        log(JSON.stringify({name: shot.name, file: shot.file, ...res}, null, 1));
+      } else {
+        log(`${shot.name}: ${res.ok ? 'VALID' : 'INVALID'}  ${res.errors.length} error, ${res.advice.length} advice`);
+        for (const e of res.errors) log(`  ERROR  ${e.msg}`);
+        for (const a of res.advice) log(`  advice ${a.msg}`);
+        for (const i of res.info) log(`  ${i}`);
+      }
+      if (!res.ok) process.exitCode = 1;
+      break;
+    }
     case 'new': {
       const name = pos[1];
       if (!name) throw new Error('Give the new shot a name: new my-logo [--from text/extruded]');
       const dir = path.resolve(name);
       if (fs.existsSync(path.join(dir, 'shot.json')) && !flag('force')) throw new Error(`${name}/shot.json is already there. Use another name or --force.`);
       const from = opt('from', 'stage/gloss-floor');
-      const ex = readJson(exampleOf(from));
-      if (!ex) throw new Error(`"${from}" is not a recipe. Run "catalog" to see them.`);
+      const srcFile = exampleOf(from);
+      const rawEx = readJson(srcFile);
+      if (!rawEx) throw new Error(`"${from}" is not a recipe. Run "catalog" to see them.`);
+      const ex = fixKitPaths(rawEx);
       ex.name = path.basename(dir);
-      // examples point at the kit's sample files with a relative path: make those absolute for a shot that lives elsewhere
-      const fix = (v) => (typeof v === 'string' && v.startsWith('../../../assets/') ? path.join(KIT, v.replace('../../../', '')) : v);
-      for (const s of ex.steps) for (const k of Object.keys(s)) s[k] = fix(s[k]);
       writeJson(path.join(dir, 'shot.json'), ex);
-      log(`  made ${path.join(name, 'shot.json')} (copied from the ${from} example)\n  next: ${KIT_NAME} render ${name} --draft`);
+      // copy sibling scripts/files (e.g. scene.py for scene/script)
+      const srcDir = path.dirname(srcFile);
+      const copied = [];
+      for (const f of fs.readdirSync(srcDir)) {
+        if (f === 'shot.json' || f === 'meta.json' || f.startsWith('.')) continue;
+        const sp = path.join(srcDir, f);
+        if (fs.statSync(sp).isFile()) { fs.copyFileSync(sp, path.join(dir, f)); copied.push(f); }
+      }
+      log(`  made ${path.join(name, 'shot.json')}${copied.length ? ` (+ ${copied.join(', ')})` : ''} (copied from the ${from} example)\n  next: ${KIT_NAME} render ${name} --draft`);
       break;
     }
     case 'render': {
@@ -167,7 +256,7 @@ async function main() {
       let n = 0, failed = [];
       for (const it of items) {
         const o = path.join(dir, it.kind.replace('/', '-'));
-        const r = await renderShot(resolveShot(exampleOf(it.kind)), {out: o, still: true, scale: Number(opt('scale', 0.25)), samples: Number(opt('samples', 16)), noVideo: true, log: () => {}});
+        const r = await renderShot(resolveShot(exampleOf(it.kind)), {out: o, still: true, scale: numOpt('scale', {min: 0.05, def: 0.25}), samples: numOpt('samples', {min: 1, def: 16}), noVideo: true, log: () => {}});
         const f = r.error ? null : fs.readdirSync(path.join(o, 'frames')).find((x) => x.endsWith('.png'));
         if (!f) { failed.push(`${it.kind}: ${r.error || 'no frame'}`); log(`  FAILED ${it.kind}`); continue; }
         fs.copyFileSync(path.join(o, 'frames', f), path.join(dir, 'stills', `s_${String(++n).padStart(4, '0')}.png`));
@@ -192,7 +281,7 @@ async function main() {
       const kinds = ['model', 'hdri', 'material'];
       const kind = kinds.includes(pos[1]) ? pos[1] : null;
       const words = pos.slice(kind ? 2 : 1);
-      const r = searchAssets({kind, words, any: flag('any'), libraries: opt('library') ? [opt('library')] : [], limit: Number(opt('limit', 20))});
+      const r = searchAssets({kind, words, any: flag('any'), libraries: opt('library') ? [opt('library')] : [], limit: numOpt('limit', {min: 1, def: 20})});
       log(`  looked in: ${r.libraries.join(', ')}`);
       for (const a of r.items) log(`  ${a.kind.padEnd(8)} ${a.license.padEnd(10)} ${a.name}\n           ${a.path}`);
       log(`  ${r.count} match${r.count === 1 ? '' : 'es'}${r.count > r.items.length ? ` (showing ${r.items.length}; --limit 50 for more)` : ''}${r.hidden ? `. ${r.hidden} more need a credit line or have no licence written; --any shows them` : ''}`);
@@ -206,7 +295,7 @@ async function main() {
       const code = [
         'import sys, json',
         `sys.path.insert(0, ${JSON.stringify(path.join(KIT, 'blender'))})`,
-        'import importlib, cab',
+        'import cab',
         `spec = json.load(open(${JSON.stringify(shot.file)}, encoding="utf-8"))`,
         `spec["_dir"] = ${JSON.stringify(shot.dir)}`,
         `ctx = cab.build(spec, live=${flag('reset') ? 'False' : 'True'})`,
@@ -271,7 +360,7 @@ async function main() {
     case 'find': {
       const sentence = pos.slice(1).join(' ');
       if (!sentence) throw new Error('find "<one sentence>", for example: find "a rainy night shop with a gold sign"');
-      const r = await find(sentence, {offline: flag('offline'), limit: Number(opt('limit', 6)), onNote: () => {}});
+      const r = await find(sentence, {offline: flag('offline'), limit: numOpt('limit', {min: 1, def: 6}), onNote: () => {}});
       if (flag('json')) log(JSON.stringify(r, null, 1)); else log(formatFind(r));
       break;
     }
@@ -281,11 +370,16 @@ async function main() {
       break;
     }
     case 'install':
-    case 'install-skill':
+    case 'install-skill': {
       log(banner());
       installSkill({agent: opt('agent', 'all'), dir: opt('dir'), project: flag('project'), dryRun: flag('dry-run')});
-      log(`  then ask your agent: "make a 3D logo intro for my channel in Blender"`);
+      const b = findBlender();
+      const f = findFfmpeg();
+      log(`  ready: ${b ? b.label : 'Blender NOT FOUND (install from https://www.blender.org/download/)'} · ffmpeg ${f ? 'ok' : 'not found (optional for PNG, needed for mp4)'}`);
+      log(`  then open a new chat and ask your agent: "make a 3D logo intro for my channel in Blender"`);
       break;
+    }
+    case 'uninstall':
     case 'remove-skill':
       removeSkill({agent: opt('agent', 'all'), dir: opt('dir'), project: flag('project'), dryRun: flag('dry-run')});
       break;
@@ -301,9 +395,6 @@ async function main() {
       log(`  change a word or a colour in ${path.join(dir, 'shot.json')} and run: ${KIT_NAME} render ${path.relative(process.cwd(), dir) || '.'} --draft`);
       break;
     }
-    case 'version':
-      log(version);
-      break;
     default:
       log(banner());
       log(`${KIT_NAME} ${version}  ·  Open source by CONNECT AI LAB
@@ -314,6 +405,7 @@ best base it can find (our examples, a licence-checked community library, or a f
   demo                           render the built-in logo shot as a draft
   catalog [family | kind]        every recipe; with a kind: its fields and an example shot
   new <name> [--from <kind>]     start a shot from a catalog example
+  validate <shot> [--json]       check shot.json instantly (no Blender needed): recipes, fields, colours, files, ids
   render <shot> [--draft]        build and render; then the self-check, a contact sheet and an mp4
          --still [frame]         one frame only          --frames 1-24,48   only these frames
          --samples N --scale 0.5 quality overrides       --blend            also save scene.blend
@@ -330,7 +422,8 @@ best base it can find (our examples, a licence-checked community library, or a f
   library [--lane adapt|install|assets|inspired] [--category words]   community Blender works, licence-checked
   find "<one sentence>" [--offline]   rank our examples, the library and fresh GitHub finds for that sentence
   fetch <owner/repo> --to <folder>    copy licence-cleared code only, with the licence text and SOURCES.md (nothing is run)
-  install [--agent claude|codex|cursor|antigravity]   teach your coding agent this kit (same as install-skill)
+  install [--agent claude|codex|cursor|antigravity|gemini]   install runtime + teach your coding agent this kit
+  remove-skill [--agent ...]     remove the installed skill from your agent
 
 A shot is one JSON file: {"render": {...}, "steps": [{"use": "text/extruded", "text": "HELLO"}, {"use": "light/rim-gold"}, {"use": "camera/dolly-in"}]}
 YouTube: https://www.youtube.com/@CONNECT-AI-LAB  ·  Courses: https://www.aicitybuilders.com`);

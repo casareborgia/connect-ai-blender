@@ -3,10 +3,67 @@
 import bpy
 import math
 import os
+import sys
 from mathutils import Vector
 from ..core import recipe, ShotError, col, link, new_mesh_object, new_material, assign, setin, bevel, smooth, key, set_interp, ease, GOLD, GOLD_HI, IVORY
 from .objects import ground
 from .light import area
+
+
+def needs_cjk(text):
+    """'ko' if text contains Hangul, 'cjk' if Kana/Han, else None."""
+    has_cjk = False
+    for ch in str(text):
+        cp = ord(ch)
+        if 0xAC00 <= cp <= 0xD7A3 or 0x1100 <= cp <= 0x11FF or 0x3130 <= cp <= 0x318F:
+            return "ko"
+        if 0x3040 <= cp <= 0x30FF or 0x4E00 <= cp <= 0x9FFF:
+            has_cjk = True
+    return "cjk" if has_cjk else None
+
+
+def find_cjk_font(script="ko", serif=False):
+    """Best installed system font for Korean / CJK characters (Blender's built-in font and Libre Bodoni have Latin only)."""
+    home = os.path.expanduser("~")
+    if sys.platform == "darwin":
+        user_fonts = [os.path.join(home, "Library", "Fonts"), "/Library/Fonts"]
+        if script == "ko":
+            names = (
+                ["NotoSerifKR-Bold.otf", "NotoSerifKR-Regular.otf", "AppleMyungjo.ttf"]
+                if serif
+                else ["Pretendard-Bold.otf", "Pretendard-SemiBold.otf", "Pretendard-Regular.otf", "NotoSansKR-Bold.otf", "NotoSansKR-Regular.otf"]
+            )
+            cands = [os.path.join(d, n) for d in user_fonts for n in names]
+            cands += (
+                ["/System/Library/Fonts/Supplemental/AppleMyungjo.ttf", "/System/Library/Fonts/AppleSDGothicNeo.ttc", "/System/Library/Fonts/Supplemental/AppleGothic.ttf"]
+                if serif
+                else ["/System/Library/Fonts/AppleSDGothicNeo.ttc", "/System/Library/Fonts/Supplemental/AppleGothic.ttf", "/System/Library/Fonts/Supplemental/AppleMyungjo.ttf"]
+            )
+        else:
+            cands = [
+                "/System/Library/Fonts/Hiragino Sans GB.ttc",
+                "/System/Library/Fonts/PingFang.ttc",
+                "/System/Library/Fonts/Supplemental/Songti.ttc",
+                "/System/Library/Fonts/AppleSDGothicNeo.ttc",
+            ]
+    elif sys.platform == "win32":
+        win = os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts")
+        names = (["batang.ttc", "malgunbd.ttf", "malgun.ttf", "gulim.ttc"] if serif else ["malgunbd.ttf", "malgun.ttf", "gulim.ttc", "batang.ttc"]) if script == "ko" else ["msyh.ttc", "meiryo.ttc", "YuGothM.ttc", "simsun.ttc", "malgun.ttf"]
+        cands = [os.path.join(win, n) for n in names]
+    else:
+        cands = [
+            "/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc" if serif else "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+            "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc" if serif else "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc",
+            "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/truetype/nanum/NanumMyeongjoBold.ttf" if serif else "/usr/share/fonts/truetype/nanum/NanumGothicBold.ttf",
+            "/usr/share/fonts/truetype/nanum/NanumGothic.ttf",
+            "/usr/share/fonts/truetype/noto/NotoSansKR-Regular.ttf",
+        ]
+    for p in cands:
+        if os.path.isfile(p):
+            return p
+    return None
 
 
 def make_text(ctx, name, text, size=0.4, depth=0.06, bevel_depth=0.004, tracking=1.0, font=None, align="CENTER"):
@@ -30,11 +87,25 @@ def make_text(ctx, name, text, size=0.4, depth=0.06, bevel_depth=0.004, tracking
     except Exception:
         pass
     f = font or ctx.spec.get("font") or os.environ.get("CAB_FONT")
-    if f:
-        # "brand" = Libre Bodoni (SIL OFL), the serif that ships with the kit in assets/fonts/
-        p = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "assets", "fonts", "LibreBodoni.ttf")) if f == "brand" else ctx.path(f)
+    cjk = needs_cjk(text)
+    if f and f != "brand":
+        p = ctx.path(f)
         if not os.path.exists(p):
             raise ShotError(f'The font file "{f}" was not found. Give a .ttf or .otf path, or leave "font" out to use Blender\'s built-in font.')
+        cu.font = bpy.data.fonts.load(p, check_existing=True)
+    elif cjk:
+        p = find_cjk_font(cjk, serif=(f == "brand"))
+        if not p:
+            raise ShotError('This text has Korean/CJK characters, which Blender\'s built-in font cannot draw, and no system CJK font was found. Pass "font": "/path/to/font.ttf".')
+        cu.font = bpy.data.fonts.load(p, check_existing=True)
+        note = f"Used system CJK font {os.path.basename(p)} so Korean/CJK characters render cleanly."
+        if note not in ctx.notes:
+            ctx.notes.append(note)
+    elif f == "brand":
+        # "brand" = Libre Bodoni (SIL OFL), the serif that ships with the kit in assets/fonts/
+        p = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "assets", "fonts", "LibreBodoni.ttf"))
+        if not os.path.exists(p):
+            raise ShotError(f'The brand font file "{p}" was not found.')
         cu.font = bpy.data.fonts.load(p, check_existing=True)
     ob = link(bpy.data.objects.new(name, cu))
     return ob
@@ -100,6 +171,7 @@ def engraved(ctx, oid, text, size, depth, tracking, font, at, subject, slab, sla
         pass
     cutter.display_type = "WIRE"
     cutter.hide_render = True
+    cutter.hide_viewport = True
     cutter.parent = s
     bevel(s, min(t, h) * 0.03, 3)
     mat, nt, bsdf, out = new_material(oid + "_slab")

@@ -5,8 +5,10 @@ description: The AI Blender Agent of CONNECT AI LAB (connect-ai-blender). Turn o
 
 # connect-ai-blender
 
-Every request ends in a VIDEO. You find the best base for the sentence, turn it into `shot.json` (plus a `scene.py` when the scene is more than a few recipes), render it with Blender in the background in 16:9 and 9:16, read the check, fix until it passes, and credit what you built on.
-The kit is at the path in `.connect-ai-blender.json` next to this file (`kit`). Run its CLI with `node <kit>/bin/cli.mjs` (or `npx connect-ai-blender` inside a project that installed it).
+Every request ends in a VIDEO. You find the best base for the sentence, turn it into `shot.json` (plus a `scene.py` when the scene is more than a few recipes), validate it, render it with Blender in the background in 16:9 and 9:16, read the check, fix until it passes, and credit what you built on.
+<!-- connect-ai-blender:runtime -->
+The kit is at the path in `.connect-ai-blender.json` next to this file (`bin` / `kit`). Run its CLI with `node <kit>/bin/cli.mjs`, or fallback to `npx github:wonseokjung/connect-ai-blender`.
+<!-- /connect-ai-blender:runtime -->
 
 <!-- connect-ai-lab:brand -->
 ## Brand: CONNECT AI LAB, AI BUSINESS (chat only)
@@ -93,7 +95,7 @@ GitHub-only mode and say so.
 ## Steps
 1. `node <kit>/bin/cli.mjs doctor`. If Blender is missing, tell the user to install it from blender.org (free) and stop.
 2. `node <kit>/bin/cli.mjs catalog` lists every recipe by family; `catalog <kind>` shows one recipe's fields and an example shot. Pick: one stage, the subject (object, text, geo, asset), one light rig, one camera move, optional look.
-3. Write `<project>/shot.json` (or `new <project> --from <kind>` to start from an example).
+3. Write `<project>/shot.json` (or `new <project> --from <kind>` to start from an example). Run `validate <project>` first to catch recipe typos, missing files, bad colours or broken target ids in milliseconds (no Blender needed).
 4. `render <project> --draft`. Read what it prints, then open `out/sheet.jpg`. Fix every ERROR as its sentence says. Read each advice once.
 5. `render <project>` for the final. It writes `out/<name>.mp4`, `out/sheet.jpg`, `out/report.md`. If one frame is wrong: `render <project> --frames 37`.
 6. Tell the user where the mp4 is and what the report says (time per frame, anything cut off or hidden).
@@ -117,6 +119,7 @@ GitHub-only mode and say so.
 - Units are metres, Z is up, the default camera side is -Y. Colours are `#RRGGBB`.
 - Order matters: make things, then light them, then the camera (it frames what exists). Looks (`look/...`) come after the camera.
 - `render`: `size`, `fps`, `seconds`, `samples`, `transparent`, `look`, `exposure`, `motion_blur`, `engine` (`cycles` or `eevee`), `budget` (seconds per frame you accept).
+- Korean / CJK 3D text: `text/*` recipes and `cab.make.text()` automatically pick an installed system Korean/CJK font when the words contain Hangul, Kana or Han (pass `"font": "/path/to/font.ttf"` to override).
 - Vertical video: `"size": [1080, 1920]`. Cameras refit by themselves.
 
 ## 3D in the user's own video (camera match)

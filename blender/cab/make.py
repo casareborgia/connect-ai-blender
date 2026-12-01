@@ -141,7 +141,11 @@ def text(name, body, size, at, material=None, depth=0.02, bevel=0.002, align="CE
     cu.align_x = align
     cu.align_y = "CENTER"
     cu.space_character = tracking
-    f = font or BRAND_FONT
+    f = font
+    if not f:
+        from .recipes.text import needs_cjk, find_cjk_font
+        cjk = needs_cjk(body)
+        f = (find_cjk_font(cjk, serif=True) if cjk else None) or BRAND_FONT
     if f and os.path.isfile(f):
         cu.font = bpy.data.fonts.load(f, check_existing=True)
     ob = link(bpy.data.objects.new(name, cu))

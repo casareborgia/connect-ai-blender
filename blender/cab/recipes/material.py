@@ -94,8 +94,9 @@ def ceramic(ctx, oid, to, color, roughness):
 
 
 @recipe("material/marble", "Marble drawn by noise: a base stone colour with veins running through the whole block.",
-        dict(TO, color=["#0C0C0E", "stone colour"], vein=[GOLD_HI, "vein colour"], scale=[2.2, "vein size; higher = finer"], roughness=[0.14, "polish"]))
-def marble(ctx, oid, to, color, vein, scale, roughness):
+        dict(TO, color=["#0C0C0E", "stone colour"], vein=[GOLD_HI, "vein colour"], scale=[2.2, "vein size; higher = finer"], roughness=[0.14, "polish"],
+             vein_metal=[1.0, "1 = gold/metal veins, 0 = stone veins"]))
+def marble(ctx, oid, to, color, vein, scale, roughness, vein_metal):
     mat, nt, bsdf, out = new_material(oid)
     v = _objcoord(nt, scale)
     n1 = nt.nodes.new("ShaderNodeTexNoise")
@@ -127,7 +128,12 @@ def marble(ctx, oid, to, color, vein, scale, roughness):
     mix.inputs["B"].default_value = col(vein)
     nt.links.new(m3.outputs["Result"], mix.inputs["Factor"])
     nt.links.new(mix.outputs["Result"], bsdf.inputs["Base Color"])
-    nt.links.new(m3.outputs["Result"], bsdf.inputs["Metallic"])
+    if vein_metal > 0:
+        vm = nt.nodes.new("ShaderNodeMath")
+        vm.operation = "MULTIPLY"
+        vm.inputs[1].default_value = float(vein_metal)
+        nt.links.new(m3.outputs["Result"], vm.inputs[0])
+        nt.links.new(vm.outputs[0], bsdf.inputs["Metallic"])
     setin(bsdf, "Roughness", roughness)
     setin(bsdf, "Coat Weight", 0.5)
     setin(bsdf, "Coat Roughness", 0.05)
@@ -183,7 +189,6 @@ def car_paint(ctx, oid, to, color, flakes, roughness):
         vor = nt.nodes.new("ShaderNodeTexVoronoi")
         vor.inputs["Scale"].default_value = 1.0
         nt.links.new(v, vor.inputs["Vector"])
-        nm = nt.nodes.new("ShaderNodeNormalMap") if False else None
         b = nt.nodes.new("ShaderNodeBump")
         b.inputs["Strength"].default_value = 0.12 * flakes
         b.inputs["Distance"].default_value = 0.001

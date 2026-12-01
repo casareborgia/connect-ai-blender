@@ -75,7 +75,7 @@ def look_rain(ctx, oid, target, count, speed, length, color, glow, margin, seed)
     rng = random.Random(seed)
     # one vertex per drop; Geometry Nodes moves each one down with the scene clock and wraps it at the floor,
     # so the rain never leaves its box (nothing falls past the edge of a diorama) and every render is the same
-    verts = [(rng.uniform(lo.x, hi.x), rng.uniform(lo.y, hi.y), rng.uniform(floor, floor + H)) for _ in range(int(count))]
+    verts = [(rng.uniform(lo.x, hi.x), rng.uniform(lo.y, hi.y), rng.uniform(floor, floor + H)) for _ in range(max(1, int(count)))]
     me = bpy.data.meshes.new(oid)
     me.from_pydata(verts, [], [])
     ob = link(bpy.data.objects.new(oid, me))

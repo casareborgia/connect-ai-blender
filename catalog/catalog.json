@@ -1,5 +1,5 @@
 {
- "version": "0.2.0",
+ "version": "0.2.1",
  "blender": "5.2.2 LTS",
  "items": [
   {
@@ -1238,6 +1238,10 @@
     "roughness": {
      "default": 0.14,
      "about": "polish"
+    },
+    "vein_metal": {
+     "default": 1.0,
+     "about": "1 = gold/metal veins, 0 = stone veins"
     }
    }
   },
