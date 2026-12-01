@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Blender Agent · CONNECT AI LAB</title>
 <meta name="description" content="The AI Blender Agent of CONNECT AI LAB: one sentence becomes a finished Blender video in 16:9 and 9:16, built on the best community work it can find, checked frame by frame, with credit.">
+<meta property="og:title" content="AI Blender Agent · CONNECT AI LAB">
+<meta property="og:description" content="One sentence becomes a finished 16:9 &amp; 9:16 Blender film, built on 122 licence-checked community works and 60 recipes.">
+<meta property="og:image" content="media/ex-night-shop.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -16,45 +19,89 @@
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); }
   a { color: inherit; }
   .wrap { max-width: 1320px; margin: 0 auto; padding: 0 28px; }
-  .top { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; align-items: center; padding: 22px 0; font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--dim); }
+  .top { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; align-items: center; padding: 22px 0; font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--dim); }
   .top b { color: var(--ivory); font-weight: 400; }
   .top .by { display: flex; align-items: center; gap: 12px; }
   .top .by::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
-  .top nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+  .top nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
   .top nav a { text-decoration: none; }
   .top nav a:hover { color: var(--gold-hi); }
-  header.hero { padding: 54px 0 34px; }
-  h1 { font-weight: 200; font-size: clamp(38px, 6.4vw, 92px); line-height: 1.02; letter-spacing: -.02em; margin: 0 0 22px; }
-  h1 em { font-style: normal; color: var(--gold); }
-  .lead { font-size: clamp(16px, 1.55vw, 21px); max-width: 780px; color: #cfc8ba; margin: 0 0 30px; }
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; letter-spacing: .12em; }
+  .lang button { border: 0; background: transparent; color: var(--dim); font: 400 11px/1 inherit; padding: 6px 10px; cursor: pointer; }
+  .lang button.on { background: var(--gold); color: var(--ink); }
+  header.hero { padding: 44px 0 28px; }
+  h1, h2, .serif { font-family: "Libre Bodoni", "Bodoni 72", "Didot", Georgia, serif; }
+  h1 { font-weight: 400; font-size: clamp(38px, 6.2vw, 88px); line-height: 1.03; letter-spacing: -.01em; margin: 0 0 20px; }
+  h1 em { font-style: italic; color: var(--gold); }
+  .lead { font-size: clamp(16px, 1.5vw, 20px); max-width: 780px; color: #cfc8ba; margin: 0 0 26px; }
   .npx { display: inline-flex; align-items: stretch; border: 1px solid var(--line); background: var(--panel); border-radius: 3px; overflow: hidden; max-width: 100%; }
-  .npx code { padding: 15px 20px; font: 400 15px/1.2 "SF Mono", ui-monospace, Menlo, Consolas, monospace; color: var(--ivory); white-space: nowrap; overflow-x: auto; }
+  .npx code { flex: 1; min-width: 0; padding: 14px 18px; font: 400 clamp(12px, 1.35vw, 15px)/1.25 "SF Mono", ui-monospace, Menlo, Consolas, monospace; color: var(--ivory); white-space: nowrap; overflow-x: auto; }
   .npx code i { color: var(--gold); font-style: normal; }
-  button.copy { border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--gold-hi); font: 400 11px/1 inherit; letter-spacing: .24em; text-transform: uppercase; padding: 0 18px; cursor: pointer; }
+  button.copy { border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--gold-hi); font: 400 11px/1 inherit; letter-spacing: .22em; text-transform: uppercase; padding: 0 16px; cursor: pointer; flex-shrink: 0; }
   button.copy:hover { background: #15130f; }
   button.copy.done { color: var(--ivory); }
-  .facts { display: flex; flex-wrap: wrap; gap: 10px 34px; margin-top: 26px; font-size: 13px; color: var(--dim); letter-spacing: .06em; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 30px; margin-top: 22px; font-size: 13px; color: var(--dim); letter-spacing: .05em; }
   .facts b { color: var(--ivory); font-weight: 400; }
-  .stage { position: relative; margin: 26px 0 8px; border: 1px solid var(--line); background: #000; aspect-ratio: 16 / 9; overflow: hidden; }
-  .stage video { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .stage .cap { position: absolute; left: 18px; bottom: 14px; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--ivory); text-shadow: 0 1px 12px #000; }
+
+  /* Hero stage */
+  .stage { position: relative; margin: 26px 0 0; border: 1px solid var(--line); background: #000; aspect-ratio: 16 / 9; overflow: hidden; }
+  .stage video { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
+  .stage.v916 { aspect-ratio: auto; display: flex; justify-content: center; background: #000; }
+  .stage.v916 video { width: auto; height: min(76vh, 860px); aspect-ratio: 9 / 16; object-fit: cover; }
+  .stage .cap-bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 18px 14px; background: linear-gradient(transparent, rgba(5,5,6,.86)); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px; pointer-events: none; }
+  .stage .cap { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--ivory); text-shadow: 0 1px 12px #000; }
   .stage .cap span { color: var(--gold-hi); }
-  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0 0; }
-  .three button { all: unset; cursor: pointer; display: block; border: 1px solid var(--line); background: var(--panel); padding: 14px 16px; }
-  .three button.on { border-color: var(--gold); }
-  .three small { display: block; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-hi); margin-bottom: 6px; }
-  .three span { font-size: 14px; color: #cfc8ba; }
+  .stage .cap-btn { pointer-events: auto; border: 1px solid #3a2c17; background: rgba(5,5,6,.78); color: var(--gold-hi); font: 400 10px/1 inherit; letter-spacing: .2em; text-transform: uppercase; padding: 8px 12px; cursor: pointer; }
+  .stage .cap-btn:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  .stage .cap-btn.done { color: var(--ivory); border-color: var(--gold); }
+  .ratio { position: absolute; right: 14px; top: 14px; display: flex; gap: 6px; z-index: 2; }
+  .ratio button { border: 1px solid #3a2c17; background: rgba(5,5,6,.75); color: var(--ivory); font: 400 10px/1 inherit; letter-spacing: .24em; padding: 8px 10px; cursor: pointer; }
+  .ratio button.on { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  .stage .soon { position: absolute; inset: 0; display: grid; place-items: center; color: var(--dim); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; }
+
+  /* 4 Example preview cards */
+  .three { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 16px 0 0; }
+  .ex-card { border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; cursor: pointer; transition: border-color .16s ease, transform .16s ease; overflow: hidden; }
+  .ex-card:hover { border-color: #4b391e; }
+  .ex-card.on { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(214,137,42,.35); }
+  .ex-card .thumb { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .ex-card .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ex-card .ex-tag { position: absolute; left: 8px; top: 8px; font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; padding: 4px 7px; background: rgba(5,5,6,.78); border: 1px solid rgba(214,137,42,.45); color: var(--gold-hi); }
+  .ex-card.on .ex-tag { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  .ex-card .ex-body { padding: 13px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .ex-card small { display: block; font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-hi); }
+  .ex-card .ex-prompt { font-size: 13.5px; color: #d6cfc2; line-height: 1.48; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .ex-card .base { display: block; margin-top: auto; padding-top: 8px; font-size: 11px; color: var(--dim); letter-spacing: .02em; }
+  .ex-card .ex-actions { display: flex; gap: 6px; margin-top: 8px; }
+  .ex-card .ex-actions button { flex: 1; border: 1px solid var(--line); background: transparent; color: var(--dim); font: 400 10px/1 inherit; letter-spacing: .16em; text-transform: uppercase; padding: 8px 6px; cursor: pointer; }
+  .ex-card .ex-actions button:hover { color: var(--gold-hi); border-color: #3a2c17; }
+  .ex-card .ex-actions button.done { color: var(--ivory); border-color: var(--gold); }
+
   section { padding: 64px 0 0; }
-  h2 { font-weight: 200; font-size: clamp(26px, 3.2vw, 44px); margin: 0 0 8px; letter-spacing: -.01em; }
-  .sub { color: var(--dim); max-width: 760px; margin: 0 0 26px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; position: sticky; top: 0; z-index: 5; background: linear-gradient(var(--ink) 78%, transparent); padding: 12px 0 16px; }
-  .chips button { border: 1px solid var(--line); background: transparent; color: var(--dim); font: 400 11px/1 inherit; letter-spacing: .22em; text-transform: uppercase; padding: 9px 13px; cursor: pointer; border-radius: 2px; }
+  h2 { font-weight: 400; font-size: clamp(26px, 3.2vw, 44px); margin: 0 0 8px; letter-spacing: -.01em; }
+  .sub { color: var(--dim); max-width: 780px; margin: 0 0 26px; }
+
+  /* 3 Finished shots showcase */
+  .shots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .shot-card { border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; }
+  .shot-card .v { aspect-ratio: 16 / 9; background: #000; position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .shot-card video { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
+  .shot-card .b { padding: 15px 16px 16px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+  .shot-card .meta { display: flex; justify-content: space-between; align-items: center; font: 400 12px/1 "SF Mono", ui-monospace, Menlo, monospace; color: var(--gold-hi); }
+  .shot-card .meta span { color: var(--dim); font-size: 11px; }
+  .shot-card h3 { margin: 0; font-weight: 400; font-size: 19px; color: var(--ivory); }
+  .shot-card p { margin: 0; font-size: 13.5px; color: #cfc8ba; }
+
+  /* Filter bar + 60 recipes grid */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; position: sticky; top: 0; z-index: 15; background: rgba(5, 5, 6, .96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 12px 0 14px; border-bottom: 1px solid var(--line); }
+  .chips button { border: 1px solid var(--line); background: var(--panel); color: var(--dim); font: 400 11px/1 inherit; letter-spacing: .2em; text-transform: uppercase; padding: 9px 13px; cursor: pointer; border-radius: 2px; }
+  .chips button:hover { color: var(--ivory); border-color: #3a2c17; }
   .chips button.on { color: var(--ink); background: var(--gold); border-color: var(--gold); }
-  .chips button b { font-weight: 400; opacity: .6; margin-left: 6px; }
+  .chips button b { font-weight: 400; opacity: .65; margin-left: 6px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
   .card { border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; }
   .card .v { aspect-ratio: 16 / 9; background: #000; position: relative; overflow: hidden; }
-  .card video, .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card video, .card img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
   .card .b { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
   .card .k { font: 400 13px/1.2 "SF Mono", ui-monospace, Menlo, monospace; color: var(--gold-hi); }
   .card .k i { color: var(--dim); font-style: normal; }
@@ -62,48 +109,18 @@
   .say { border-left: 1px solid var(--gold); padding: 2px 0 2px 12px; font-size: 14px; color: var(--ivory); }
   .say small { display: block; font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: var(--dim); margin-bottom: 3px; }
   .row { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
-  .row button { flex: 1; border: 1px solid var(--line); background: transparent; color: var(--dim); font: 400 10px/1 inherit; letter-spacing: .2em; text-transform: uppercase; padding: 10px 6px; cursor: pointer; }
+  .row button { flex: 1; border: 1px solid var(--line); background: transparent; color: var(--dim); font: 400 10px/1 inherit; letter-spacing: .18em; text-transform: uppercase; padding: 10px 6px; cursor: pointer; }
   .row button:hover { color: var(--gold-hi); border-color: #3a2c17; }
   .row button.done { color: var(--ivory); border-color: var(--gold); }
   pre { margin: 0; padding: 14px 16px; background: #08080a; border-top: 1px solid var(--line); font: 400 12px/1.55 "SF Mono", ui-monospace, Menlo, monospace; color: #bdb6a8; overflow-x: auto; display: none; }
   .card.open pre { display: block; }
-  .how { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line); }
+
+  .how { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border: 1px solid var(--line); }
   .how div { padding: 22px 20px 24px; border-right: 1px solid var(--line); }
   .how div:last-child { border-right: 0; }
   .how small { font-size: 10px; letter-spacing: .3em; color: var(--gold-hi); text-transform: uppercase; }
   .how h3 { font-weight: 300; font-size: 19px; margin: 8px 0 6px; }
   .how p { margin: 0; font-size: 14px; color: var(--dim); }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  td { border-top: 1px solid var(--line); padding: 12px 14px 12px 0; vertical-align: top; color: #cfc8ba; }
-  td:first-child { color: var(--ivory); width: 54%; font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 12.5px; }
-  footer { margin-top: 84px; border-top: 1px solid var(--line); padding: 34px 0 60px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; font-size: 13px; color: var(--dim); }
-  footer a { text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 2px; color: var(--ivory); margin-right: 22px; }
-  footer .mark { letter-spacing: .34em; text-transform: uppercase; color: var(--ivory); font-size: 12px; }
-  @media (max-width: 760px) {
-    .wrap { padding: 0 16px; }
-    .top { flex-direction: column; align-items: flex-start; gap: 10px; }
-    .three, .how { grid-template-columns: 1fr; }
-    .how div { border-right: 0; border-bottom: 1px solid var(--line); }
-    .grid { grid-template-columns: 1fr; }
-    td:first-child { width: auto; }
-    table, tbody, tr, td { display: block; }
-    td { padding: 8px 0; border: 0; }
-    tr { border-top: 1px solid var(--line); padding: 8px 0; }
-    .npx { display: flex; }
-  }
-  h1, h2, .serif { font-family: "Libre Bodoni", "Bodoni 72", "Didot", Georgia, serif; }
-  h1 { font-weight: 400; letter-spacing: -.01em; }
-  h1 em { font-style: italic; }
-  h2 { font-weight: 400; }
-  .stage.v916 { aspect-ratio: auto; display: flex; justify-content: center; background: #000; }
-  .stage.v916 video { width: auto; height: min(78vh, 900px); aspect-ratio: 9 / 16; object-fit: cover; }
-  .ratio { position: absolute; right: 14px; top: 14px; display: flex; gap: 6px; z-index: 2; }
-  .ratio button { border: 1px solid #3a2c17; background: rgba(5,5,6,.7); color: var(--ivory); font: 400 10px/1 inherit; letter-spacing: .24em; padding: 8px 10px; cursor: pointer; }
-  .ratio button.on { background: var(--gold); color: var(--ink); border-color: var(--gold); }
-  .three.four { grid-template-columns: repeat(4, 1fr); }
-  .three .base { display: block; margin-top: 8px; font-size: 11px; color: var(--dim); letter-spacing: .02em; }
-  .stage .soon { position: absolute; inset: 0; display: grid; place-items: center; color: var(--dim); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; }
-  .how.five { grid-template-columns: repeat(5, 1fr); }
   .lanes { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); margin-bottom: 22px; }
   .lanes div { padding: 20px; border-right: 1px solid var(--line); }
   .lanes div:last-child { border-right: 0; }
@@ -117,13 +134,37 @@
   .cats ul { margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; color: #cfc8ba; }
   .cats li { padding: 3px 0; }
   .cats li span { color: var(--dim); font-size: 11px; margin-left: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td { border-top: 1px solid var(--line); padding: 12px 14px 12px 0; vertical-align: top; color: #cfc8ba; }
+  td:first-child { color: var(--ivory); width: 54%; font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 12.5px; }
+  footer { margin-top: 84px; border-top: 1px solid var(--line); padding: 34px 0 60px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; font-size: 13px; color: var(--dim); }
+  footer a { text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 2px; color: var(--ivory); margin-right: 22px; }
+  footer .mark { letter-spacing: .34em; text-transform: uppercase; color: var(--ivory); font-size: 12px; }
+
+  [data-ko] { display: none; }
+  html[lang="ko"] [data-en] { display: none; }
+  html[lang="ko"] [data-ko] { display: inline; }
+  html[lang="ko"] p[data-ko] { display: block; }
+
+  @media (max-width: 1024px) {
+    .three { grid-template-columns: repeat(2, 1fr); }
+    .shots-grid { grid-template-columns: repeat(2, 1fr); }
+  }
   @media (max-width: 760px) {
-    .three.four, .how.five, .lanes { grid-template-columns: 1fr; }
-    .lanes div { border-right: 0; border-bottom: 1px solid var(--line); }
+    .wrap { padding: 0 16px; }
+    .top { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .three, .shots-grid, .how, .lanes { grid-template-columns: 1fr; }
+    .how div, .lanes div { border-right: 0; border-bottom: 1px solid var(--line); }
+    .grid { grid-template-columns: 1fr; }
+    td:first-child { width: auto; }
+    table, tbody, tr, td { display: block; }
+    td { padding: 8px 0; border: 0; }
+    tr { border-top: 1px solid var(--line); padding: 8px 0; }
+    .npx { display: flex; width: 100%; }
     .stage.v916 video { height: 70vh; }
     .stage .cap { display: none; }
     .ratio { right: 8px; top: 8px; }
-    .ratio button { padding: 5px 7px; font-size: 9px; }
+    .ratio button { padding: 6px 8px; font-size: 9.5px; }
   }
 </style>
 </head>
@@ -131,53 +172,91 @@
 <div class="wrap">
   <div class="top">
     <div class="by"><span>Open source by <b>CONNECT AI LAB</b></span></div>
-    <nav><a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube</a><a href="https://www.aicitybuilders.com">aicitybuilders.com</a><a href="https://github.com/wonseokjung/connect-ai-blender">GitHub</a></nav>
+    <nav>
+      <a href="#examples"><span data-en>Examples</span><span data-ko>예제</span></a>
+      <a href="#shots"><span data-en>Shots</span><span data-ko>완성 숏</span></a>
+      <a href="#catalog"><span data-en>60 Recipes</span><span data-ko>레시피 60</span></a>
+      <a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube</a>
+      <a href="https://www.aicitybuilders.com">aicitybuilders.com</a>
+      <a href="https://github.com/wonseokjung/connect-ai-blender">GitHub</a>
+      <span class="lang" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" class="on">EN</button>
+        <button type="button" data-set-lang="ko">한국어</button>
+      </span>
+    </nav>
   </div>
 
-  <header class="hero">
-    <h1>One sentence.<br>A finished <em>Blender</em> film.</h1>
-    <p class="lead">The AI Blender Agent starts from the best base it can find for your sentence (our examples, 122 licence-checked community Blender works, or a fresh GitHub find), builds your version, renders it in 16:9 and 9:16, checks every frame, and credits the authors.</p>
-    <div class="npx"><code><i>npx</i> github:wonseokjung/connect-ai-blender install</code><button class="copy" data-copy='npx github:wonseokjung/connect-ai-blender install'>Copy</button></div>
-    <div class="facts"><span><b id="n-ex">4</b> examples, each a sentence</span><span><b id="n-lib">122</b> community works, licence read</span><span><b id="n-recipes">60</b> recipes</span><span><b>16:9</b> and <b>9:16</b>, H.264 BT.709</span></div>
+  <header class="hero" id="examples">
+    <h1>
+      <span data-en>One sentence.<br>A finished <em>Blender</em> film.</span>
+      <span data-ko>한 문장으로 완성되는<br><em>Blender</em> 3D 영상.</span>
+    </h1>
+    <p class="lead" data-en>The AI Blender Agent starts from the best base it can find for your sentence (our examples, 122 licence-checked community Blender works, or a fresh GitHub find), builds your version, renders it in 16:9 and 9:16, checks every frame, and credits the authors.</p>
+    <p class="lead" data-ko>한 문장을 말하면 우리 예제, 라이선스를 확인한 커뮤니티 Blender 작품 122개, 또는 GitHub에서 가장 좋은 바탕을 찾아 내 버전으로 만들고, 16:9와 9:16 영상으로 렌더한 뒤 프레임마다 자동 검사하고 출처까지 적어 줍니다.</p>
+    <div class="npx"><code><i>npx</i> github:wonseokjung/connect-ai-blender install</code><button class="copy" data-copy="npx github:wonseokjung/connect-ai-blender install">Copy</button></div>
+    <div class="facts">
+      <span><b id="n-ex">4</b> <span data-en>examples + 3 finished shots</span><span data-ko>예제 + 완성 숏 3개</span></span>
+      <span><b id="n-lib">122</b> <span data-en>community works, licence read</span><span data-ko>커뮤니티 작품 (라이선스 확인)</span></span>
+      <span><b id="n-recipes">60</b> <span data-en>recipes</span><span data-ko>레시피</span></span>
+      <span><b>16:9</b> &amp; <b>9:16</b> · H.264 BT.709</span>
+    </div>
 
-    <div class="stage" id="stage"><div class="ratio"><button data-r="169" class="on">16:9</button><button data-r="916">9:16</button></div><video id="hero" muted playsinline autoplay loop></video><div class="cap" id="hero-cap"></div></div>
-    <div class="three four" id="three"></div>
+    <div class="stage" id="stage">
+      <div class="ratio"><button data-r="169" class="on">16:9</button><button data-r="916">9:16</button></div>
+      <video id="hero" muted playsinline autoplay loop preload="auto"></video>
+      <div class="cap-bar">
+        <div class="cap" id="hero-cap"></div>
+        <button type="button" class="cap-btn" id="hero-copy">Copy prompt</button>
+      </div>
+    </div>
+    <div class="three" id="three"></div>
   </header>
 
+  <section id="shots">
+    <h2><span data-en>More finished shots</span><span data-ko>추가 완성 숏 (내 영상 속 3D 포함)</span></h2>
+    <p class="sub" data-en>Rendered directly from the kit's shot files — including camera-matched 3D placed inside real talking-head footage without re-rendering the person.</p>
+    <p class="sub" data-ko>키트의 shot.json으로 직접 렌더한 3가지 완성 숏입니다. 마지막 숏은 실제 촬영 영상 속 내 얼굴·몸 픽셀을 건드리지 않고 빈 공간에만 3D를 합성했습니다.</p>
+    <div class="shots-grid" id="shots-grid"></div>
+  </section>
+
   <section>
-    <h2>How the agent works</h2>
-    <p class="sub">The same five steps on every prompt, in Claude Code, Codex, Antigravity, Cursor or Gemini CLI (<code>npx github:wonseokjung/connect-ai-blender install</code>).</p>
-    <div class="how five">
-      <div><small>01</small><h3>Find</h3><p><code>find</code> ranks our examples, the community library and fresh GitHub repositories for your sentence.</p></div>
-      <div><small>02</small><h3>Pick</h3><p>The best base, and why, in one line. Code only under a licence it read; GPL add-ons are installed, never copied.</p></div>
-      <div><small>03</small><h3>Build</h3><p>Your words, your colours, in <code>shot.json</code> and a <code>scene.py</code> when the set needs more than recipes.</p></div>
-      <div><small>04</small><h3>Film</h3><p>Blender in the background, every frame rendered, 16:9 and <code>--9x16</code>. Or your open Blender through MCP.</p></div>
-      <div><small>05</small><h3>Check · credit</h3><p>Frames, colour tags, black or empty frames, framing; then the author, the link and the licence.</p></div>
+    <h2><span data-en>How the agent works</span><span data-ko>에이전트가 일하는 5단계</span></h2>
+    <p class="sub" data-en>The same five steps on every prompt, in Claude Code, Codex, Antigravity, Cursor or Gemini CLI (<code>npx github:wonseokjung/connect-ai-blender install</code>).</p>
+    <p class="sub" data-ko>Claude Code, Codex, Antigravity, Cursor, Gemini CLI 어디서나 같은 5단계로 작업합니다 (<code>npx github:wonseokjung/connect-ai-blender install</code>).</p>
+    <div class="how">
+      <div><small>01</small><h3><span data-en>Find</span><span data-ko>찾기</span></h3><p data-en><code>find</code> ranks our examples, the community library and fresh GitHub repositories for your sentence.</p><p data-ko><code>find</code>가 내 문장에 맞는 예제, 커뮤니티 도서관 122개, GitHub 저장소의 순위를 매깁니다.</p></div>
+      <div><small>02</small><h3><span data-en>Pick</span><span data-ko>고르기</span></h3><p data-en>The best base, and why, in one line. Code only under a licence it read; GPL add-ons are installed, never copied.</p><p data-ko>가장 좋은 바탕과 이유를 한 줄로 안내합니다. GPL 애드온은 복사하지 않고 설치 안내만 합니다.</p></div>
+      <div><small>03</small><h3><span data-en>Build</span><span data-ko>만들기</span></h3><p data-en>Your words, your colours, in <code>shot.json</code> and a <code>scene.py</code> when the set needs more than recipes.</p><p data-ko>내 문구와 색상으로 <code>shot.json</code>(필요 시 <code>scene.py</code>)을 작성하고 <code>validate</code>로 사전 검사합니다.</p></div>
+      <div><small>04</small><h3><span data-en>Film</span><span data-ko>렌더</span></h3><p data-en>Blender in the background, every frame rendered, 16:9 and <code>--9x16</code>. Or your open Blender through MCP.</p><p data-ko>백그라운드 Blender로 16:9와 <code>--9x16</code> 영상을 뽑거나, 열린 Blender에 MCP로 연결합니다.</p></div>
+      <div><small>05</small><h3><span data-en>Check · credit</span><span data-ko>검사 · 출처</span></h3><p data-en>Frames, colour tags, black or empty frames, framing; then the author, the link and the licence.</p><p data-ko>검은 프레임·색상 태그·구도·얼굴 침범을 자동 검사하고 원작자·링크·라이선스를 표기합니다.</p></div>
     </div>
   </section>
 
   <section id="library">
-    <h2>The community library</h2>
-    <p class="sub"><span id="lib-n">122</span> Blender works, each with its repository and the licence read from the licence text. <span id="rej-n">117</span> more were checked and left out, each with its reason (catalog/rejected.json).</p>
+    <h2><span data-en>The community library</span><span data-ko>커뮤니티 Blender 도서관</span></h2>
+    <p class="sub" data-en><span id="lib-n">122</span> Blender works, each with its repository and the licence read from the licence text. <span id="rej-n">117</span> more were checked and left out, each with its reason (catalog/rejected.json).</p>
+    <p class="sub" data-ko>라이선스 본문을 직접 읽고 검증한 커뮤니티 작품 <span id="lib-n-ko">122</span>개입니다. 기준에 맞지 않은 <span id="rej-n-ko">117</span>개는 제외 사유와 함께 <code>catalog/rejected.json</code>에 기록했습니다.</p>
     <div class="lanes">
-      <div><b id="l-adapt">56</b><small>adapt</small><p>MIT, Apache, BSD, ISC, Zlib, CC0 code. <code>fetch</code> copies it with the licence text and runs nothing.</p></div>
-      <div><b id="l-install">30</b><small>install</small><p>GPL add-ons. You install them in Blender yourself; their code is never copied.</p></div>
-      <div><b id="l-assets">25</b><small>assets</small><p>CC0 libraries and Blender's own demo files, downloaded when you choose.</p></div>
-      <div><b id="l-inspired">11</b><small>inspired</small><p>Prompts people shared. The agent writes its own code from the idea.</p></div>
+      <div><b id="l-adapt">56</b><small>adapt</small><p data-en>MIT, Apache, BSD, ISC, Zlib, CC0 code. <code>fetch</code> copies it with the licence text and runs nothing.</p><p data-ko>MIT·Apache·BSD·CC0 코드. <code>fetch</code>로 라이선스·출처와 함께 안전하게 가져옵니다.</p></div>
+      <div><b id="l-install">30</b><small>install</small><p data-en>GPL add-ons. You install them in Blender yourself; their code is never copied.</p><p data-ko>GPL 애드온. 코드는 절대 복사하지 않고 Blender에 직접 설치하도록 안내합니다.</p></div>
+      <div><b id="l-assets">25</b><small>assets</small><p data-en>CC0 libraries and Blender's own demo files, downloaded when you choose.</p><p data-ko>CC0 에셋 라이브러리와 Blender 공식 데모 파일. 원할 때 직접 내려받습니다.</p></div>
+      <div><b id="l-inspired">11</b><small>inspired</small><p data-en>Prompts people shared. The agent writes its own code from the idea.</p><p data-ko>커뮤니티 공개 프롬프트. 아이디어만 참고해 코드를 새로 작성하고 출처를 남깁니다.</p></div>
     </div>
     <div class="cats" id="cats"></div>
   </section>
 
   <section id="catalog">
-    <h2>The 60 recipes underneath</h2>
-    <p class="sub">Every clip is the example shot of that recipe, rendered with Blender Cycles. Copy the sentence for your agent, or the JSON for yourself.</p>
+    <h2><span data-en>The 60 recipes underneath</span><span data-ko>아래에 깔린 60개 레시피 전부 미리보기</span></h2>
+    <p class="sub" data-en>Every clip is the example shot of that recipe, rendered with Blender Cycles. Copy the sentence for your agent, or the JSON for yourself.</p>
+    <p class="sub" data-ko>모든 클립은 Blender Cycles로 실제 렌더한 레시피 예제입니다. 카드를 보면 바로 재생되며, 문장이나 JSON을 복사해 바로 쓸 수 있습니다.</p>
     <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
   </section>
 
   <section>
-    <h2>What the self-check says</h2>
-    <p class="sub">Problems come back as sentences you can act on.</p>
+    <h2><span data-en>What the self-check says</span><span data-ko>자동 검사(self-check)가 잡아내는 것</span></h2>
+    <p class="sub" data-en>Problems come back as sentences you can act on.</p>
+    <p class="sub" data-ko>문제가 있으면 숫자와 해결 명령어까지 문장으로 알려 줍니다.</p>
     <table>
       <tr><td>Frame 37 is black. Render again, alone: render --frames 37</td><td>Two GPU renders at once can leave black frames without any error. The check finds them; the lock prevents them.</td></tr>
       <tr><td>"logo" takes only 3% of the frame. Small reads as unfinished: raise the camera "fill"</td><td>Cameras frame the subject by a number, so the fix is a number.</td></tr>
@@ -195,58 +274,215 @@
 
 <script src="catalog.js"></script>
 <script>
-const C = window.CATALOG || {items: [], shots: []};
+const C = window.CATALOG || {items: [], shots: [], examples: []};
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+let LANG = 'en';
+
 function copy(btn, text) {
-  const done = () => { const o = btn.textContent; btn.textContent = 'Copied'; btn.classList.add('done'); setTimeout(() => { btn.textContent = o; btn.classList.remove('done'); }, 1400); };
+  const done = () => { const o = btn.textContent; btn.textContent = LANG === 'ko' ? '복사됨' : 'Copied'; btn.classList.add('done'); setTimeout(() => { btn.textContent = o; btn.classList.remove('done'); }, 1400); };
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
   else fallback();
   function fallback() { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); }
 }
+
+// Reliable autoplay observer for all preview videos (examples, shots, and 60 recipes)
+function startVideo(v) {
+  v.muted = true;
+  v.loop = true;
+  v.playsInline = true;
+  v.autoplay = true;
+  if (v.dataset.src && !v.getAttribute('src')) {
+    v.preload = 'auto';
+    v.src = v.dataset.src;
+    v.load();
+  }
+  const tryPlay = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  if (v.readyState >= 2) tryPlay();
+  else v.addEventListener('canplay', tryPlay, { once: true });
+}
+
+const videoIO = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    const v = entry.target;
+    if (entry.isIntersecting) startVideo(v);
+    else if (!v.paused) v.pause();
+  });
+}, { rootMargin: '220px 0px' }) : null;
+
+function wireVideo(v) {
+  v.muted = true;
+  v.loop = true;
+  v.playsInline = true;
+  v.autoplay = true;
+  v.addEventListener('click', (e) => {
+    if (v.closest('.ex-card')) return; // clicking example card selects it in hero stage
+    e.stopPropagation();
+    if (v.paused) startVideo(v);
+    else v.pause();
+  });
+  if (videoIO) videoIO.observe(v);
+  else startVideo(v);
+}
+
 document.querySelectorAll('button.copy').forEach((b) => b.addEventListener('click', () => copy(b, b.dataset.copy)));
 $('#n-recipes').textContent = C.items.length || 60;
 
-// our examples: the sentence, the base, the video in 16:9 and 9:16
-const three = $('#three'), hero = $('#hero'), cap = $('#hero-cap'), stage = $('#stage');
+// 1. Hero stage + 4 live-preview example cards
+const three = $('#three'), hero = $('#hero'), cap = $('#hero-cap'), heroCopy = $('#hero-copy'), stage = $('#stage');
 const EX = C.examples || [];
 let curEx = EX.find((e) => e.name === 'night-shop') || EX[0], ratio = '169';
 $('#n-ex').textContent = EX.length;
-function show() {
+
+function exTitle(e) { return LANG === 'ko' && e.titleKo ? e.titleKo : e.title; }
+function exPrompt(e) { return LANG === 'ko' && e.promptKo ? e.promptKo : e.prompt; }
+
+function showHero() {
   if (!curEx) return;
-  const v = ratio === '916' && curEx.vertical ? `-9x16` : '';
-  stage.classList.toggle('v916', ratio === '916' && curEx.vertical);
+  const isVert = ratio === '916' && curEx.vertical;
+  const suffix = isVert ? '-9x16' : '';
+  stage.classList.toggle('v916', isVert);
   stage.querySelector('.soon')?.remove();
-  if (curEx.video) { hero.poster = `media/ex-${curEx.name}${v}.jpg`; hero.src = `media/ex-${curEx.name}${v}.mp4`; hero.play().catch(() => {}); }
-  else { hero.removeAttribute('src'); const d = document.createElement('div'); d.className = 'soon'; d.textContent = 'rendering'; stage.appendChild(d); }
-  cap.innerHTML = `<span>examples/${esc(curEx.folder)}</span> · ${esc(curEx.title)}`;
+  if (curEx.video) {
+    hero.muted = true;
+    hero.loop = true;
+    hero.playsInline = true;
+    hero.autoplay = true;
+    hero.poster = `media/ex-${curEx.name}${suffix}.jpg`;
+    const nextSrc = `media/ex-${curEx.name}${suffix}.mp4`;
+    if (hero.getAttribute('src') !== nextSrc) {
+      hero.src = nextSrc;
+      hero.load();
+    }
+    const tryPlay = () => hero.play().catch(() => {});
+    if (hero.readyState >= 2) tryPlay();
+    else hero.addEventListener('canplay', tryPlay, { once: true });
+  } else {
+    hero.removeAttribute('src');
+    const d = document.createElement('div');
+    d.className = 'soon';
+    d.textContent = 'rendering';
+    stage.appendChild(d);
+  }
+  cap.innerHTML = `<span>examples/${esc(curEx.folder)}</span> · ${esc(exTitle(curEx))}`;
+  heroCopy.textContent = LANG === 'ko' ? '프롬프트 복사' : 'Copy prompt';
 }
-EX.forEach((e) => {
-  const b = document.createElement('button');
-  b.innerHTML = `<small>${esc(e.title)}</small><span>${esc(e.prompt)}</span><span class="base">${esc(e.base?.what || '')} · ${esc(e.base?.license || '')}</span>`;
-  if (e === curEx) b.classList.add('on');
-  b.addEventListener('click', () => { three.querySelectorAll('button').forEach((x) => x.classList.remove('on')); b.classList.add('on'); curEx = e; show(); });
-  three.appendChild(b);
-});
-stage.querySelectorAll('.ratio button').forEach((b) => b.addEventListener('click', () => { stage.querySelectorAll('.ratio button').forEach((x) => x.classList.remove('on')); b.classList.add('on'); ratio = b.dataset.r; show(); }));
-show();
 
-// the community library
-if (C.library) {
+hero.addEventListener('click', () => { if (hero.paused) hero.play().catch(() => {}); else hero.pause(); });
+heroCopy.addEventListener('click', () => { if (curEx) copy(heroCopy, exPrompt(curEx)); });
+
+function renderExamples() {
+  three.innerHTML = '';
+  EX.forEach((e, idx) => {
+    const card = document.createElement('div');
+    card.className = 'ex-card' + (e === curEx ? ' on' : '');
+    card.setAttribute('role', 'button');
+    card.tabIndex = 0;
+    const tag = e === curEx ? (LANG === 'ko' ? '재생 중 · 16:9 / 9:16' : 'Playing · 16:9 / 9:16') : `0${idx + 1} · 16:9 / 9:16`;
+    card.innerHTML = `
+      <div class="thumb">
+        <video muted loop playsinline autoplay preload="metadata" poster="media/ex-${esc(e.name)}.jpg" data-src="media/ex-${esc(e.name)}.mp4"></video>
+        <span class="ex-tag">${esc(tag)}</span>
+      </div>
+      <div class="ex-body">
+        <small>${esc(exTitle(e))}</small>
+        <span class="ex-prompt">${esc(exPrompt(e))}</span>
+        <span class="base">${esc(e.base?.what || '')} · ${esc(e.base?.license || '')}</span>
+        <div class="ex-actions">
+          <button type="button" data-ex-copy>${LANG === 'ko' ? '프롬프트 복사' : 'Copy prompt'}</button>
+        </div>
+      </div>`;
+    const select = () => {
+      curEx = e;
+      three.querySelectorAll('.ex-card').forEach((c, i) => {
+        const active = EX[i] === curEx;
+        c.classList.toggle('on', active);
+        const t = c.querySelector('.ex-tag');
+        if (t) t.textContent = active ? (LANG === 'ko' ? '재생 중 · 16:9 / 9:16' : 'Playing · 16:9 / 9:16') : `0${i + 1} · 16:9 / 9:16`;
+      });
+      showHero();
+    };
+    card.addEventListener('click', select);
+    card.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(); } });
+    card.querySelector('[data-ex-copy]').addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      copy(ev.currentTarget, exPrompt(e));
+    });
+    three.appendChild(card);
+    wireVideo(card.querySelector('video'));
+  });
+}
+
+stage.querySelectorAll('.ratio button').forEach((b) => b.addEventListener('click', () => {
+  stage.querySelectorAll('.ratio button').forEach((x) => x.classList.remove('on'));
+  b.classList.add('on');
+  ratio = b.dataset.r;
+  showHero();
+}));
+
+// 2. Finished shots section (logo-hero, gold-product, in-my-video)
+const shotsGrid = $('#shots-grid');
+const shotKo = {
+  'logo-hero': { label: '로고 인트로', prompt: '3D 로고 인트로 만들어 줘. 검은 거울 바닥에서 CONNECT AI LAB 글자가 브러시드 골드로 올라오고, 위에 작은 자막 한 줄, 테두리 빛, 카메라는 천천히 다가가게.' },
+  'gold-product': { label: '제품 턴테이블', prompt: '제품 턴테이블 만들어 줘. 금색 뚜껑의 검은 병에 내 브랜드 라벨, 브러시드 골드 받침대, 뒤에 따뜻한 앰버 배경, 한 바퀴 자연스럽게 이어지게.' },
+  'in-my-video': { label: '내 영상 속 3D 합성', prompt: '내 방 영상 안에 내 브랜드 넣어 줘. 내 어깨 뒤편에 금색 3D 글자 CONNECT AI LAB이 떠 있고, 뒤 선반에 작은 금색 매듭이 방 배경처럼 흐리게 돌아가게.' }
+};
+
+function renderShots() {
+  const shots = C.shots || [];
+  shotsGrid.innerHTML = '';
+  shots.forEach((s) => {
+    const ko = shotKo[s.name];
+    const label = LANG === 'ko' && ko ? ko.label : s.label;
+    const prompt = LANG === 'ko' && ko ? ko.prompt : s.prompt;
+    const el = document.createElement('div');
+    el.className = 'shot-card';
+    el.innerHTML = `
+      <div class="v"><video muted loop playsinline autoplay preload="metadata" poster="media/${esc(s.name)}.jpg" data-src="media/${esc(s.name)}.mp4"></video></div>
+      <div class="b">
+        <div class="meta">shots/${esc(s.name)}<span>${s.lines} ${LANG === 'ko' ? '레시피' : 'recipes'}</span></div>
+        <h3>${esc(label)}</h3>
+        <div class="say"><small>${LANG === 'ko' ? '이렇게 말하면' : 'Say'}</small>${esc(prompt)}</div>
+        <div class="row"><button type="button" data-shot-copy>${LANG === 'ko' ? '프롬프트 복사' : 'Copy prompt'}</button></div>
+      </div>`;
+    el.querySelector('[data-shot-copy]').addEventListener('click', (ev) => copy(ev.currentTarget, prompt));
+    shotsGrid.appendChild(el);
+    wireVideo(el.querySelector('video'));
+  });
+}
+
+// 3. Community library
+function renderLibrary() {
+  if (!C.library) return;
   const L = C.library;
-  $('#lib-n').textContent = L.total; $('#rej-n').textContent = L.rejected; $('#n-lib').textContent = L.total;
+  $('#lib-n').textContent = L.total;
+  $('#rej-n').textContent = L.rejected;
+  $('#lib-n-ko').textContent = L.total;
+  $('#rej-n-ko').textContent = L.rejected;
+  $('#n-lib').textContent = L.total;
   for (const k of Object.keys(L.lanes)) { const el = $('#l-' + k); if (el) el.textContent = L.lanes[k]; }
-  $('#cats').innerHTML = L.cats.map((c) => `<div><h3>${esc(c.title)}<i>${c.n}</i></h3><ul>${c.top.map((t) => `<li>${t.link ? `<a href="${esc(t.link)}">${esc(t.title)}</a>` : esc(t.title)}<span>${esc(t.license || '')} · ${esc(t.use)}</span></li>`).join('')}</ul></div>`).join('');
+  $('#cats').innerHTML = L.cats.map((c) => `<div><h3>${esc(LANG === 'ko' && c.ko ? c.ko : c.title)}<i>${c.n}</i></h3><ul>${c.top.map((t) => `<li>${t.link ? `<a href="${esc(t.link)}">${esc(t.title)}</a>` : esc(t.title)}<span>${esc(t.license || '')} · ${esc(t.use)}</span></li>`).join('')}</ul></div>`).join('');
 }
 
-// the catalog
+// 4. The 60 recipes catalog
 const fams = [...new Set(C.items.map((i) => i.family))];
 const chips = $('#chips'), grid = $('#grid');
 let cur = 'all';
-const chip = (id, label, n) => { const b = document.createElement('button'); b.innerHTML = `${label}<b>${n}</b>`; b.dataset.f = id; if (id === cur) b.classList.add('on'); b.addEventListener('click', () => { cur = id; chips.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x.dataset.f === cur)); draw(); }); chips.appendChild(b); };
+const chip = (id, label, n) => {
+  const b = document.createElement('button');
+  b.innerHTML = `${label}<b>${n}</b>`;
+  b.dataset.f = id;
+  if (id === cur) b.classList.add('on');
+  b.addEventListener('click', () => {
+    cur = id;
+    chips.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x.dataset.f === cur));
+    draw();
+  });
+  chips.appendChild(b);
+};
 chip('all', 'all', C.items.length);
 fams.forEach((f) => chip(f, f, C.items.filter((i) => i.family === f).length));
-const io = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), {rootMargin: '120px'}) : null;
+
 function draw() {
   grid.innerHTML = '';
   C.items.filter((i) => cur === 'all' || i.family === cur).forEach((it) => {
@@ -254,19 +490,32 @@ function draw() {
     el.className = 'card';
     const [fam, name] = it.kind.split('/');
     const json = JSON.stringify({render: it.render, steps: it.steps}, null, 1).replace(/\n\s+(?=[^\[\]{}]*[\]])/g, ' ');
-    el.innerHTML = `<div class="v"><video muted loop playsinline preload="none" poster="media/c/${it.slug}.jpg" data-src="media/c/${it.slug}.mp4"></video></div>
+    el.innerHTML = `<div class="v"><video muted loop playsinline autoplay preload="metadata" poster="media/c/${esc(it.slug)}.jpg" data-src="media/c/${esc(it.slug)}.mp4"></video></div>
       <div class="b"><div class="k"><i>${esc(fam)}/</i>${esc(name)}</div><p>${esc(it.about)}</p>
-      <div class="say"><small>Say</small>${esc(it.prompt)}</div>
-      <div class="row"><button data-a="say">Copy prompt</button><button data-a="json">Copy JSON</button><button data-a="show">Show JSON</button></div></div><pre>${esc(json)}</pre>`;
+      <div class="say"><small>${LANG === 'ko' ? '이렇게 말하면' : 'Say'}</small>${esc(it.prompt)}</div>
+      <div class="row"><button data-a="say">${LANG === 'ko' ? '프롬프트 복사' : 'Copy prompt'}</button><button data-a="json">Copy JSON</button><button data-a="show">Show JSON</button></div></div><pre>${esc(json)}</pre>`;
     el.querySelector('[data-a=say]').addEventListener('click', (e) => copy(e.target, `Use connect-ai-blender. ${it.prompt}`));
     el.querySelector('[data-a=json]').addEventListener('click', (e) => copy(e.target, json));
     el.querySelector('[data-a=show]').addEventListener('click', (e) => { el.classList.toggle('open'); e.target.textContent = el.classList.contains('open') ? 'Hide JSON' : 'Show JSON'; });
     grid.appendChild(el);
-    const v = el.querySelector('video');
-    if (io) io.observe(v); else { v.src = v.dataset.src; v.autoplay = true; }
+    wireVideo(el.querySelector('video'));
   });
 }
-draw();
+
+function setLang(l) {
+  LANG = l === 'ko' ? 'ko' : 'en';
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-set-lang]').forEach((b) => b.classList.toggle('on', b.dataset.setLang === LANG));
+  renderExamples();
+  renderShots();
+  renderLibrary();
+  draw();
+  showHero();
+}
+
+document.querySelectorAll('[data-set-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+const qLang = new URLSearchParams(location.search).get('lang');
+setLang(qLang === 'ko' || qLang === 'en' ? qLang : ((navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en'));
 </script>
 </body>
 </html>
