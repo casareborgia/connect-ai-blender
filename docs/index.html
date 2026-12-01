@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Blender Agent · CONNECT AI LAB</title>
-<meta name="description" content="The AI Blender Agent of CONNECT AI LAB: one sentence becomes a finished Blender video in 16:9 and 9:16, built on the best community work it can find, checked frame by frame, with credit.">
+<meta name="description" content="The AI Blender Agent of CONNECT AI LAB: one sentence becomes a finished Blender video in 16:9 and 9:16, built on 122 licence-checked community works and 60 recipes, all previewed.">
 <meta property="og:title" content="AI Blender Agent · CONNECT AI LAB">
-<meta property="og:description" content="One sentence becomes a finished 16:9 &amp; 9:16 Blender film, built on 122 licence-checked community works and 60 recipes.">
+<meta property="og:description" content="One sentence becomes a finished 16:9 &amp; 9:16 Blender film, built on 122 licence-checked community works and 60 recipes — every single one previewed.">
 <meta property="og:image" content="media/ex-night-shop.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-  :root { --ink: #050506; --panel: #0c0c0e; --line: #1d1d21; --gold: #D6892A; --gold-hi: #F2B45A; --ivory: #EBE2D2; --dim: #8d8a84; }
+  :root { --ink: #050506; --panel: #0c0c0e; --line: #1d1d21; --gold: #D6892A; --gold-hi: #F2B45A; --teal: #3FB7A6; --ivory: #EBE2D2; --dim: #8d8a84; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--ink); color: var(--ivory); font-family: "Pretendard", "Inter", -apple-system, "Helvetica Neue", "Apple SD Gothic Neo", "Segoe UI", sans-serif; font-weight: 300; line-height: 1.5; -webkit-font-smoothing: antialiased; }
@@ -19,28 +19,28 @@
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); }
   a { color: inherit; }
   .wrap { max-width: 1320px; margin: 0 auto; padding: 0 28px; }
-  .top { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; align-items: center; padding: 22px 0; font-size: 12px; letter-spacing: .28em; text-transform: uppercase; color: var(--dim); }
+  .top { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; align-items: center; padding: 22px 0; font-size: 12px; letter-spacing: .26em; text-transform: uppercase; color: var(--dim); }
   .top b { color: var(--ivory); font-weight: 400; }
   .top .by { display: flex; align-items: center; gap: 12px; }
   .top .by::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
-  .top nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+  .top nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
   .top nav a { text-decoration: none; }
   .top nav a:hover { color: var(--gold-hi); }
   .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; letter-spacing: .12em; }
   .lang button { border: 0; background: transparent; color: var(--dim); font: 400 11px/1 inherit; padding: 6px 10px; cursor: pointer; }
   .lang button.on { background: var(--gold); color: var(--ink); }
-  header.hero { padding: 44px 0 28px; }
+  header.hero { padding: 42px 0 28px; }
   h1, h2, .serif { font-family: "Libre Bodoni", "Bodoni 72", "Didot", Georgia, serif; }
   h1 { font-weight: 400; font-size: clamp(38px, 6.2vw, 88px); line-height: 1.03; letter-spacing: -.01em; margin: 0 0 20px; }
   h1 em { font-style: italic; color: var(--gold); }
-  .lead { font-size: clamp(16px, 1.5vw, 20px); max-width: 780px; color: #cfc8ba; margin: 0 0 26px; }
+  .lead { font-size: clamp(16px, 1.5vw, 20px); max-width: 800px; color: #cfc8ba; margin: 0 0 26px; }
   .npx { display: inline-flex; align-items: stretch; border: 1px solid var(--line); background: var(--panel); border-radius: 3px; overflow: hidden; max-width: 100%; }
   .npx code { flex: 1; min-width: 0; padding: 14px 18px; font: 400 clamp(12px, 1.35vw, 15px)/1.25 "SF Mono", ui-monospace, Menlo, Consolas, monospace; color: var(--ivory); white-space: nowrap; overflow-x: auto; }
   .npx code i { color: var(--gold); font-style: normal; }
   button.copy { border: 0; border-left: 1px solid var(--line); background: transparent; color: var(--gold-hi); font: 400 11px/1 inherit; letter-spacing: .22em; text-transform: uppercase; padding: 0 16px; cursor: pointer; flex-shrink: 0; }
   button.copy:hover { background: #15130f; }
   button.copy.done { color: var(--ivory); }
-  .facts { display: flex; flex-wrap: wrap; gap: 10px 30px; margin-top: 22px; font-size: 13px; color: var(--dim); letter-spacing: .05em; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 22px; font-size: 13px; color: var(--dim); letter-spacing: .04em; }
   .facts b { color: var(--ivory); font-weight: 400; }
 
   /* Hero stage */
@@ -61,7 +61,7 @@
 
   /* 4 Example preview cards */
   .three { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 16px 0 0; }
-  .ex-card { border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; cursor: pointer; transition: border-color .16s ease, transform .16s ease; overflow: hidden; }
+  .ex-card { border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; cursor: pointer; transition: border-color .16s ease; overflow: hidden; }
   .ex-card:hover { border-color: #4b391e; }
   .ex-card.on { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(214,137,42,.35); }
   .ex-card .thumb { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; border-bottom: 1px solid var(--line); }
@@ -77,9 +77,9 @@
   .ex-card .ex-actions button:hover { color: var(--gold-hi); border-color: #3a2c17; }
   .ex-card .ex-actions button.done { color: var(--ivory); border-color: var(--gold); }
 
-  section { padding: 64px 0 0; }
+  section { padding: 68px 0 0; }
   h2 { font-weight: 400; font-size: clamp(26px, 3.2vw, 44px); margin: 0 0 8px; letter-spacing: -.01em; }
-  .sub { color: var(--dim); max-width: 780px; margin: 0 0 26px; }
+  .sub { color: var(--dim); max-width: 820px; margin: 0 0 26px; }
 
   /* 3 Finished shots showcase */
   .shots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -90,27 +90,62 @@
   .shot-card .meta { display: flex; justify-content: space-between; align-items: center; font: 400 12px/1 "SF Mono", ui-monospace, Menlo, monospace; color: var(--gold-hi); }
   .shot-card .meta span { color: var(--dim); font-size: 11px; }
   .shot-card h3 { margin: 0; font-weight: 400; font-size: 19px; color: var(--ivory); }
-  .shot-card p { margin: 0; font-size: 13.5px; color: #cfc8ba; }
 
-  /* Filter bar + 60 recipes grid */
+  /* Sticky filter bars */
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; position: sticky; top: 0; z-index: 15; background: rgba(5, 5, 6, .96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 12px 0 14px; border-bottom: 1px solid var(--line); }
-  .chips button { border: 1px solid var(--line); background: var(--panel); color: var(--dim); font: 400 11px/1 inherit; letter-spacing: .2em; text-transform: uppercase; padding: 9px 13px; cursor: pointer; border-radius: 2px; }
+  .chips button { border: 1px solid var(--line); background: var(--panel); color: var(--dim); font: 400 11px/1 inherit; letter-spacing: .18em; text-transform: uppercase; padding: 9px 12px; cursor: pointer; border-radius: 2px; }
   .chips button:hover { color: var(--ivory); border-color: #3a2c17; }
   .chips button.on { color: var(--ink); background: var(--gold); border-color: var(--gold); }
-  .chips button b { font-weight: 400; opacity: .65; margin-left: 6px; }
+  .chips button b { font-weight: 400; opacity: .68; margin-left: 5px; }
+
+  /* 122 Community library controls + cards */
+  .lanes { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); margin-bottom: 18px; }
+  .lanes button { all: unset; box-sizing: border-box; padding: 18px 20px; border-right: 1px solid var(--line); cursor: pointer; transition: background .15s; }
+  .lanes button:last-child { border-right: 0; }
+  .lanes button:hover { background: #12110e; }
+  .lanes button.on { background: rgba(214,137,42,.12); box-shadow: inset 0 -2px 0 var(--gold); }
+  .lanes b { display: block; font-family: "Libre Bodoni", Georgia, serif; font-weight: 400; font-size: 40px; color: var(--gold); line-height: 1; }
+  .lanes small { display: block; margin: 8px 0 6px; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-hi); }
+  .lanes p { margin: 0; font-size: 12.5px; color: var(--dim); }
+
+  .lib-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 16; background: rgba(5, 5, 6, .96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 12px 0 14px; margin: 0 0 20px; border-bottom: 1px solid var(--line); }
+  .lib-bar .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lib-bar .pills button { border: 1px solid var(--line); background: var(--panel); color: var(--dim); font: 400 11px/1 inherit; letter-spacing: .16em; text-transform: uppercase; padding: 9px 11px; cursor: pointer; border-radius: 2px; }
+  .lib-bar .pills button:hover { color: var(--ivory); border-color: #3a2c17; }
+  .lib-bar .pills button.on { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  .lib-bar select, .lib-bar input { background: var(--panel); border: 1px solid var(--line); color: var(--ivory); font: 300 13px/1.2 inherit; padding: 8px 12px; border-radius: 2px; outline: none; }
+  .lib-bar select:focus, .lib-bar input:focus { border-color: var(--gold); }
+  .lib-bar input { flex: 1; min-width: 190px; }
+  .lib-bar .count { font: 400 11.5px/1 "SF Mono", ui-monospace, Menlo, monospace; color: var(--dim); margin-left: auto; }
+
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
-  .card { border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; }
-  .card .v { aspect-ratio: 16 / 9; background: #000; position: relative; overflow: hidden; }
+  .card { border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; overflow: hidden; }
+  .card .v { aspect-ratio: 16 / 9; background: #070709; position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
   .card video, .card img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
+  .card img.contain { object-fit: contain; background: #0d1117; }
+  .card .v .vbadge { position: absolute; left: 8px; top: 8px; font: 400 9.5px/1 "SF Mono", ui-monospace, Menlo, monospace; letter-spacing: .16em; text-transform: uppercase; padding: 4px 7px; background: rgba(5,5,6,.82); border: 1px solid var(--line); color: var(--ivory); pointer-events: none; }
+  .card .v .vbadge.ren { border-color: rgba(214,137,42,.65); color: var(--gold-hi); }
+  .card .v .vbadge.readme { border-color: rgba(63,183,166,.55); color: var(--teal); }
+  .card .v .fallback-art { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 18px; background: radial-gradient(circle at 30% 25%, rgba(214,137,42,.18), #0a0a0d 72%); }
+  .card .v .fallback-art b { font-family: "Libre Bodoni", Georgia, serif; font-size: 30px; font-weight: 400; color: var(--gold-hi); letter-spacing: .04em; }
+  .card .v .fallback-art span { margin-top: 6px; font-size: 12px; color: var(--dim); max-width: 24ch; }
   .card .b { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+  .card .meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font: 400 11px/1 "SF Mono", ui-monospace, Menlo, monospace; color: var(--dim); }
+  .card .meta-row .id { color: var(--gold-hi); }
+  .card .meta-row .lane { padding: 2px 6px; border: 1px solid var(--line); text-transform: uppercase; font-size: 9.5px; letter-spacing: .12em; color: var(--ivory); }
+  .card .meta-row .lane.adapt { border-color: rgba(63,183,166,.5); color: var(--teal); }
+  .card .meta-row .lane.assets { border-color: rgba(214,137,42,.55); color: var(--gold-hi); }
+  .card .meta-row .lane.inspired { border-color: rgba(235,226,210,.4); color: var(--ivory); }
+  .card .meta-row .stars { margin-left: auto; color: var(--gold-hi); }
+  .card h3 { margin: 0; font-weight: 400; font-size: 17px; color: var(--ivory); line-height: 1.28; }
   .card .k { font: 400 13px/1.2 "SF Mono", ui-monospace, Menlo, monospace; color: var(--gold-hi); }
   .card .k i { color: var(--dim); font-style: normal; }
-  .card p { margin: 0; font-size: 14px; color: #cfc8ba; }
-  .say { border-left: 1px solid var(--gold); padding: 2px 0 2px 12px; font-size: 14px; color: var(--ivory); }
-  .say small { display: block; font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: var(--dim); margin-bottom: 3px; }
+  .card p { margin: 0; font-size: 13.5px; color: #cfc8ba; }
+  .say { border-left: 1px solid var(--gold); padding: 2px 0 2px 12px; font-size: 13.5px; color: var(--ivory); }
+  .say small { display: block; font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--dim); margin-bottom: 3px; }
   .row { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
-  .row button { flex: 1; border: 1px solid var(--line); background: transparent; color: var(--dim); font: 400 10px/1 inherit; letter-spacing: .18em; text-transform: uppercase; padding: 10px 6px; cursor: pointer; }
-  .row button:hover { color: var(--gold-hi); border-color: #3a2c17; }
+  .row button, .row a.btn-link { flex: 1; text-align: center; text-decoration: none; border: 1px solid var(--line); background: transparent; color: var(--dim); font: 400 10px/1 inherit; letter-spacing: .16em; text-transform: uppercase; padding: 10px 6px; cursor: pointer; display: inline-flex; justify-content: center; align-items: center; }
+  .row button:hover, .row a.btn-link:hover { color: var(--gold-hi); border-color: #3a2c17; }
   .row button.done { color: var(--ivory); border-color: var(--gold); }
   pre { margin: 0; padding: 14px 16px; background: #08080a; border-top: 1px solid var(--line); font: 400 12px/1.55 "SF Mono", ui-monospace, Menlo, monospace; color: #bdb6a8; overflow-x: auto; display: none; }
   .card.open pre { display: block; }
@@ -121,19 +156,6 @@
   .how small { font-size: 10px; letter-spacing: .3em; color: var(--gold-hi); text-transform: uppercase; }
   .how h3 { font-weight: 300; font-size: 19px; margin: 8px 0 6px; }
   .how p { margin: 0; font-size: 14px; color: var(--dim); }
-  .lanes { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); margin-bottom: 22px; }
-  .lanes div { padding: 20px; border-right: 1px solid var(--line); }
-  .lanes div:last-child { border-right: 0; }
-  .lanes b { display: block; font-family: "Libre Bodoni", Georgia, serif; font-weight: 400; font-size: 44px; color: var(--gold); line-height: 1; }
-  .lanes small { display: block; margin: 8px 0 6px; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-hi); }
-  .lanes p { margin: 0; font-size: 13px; color: var(--dim); }
-  .cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
-  .cats div { border: 1px solid var(--line); background: var(--panel); padding: 16px; }
-  .cats h3 { margin: 0 0 4px; font-weight: 400; font-size: 17px; }
-  .cats h3 i { font-style: normal; color: var(--gold); margin-left: 8px; font-size: 13px; }
-  .cats ul { margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; color: #cfc8ba; }
-  .cats li { padding: 3px 0; }
-  .cats li span { color: var(--dim); font-size: 11px; margin-left: 6px; }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
   td { border-top: 1px solid var(--line); padding: 12px 14px 12px 0; vertical-align: top; color: #cfc8ba; }
   td:first-child { color: var(--ivory); width: 54%; font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 12.5px; }
@@ -154,7 +176,7 @@
     .wrap { padding: 0 16px; }
     .top { flex-direction: column; align-items: flex-start; gap: 10px; }
     .three, .shots-grid, .how, .lanes { grid-template-columns: 1fr; }
-    .how div, .lanes div { border-right: 0; border-bottom: 1px solid var(--line); }
+    .how div, .lanes button { border-right: 0; border-bottom: 1px solid var(--line); }
     .grid { grid-template-columns: 1fr; }
     td:first-child { width: auto; }
     table, tbody, tr, td { display: block; }
@@ -165,6 +187,7 @@
     .stage .cap { display: none; }
     .ratio { right: 8px; top: 8px; }
     .ratio button { padding: 6px 8px; font-size: 9.5px; }
+    .lib-bar .count { margin-left: 0; width: 100%; }
   }
 </style>
 </head>
@@ -173,9 +196,10 @@
   <div class="top">
     <div class="by"><span>Open source by <b>CONNECT AI LAB</b></span></div>
     <nav>
-      <a href="#examples"><span data-en>Examples</span><span data-ko>예제</span></a>
-      <a href="#shots"><span data-en>Shots</span><span data-ko>완성 숏</span></a>
-      <a href="#catalog"><span data-en>60 Recipes</span><span data-ko>레시피 60</span></a>
+      <a href="#examples"><span data-en>Examples</span><span data-ko>예제 4</span></a>
+      <a href="#shots"><span data-en>Shots</span><span data-ko>완성 숏 3</span></a>
+      <a href="#library"><span data-en>Library 122</span><span data-ko>도서관 122</span></a>
+      <a href="#catalog"><span data-en>Recipes 60</span><span data-ko>레시피 60</span></a>
       <a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube</a>
       <a href="https://www.aicitybuilders.com">aicitybuilders.com</a>
       <a href="https://github.com/wonseokjung/connect-ai-blender">GitHub</a>
@@ -192,11 +216,11 @@
       <span data-ko>한 문장으로 완성되는<br><em>Blender</em> 3D 영상.</span>
     </h1>
     <p class="lead" data-en>The AI Blender Agent starts from the best base it can find for your sentence (our examples, 122 licence-checked community Blender works, or a fresh GitHub find), builds your version, renders it in 16:9 and 9:16, checks every frame, and credits the authors.</p>
-    <p class="lead" data-ko>한 문장을 말하면 우리 예제, 라이선스를 확인한 커뮤니티 Blender 작품 122개, 또는 GitHub에서 가장 좋은 바탕을 찾아 내 버전으로 만들고, 16:9와 9:16 영상으로 렌더한 뒤 프레임마다 자동 검사하고 출처까지 적어 줍니다.</p>
+    <p class="lead" data-ko>한 문장을 말하면 우리 예제 4개, 라이선스를 확인한 커뮤니티 Blender 작품 122개, 레시피 60개 중에서 가장 좋은 바탕을 찾아 내 버전으로 만들고, 16:9와 9:16 영상으로 렌더한 뒤 프레임마다 자동 검사하고 출처까지 적어 줍니다.</p>
     <div class="npx"><code><i>npx</i> github:wonseokjung/connect-ai-blender install</code><button class="copy" data-copy="npx github:wonseokjung/connect-ai-blender install">Copy</button></div>
     <div class="facts">
       <span><b id="n-ex">4</b> <span data-en>examples + 3 finished shots</span><span data-ko>예제 + 완성 숏 3개</span></span>
-      <span><b id="n-lib">122</b> <span data-en>community works, licence read</span><span data-ko>커뮤니티 작품 (라이선스 확인)</span></span>
+      <span><b id="n-lib">122</b> <span data-en>community works, all previewed</span><span data-ko>커뮤니티 작품 전부 미리보기</span></span>
       <span><b id="n-recipes">60</b> <span data-en>recipes</span><span data-ko>레시피</span></span>
       <span><b>16:9</b> &amp; <b>9:16</b> · H.264 BT.709</span>
     </div>
@@ -233,22 +257,30 @@
   </section>
 
   <section id="library">
-    <h2><span data-en>The community library</span><span data-ko>커뮤니티 Blender 도서관</span></h2>
-    <p class="sub" data-en><span id="lib-n">122</span> Blender works, each with its repository and the licence read from the licence text. <span id="rej-n">117</span> more were checked and left out, each with its reason (catalog/rejected.json).</p>
-    <p class="sub" data-ko>라이선스 본문을 직접 읽고 검증한 커뮤니티 작품 <span id="lib-n-ko">122</span>개입니다. 기준에 맞지 않은 <span id="rej-n-ko">117</span>개는 제외 사유와 함께 <code>catalog/rejected.json</code>에 기록했습니다.</p>
-    <div class="lanes">
-      <div><b id="l-adapt">56</b><small>adapt</small><p data-en>MIT, Apache, BSD, ISC, Zlib, CC0 code. <code>fetch</code> copies it with the licence text and runs nothing.</p><p data-ko>MIT·Apache·BSD·CC0 코드. <code>fetch</code>로 라이선스·출처와 함께 안전하게 가져옵니다.</p></div>
-      <div><b id="l-install">30</b><small>install</small><p data-en>GPL add-ons. You install them in Blender yourself; their code is never copied.</p><p data-ko>GPL 애드온. 코드는 절대 복사하지 않고 Blender에 직접 설치하도록 안내합니다.</p></div>
-      <div><b id="l-assets">25</b><small>assets</small><p data-en>CC0 libraries and Blender's own demo files, downloaded when you choose.</p><p data-ko>CC0 에셋 라이브러리와 Blender 공식 데모 파일. 원할 때 직접 내려받습니다.</p></div>
-      <div><b id="l-inspired">11</b><small>inspired</small><p data-en>Prompts people shared. The agent writes its own code from the idea.</p><p data-ko>커뮤니티 공개 프롬프트. 아이디어만 참고해 코드를 새로 작성하고 출처를 남깁니다.</p></div>
+    <h2><span data-en>The 122 community works — all previewed</span><span data-ko>커뮤니티 Blender 도서관 122개 전체 미리보기</span></h2>
+    <p class="sub" data-en>Every one of the <span id="lib-n">122</span> licence-checked Blender works with its visual preview (real Blender 5.2 renders for CC0 demos, MIT .blend scenes &amp; all 11 prompts, plus author screenshots/official previews), plain explanation, and a copyable prompt. <span id="rej-n">117</span> more were checked and left out in <code>catalog/rejected.json</code>.</p>
+    <p class="sub" data-ko>라이선스 본문을 직접 읽고 선별한 <span id="lib-n-ko">122</span>개 작품 전체를 시각 프리뷰(공식 CC0 데모·MIT .blend·공개 프롬프트 11종은 Blender 5.2 직접 렌더, 도구·애드온은 공식 스크린샷/썸네일), 한 줄 설명, 복사 프롬프트와 함께 볼 수 있습니다. 제외된 <span id="rej-n-ko">117</span>개는 <code>catalog/rejected.json</code>에 기록했습니다.</p>
+
+    <div class="lanes" id="lib-lanes">
+      <button type="button" data-lane="adapt"><b id="l-adapt">56</b><small>adapt</small><p data-en>MIT, Apache, BSD, CC0 code — copied cleanly with licence &amp; credit.</p><p data-ko>MIT·Apache·BSD·CC0 코드 — 라이선스·출처와 함께 안전하게 활용.</p></button>
+      <button type="button" data-lane="install"><b id="l-install">30</b><small>install</small><p data-en>GPL add-ons — installed in Blender directly, never copied.</p><p data-ko>GPL 애드온 — 코드 복사 없이 Blender에 직접 설치해 사용.</p></button>
+      <button type="button" data-lane="assets"><b id="l-assets">25</b><small>assets</small><p data-en>CC0 asset portals &amp; 16 official Blender demo scenes.</p><p data-ko>CC0 무료 에셋 포털 9곳과 Blender 공식 데모 씬 16편.</p></button>
+      <button type="button" data-lane="inspired"><b id="l-inspired">11</b><small>inspired</small><p data-en>Shared prompts — original code written fresh, author credited.</p><p data-ko>공개 프롬프트 11개 — 아이디어만 참고해 새로 작성하고 출처 표기.</p></button>
     </div>
-    <div class="cats" id="cats"></div>
+
+    <div class="lib-bar">
+      <div class="pills" id="lib-pills"></div>
+      <select id="lib-cat" aria-label="Category filter"></select>
+      <input id="lib-q" type="search" placeholder="Search 122 works (city, rain, tree, logo, fluid)..." aria-label="Search library">
+      <span class="count" id="lib-count">122 / 122</span>
+    </div>
+    <div class="grid" id="lib-grid"></div>
   </section>
 
   <section id="catalog">
     <h2><span data-en>The 60 recipes underneath</span><span data-ko>아래에 깔린 60개 레시피 전부 미리보기</span></h2>
     <p class="sub" data-en>Every clip is the example shot of that recipe, rendered with Blender Cycles. Copy the sentence for your agent, or the JSON for yourself.</p>
-    <p class="sub" data-ko>모든 클립은 Blender Cycles로 실제 렌더한 레시피 예제입니다. 카드를 보면 바로 재생되며, 문장이나 JSON을 복사해 바로 쓸 수 있습니다.</p>
+    <p class="sub" data-ko>모든 클립은 Blender Cycles로 실제 렌더한 레시피 예제입니다. 화면에 들어오면 바로 재생되며, 문장이나 JSON을 복사해 바로 쓸 수 있습니다.</p>
     <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
   </section>
@@ -274,9 +306,9 @@
 
 <script src="catalog.js"></script>
 <script>
-const C = window.CATALOG || {items: [], shots: [], examples: []};
+const C = window.CATALOG || {items: [], shots: [], examples: [], library: {items: [], cats: [], lanes: {}}};
 const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 let LANG = 'en';
 
 function copy(btn, text) {
@@ -286,12 +318,8 @@ function copy(btn, text) {
   function fallback() { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); done(); }
 }
 
-// Reliable autoplay observer for all preview videos (examples, shots, and 60 recipes)
 function startVideo(v) {
-  v.muted = true;
-  v.loop = true;
-  v.playsInline = true;
-  v.autoplay = true;
+  v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
   if (v.dataset.src && !v.getAttribute('src')) {
     v.preload = 'auto';
     v.src = v.dataset.src;
@@ -311,12 +339,9 @@ const videoIO = 'IntersectionObserver' in window ? new IntersectionObserver((ent
 }, { rootMargin: '220px 0px' }) : null;
 
 function wireVideo(v) {
-  v.muted = true;
-  v.loop = true;
-  v.playsInline = true;
-  v.autoplay = true;
+  v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
   v.addEventListener('click', (e) => {
-    if (v.closest('.ex-card')) return; // clicking example card selects it in hero stage
+    if (v.closest('.ex-card')) return;
     e.stopPropagation();
     if (v.paused) startVideo(v);
     else v.pause();
@@ -344,25 +369,16 @@ function showHero() {
   stage.classList.toggle('v916', isVert);
   stage.querySelector('.soon')?.remove();
   if (curEx.video) {
-    hero.muted = true;
-    hero.loop = true;
-    hero.playsInline = true;
-    hero.autoplay = true;
+    hero.muted = true; hero.loop = true; hero.playsInline = true; hero.autoplay = true;
     hero.poster = `media/ex-${curEx.name}${suffix}.jpg`;
     const nextSrc = `media/ex-${curEx.name}${suffix}.mp4`;
-    if (hero.getAttribute('src') !== nextSrc) {
-      hero.src = nextSrc;
-      hero.load();
-    }
+    if (hero.getAttribute('src') !== nextSrc) { hero.src = nextSrc; hero.load(); }
     const tryPlay = () => hero.play().catch(() => {});
     if (hero.readyState >= 2) tryPlay();
     else hero.addEventListener('canplay', tryPlay, { once: true });
   } else {
     hero.removeAttribute('src');
-    const d = document.createElement('div');
-    d.className = 'soon';
-    d.textContent = 'rendering';
-    stage.appendChild(d);
+    const d = document.createElement('div'); d.className = 'soon'; d.textContent = 'rendering'; stage.appendChild(d);
   }
   cap.innerHTML = `<span>examples/${esc(curEx.folder)}</span> · ${esc(exTitle(curEx))}`;
   heroCopy.textContent = LANG === 'ko' ? '프롬프트 복사' : 'Copy prompt';
@@ -404,10 +420,7 @@ function renderExamples() {
     };
     card.addEventListener('click', select);
     card.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); select(); } });
-    card.querySelector('[data-ex-copy]').addEventListener('click', (ev) => {
-      ev.stopPropagation();
-      copy(ev.currentTarget, exPrompt(e));
-    });
+    card.querySelector('[data-ex-copy]').addEventListener('click', (ev) => { ev.stopPropagation(); copy(ev.currentTarget, exPrompt(e)); });
     three.appendChild(card);
     wireVideo(card.querySelector('video'));
   });
@@ -451,17 +464,124 @@ function renderShots() {
   });
 }
 
-// 3. Community library
-function renderLibrary() {
-  if (!C.library) return;
-  const L = C.library;
-  $('#lib-n').textContent = L.total;
-  $('#rej-n').textContent = L.rejected;
-  $('#lib-n-ko').textContent = L.total;
-  $('#rej-n-ko').textContent = L.rejected;
-  $('#n-lib').textContent = L.total;
-  for (const k of Object.keys(L.lanes)) { const el = $('#l-' + k); if (el) el.textContent = L.lanes[k]; }
-  $('#cats').innerHTML = L.cats.map((c) => `<div><h3>${esc(LANG === 'ko' && c.ko ? c.ko : c.title)}<i>${c.n}</i></h3><ul>${c.top.map((t) => `<li>${t.link ? `<a href="${esc(t.link)}">${esc(t.title)}</a>` : esc(t.title)}<span>${esc(t.license || '')} · ${esc(t.use)}</span></li>`).join('')}</ul></div>`).join('');
+// 3. Full 122 Community Library visual gallery
+const libGrid = $('#lib-grid'), libPills = $('#lib-pills'), libCat = $('#lib-cat'), libQ = $('#lib-q'), libCount = $('#lib-count');
+let libFilter = 'all', libCategory = 'all', libSearch = '';
+
+function initLibraryControls() {
+  const L = C.library || {items: [], cats: [], lanes: {}};
+  $('#lib-n').textContent = L.total || 122;
+  $('#rej-n').textContent = L.rejected || 117;
+  $('#lib-n-ko').textContent = L.total || 122;
+  $('#rej-n-ko').textContent = L.rejected || 117;
+  $('#n-lib').textContent = L.total || 122;
+  for (const k of Object.keys(L.lanes || {})) { const el = $('#l-' + k); if (el) el.textContent = L.lanes[k]; }
+
+  const renderedN = (L.items || []).filter((x) => x.previewKind === 'render-video' || x.previewKind === 'render-still').length;
+  const pillDefs = [
+    ['all', LANG === 'ko' ? '전체' : 'All', L.total || 122],
+    ['rendered', LANG === 'ko' ? '3D 직접 렌더' : '3D Renders', renderedN],
+    ['adapt', 'adapt', L.lanes?.adapt || 56],
+    ['install', 'install', L.lanes?.install || 30],
+    ['assets', 'assets', L.lanes?.assets || 25],
+    ['inspired', 'inspired', L.lanes?.inspired || 11],
+  ];
+  libPills.innerHTML = '';
+  pillDefs.forEach(([id, label, n]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = `${esc(label)} <b>${n}</b>`;
+    b.classList.toggle('on', libFilter === id);
+    b.addEventListener('click', () => { libFilter = id; syncLaneHighlight(); initLibraryControls(); renderLibraryGrid(); });
+    libPills.appendChild(b);
+  });
+
+  libCat.innerHTML = `<option value="all">${LANG === 'ko' ? '모든 카테고리 (12)' : 'All categories (12)'}</option>` +
+    (L.cats || []).map((c) => `<option value="${esc(c.id)}"${libCategory === c.id ? ' selected' : ''}>${esc(LANG === 'ko' && c.ko ? c.ko : c.title)} (${c.n})</option>`).join('');
+
+  libQ.placeholder = LANG === 'ko' ? '122개 작품 검색 (도시, 비, 나무, 로고, 물, MCP...)' : 'Search 122 works (city, rain, tree, logo, fluid, MCP...)';
+  syncLaneHighlight();
+}
+
+function syncLaneHighlight() {
+  document.querySelectorAll('#lib-lanes button').forEach((b) => b.classList.toggle('on', b.dataset.lane === libFilter));
+}
+
+document.querySelectorAll('#lib-lanes button').forEach((b) => {
+  b.addEventListener('click', () => {
+    libFilter = libFilter === b.dataset.lane ? 'all' : b.dataset.lane;
+    initLibraryControls();
+    renderLibraryGrid();
+  });
+});
+
+libCat.addEventListener('change', () => { libCategory = libCat.value; renderLibraryGrid(); });
+libQ.addEventListener('input', () => { libSearch = libQ.value.trim().toLowerCase(); renderLibraryGrid(); });
+
+function renderLibraryGrid() {
+  const all = (C.library && C.library.items) || [];
+  const list = all.filter((it) => {
+    if (libFilter === 'rendered' && it.previewKind !== 'render-video' && it.previewKind !== 'render-still') return false;
+    else if (libFilter !== 'all' && libFilter !== 'rendered' && it.use !== libFilter) return false;
+    if (libCategory !== 'all' && it.cat !== libCategory) return false;
+    if (libSearch) {
+      const hay = `${it.id} ${it.title} ${it.what} ${it.whatKo} ${it.say} ${it.sayKo} ${it.author} ${it.catTitle} ${it.catKo} ${it.license}`.toLowerCase();
+      if (!hay.includes(libSearch)) return false;
+    }
+    return true;
+  });
+
+  libCount.textContent = LANG === 'ko' ? `${list.length} / ${all.length}개 표시` : `${list.length} / ${all.length} shown`;
+  libGrid.innerHTML = '';
+
+  const frag = document.createDocumentFragment();
+  list.forEach((it) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    const desc = LANG === 'ko' && it.whatKo ? it.whatKo : it.what;
+    const prompt = LANG === 'ko' && it.sayKo ? it.sayKo : it.say;
+    const catLabel = LANG === 'ko' && it.catKo ? it.catKo : it.catTitle;
+
+    let mediaHtml = '';
+    if (it.previewVideo) {
+      mediaHtml = `<video muted loop playsinline autoplay preload="metadata" poster="${esc(it.previewImg)}" data-src="${esc(it.previewVideo)}"></video><span class="vbadge ren">3D RENDER</span>`;
+    } else if (it.previewKind === 'render-still' && it.previewImg) {
+      mediaHtml = `<img loading="lazy" src="${esc(it.previewImg)}" alt="${esc(it.title)}"><span class="vbadge ren">3D RENDER</span>`;
+    } else if (it.previewImg) {
+      const cls = it.previewKind === 'gh-og' ? ' class="contain"' : '';
+      const badgeCls = it.previewKind === 'readme' ? ' readme' : '';
+      const badgeTxt = it.previewKind === 'readme' ? 'AUTHOR PREVIEW' : it.previewKind === 'og' ? 'OFFICIAL' : 'GITHUB';
+      mediaHtml = `<img${cls} loading="lazy" src="${esc(it.previewImg)}" alt="${esc(it.title)}" onerror="this.remove();this.parentNode.querySelector('.fallback-art').style.display='flex'"><span class="vbadge${badgeCls}">${badgeTxt}</span><div class="fallback-art" style="display:none"><b>${esc(it.id)}</b><span>${esc(it.title)}</span></div>`;
+    } else {
+      mediaHtml = `<div class="fallback-art"><b>${esc(it.id)}</b><span>${esc(catLabel)}</span></div><span class="vbadge">${esc(it.use)}</span>`;
+    }
+
+    const starsHtml = it.stars ? `<span class="stars">★ ${it.stars.toLocaleString()}</span>` : '';
+    const licHtml = it.license ? `<span>${esc(it.license)}</span>` : '';
+    const srcBtn = it.link ? `<a class="btn-link" href="${esc(it.link)}" target="_blank" rel="noopener">${LANG === 'ko' ? '원본 ↗' : 'Source ↗'}</a>` : '';
+
+    card.innerHTML = `
+      <div class="v">${mediaHtml}</div>
+      <div class="b">
+        <div class="meta-row"><span class="id">${esc(it.id)}</span><span class="lane ${esc(it.use)}">${esc(it.use)}</span>${licHtml}${starsHtml}</div>
+        <h3>${esc(it.title)}</h3>
+        <p>${esc(desc)}</p>
+        <div class="say"><small>${LANG === 'ko' ? '이렇게 말하면' : 'Say'}</small>${esc(prompt)}</div>
+        <div class="row">
+          <button type="button" data-lib-copy>${LANG === 'ko' ? '프롬프트 복사' : 'Copy prompt'}</button>
+          ${srcBtn}
+        </div>
+      </div>`;
+
+    card.querySelector('[data-lib-copy]').addEventListener('click', (ev) => {
+      const prefix = LANG === 'ko' ? `connect-ai-blender로 ${it.id}(${it.title})를 바탕으로 만들어 줘. ` : `Use connect-ai-blender (base ${it.id}: ${it.title}). `;
+      copy(ev.currentTarget, prefix + prompt);
+    });
+    const vid = card.querySelector('video');
+    if (vid) wireVideo(vid);
+    frag.appendChild(card);
+  });
+  libGrid.appendChild(frag);
 }
 
 // 4. The 60 recipes catalog
@@ -485,6 +605,7 @@ fams.forEach((f) => chip(f, f, C.items.filter((i) => i.family === f).length));
 
 function draw() {
   grid.innerHTML = '';
+  const frag = document.createDocumentFragment();
   C.items.filter((i) => cur === 'all' || i.family === cur).forEach((it) => {
     const el = document.createElement('div');
     el.className = 'card';
@@ -497,9 +618,10 @@ function draw() {
     el.querySelector('[data-a=say]').addEventListener('click', (e) => copy(e.target, `Use connect-ai-blender. ${it.prompt}`));
     el.querySelector('[data-a=json]').addEventListener('click', (e) => copy(e.target, json));
     el.querySelector('[data-a=show]').addEventListener('click', (e) => { el.classList.toggle('open'); e.target.textContent = el.classList.contains('open') ? 'Hide JSON' : 'Show JSON'; });
-    grid.appendChild(el);
     wireVideo(el.querySelector('video'));
+    frag.appendChild(el);
   });
+  grid.appendChild(frag);
 }
 
 function setLang(l) {
@@ -508,7 +630,8 @@ function setLang(l) {
   document.querySelectorAll('[data-set-lang]').forEach((b) => b.classList.toggle('on', b.dataset.setLang === LANG));
   renderExamples();
   renderShots();
-  renderLibrary();
+  initLibraryControls();
+  renderLibraryGrid();
   draw();
   showHero();
 }
