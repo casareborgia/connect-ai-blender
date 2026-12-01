@@ -1,6 +1,6 @@
 <p align="center">
   <b>CONNECT AI LAB</b> · AI education for everyone · 모두를 위한 AI 교육<br>
-  <a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube: CONNECT AI LAB</a> · <a href="https://www.aicitybuilders.com/vibecoding">Course: Visual Vibe Coding</a> · <a href="README.ko.md">한국어</a>
+  <a href="https://wonseokjung.github.io/connect-ai-blender/"><b>Live catalog</b></a> · <a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube: CONNECT AI LAB</a> · <a href="https://www.aicitybuilders.com/vibecoding">Course: Visual Vibe Coding</a> · <a href="README.ko.md">한국어</a>
 </p>
 
 # connect-ai-blender · AI Blender Agent
@@ -9,7 +9,7 @@
 
 Under it: 60 small recipes (light rigs, camera moves, materials, geometry nodes, 3D text, physics, your own 3D files) behind one JSON shot file, Blender started in the background (`blender -b`), or your open Blender through MCP when you want to watch.
 
-![three finished shots: a logo intro, a product turntable, 3D letters inside the author's own video](docs/media/hero.webp)
+[![three finished shots: a logo intro, a product turntable, 3D letters inside the author's own video](docs/media/hero.webp)](https://wonseokjung.github.io/connect-ai-blender/)
 
 ```bash
 npx github:wonseokjung/connect-ai-blender install   # teach your AI agent + install local runtime
@@ -111,7 +111,7 @@ With a coding agent (Claude Code, Codex, Antigravity, Cursor, Gemini CLI): `npx 
 | Logo intro | [logo-hero.mp4](docs/media/logo-hero.mp4) | `shots/logo-hero`: letters rise from a mirror floor, 7 recipes |
 | Product | [gold-product.mp4](docs/media/gold-product.mp4) | `shots/gold-product`: a bottle made from a profile curve, one full turn that loops |
 | In my video | [in-my-video.mp4](docs/media/in-my-video.mp4) | `shots/in-my-video`: gold letters beside the author and a blurred knot on the shelf behind him; he is never re-rendered |
-| Catalog | [docs/index.html](docs/index.html) | all 60 recipes as playing clips, each with the sentence that asks for it |
+| Catalog | [wonseokjung.github.io/connect-ai-blender](https://wonseokjung.github.io/connect-ai-blender/) | all 60 recipes as playing clips, each with the sentence that asks for it |
 | Sheet | [catalog_sheet.jpg](docs/media/catalog_sheet.jpg) | one still per recipe |
 
 ## Try it
@@ -141,7 +141,7 @@ With a coding agent (Claude Code, Codex, Antigravity, Cursor, Gemini CLI): `npx 
 
 ## The recipe catalog
 
-`npx github:wonseokjung/connect-ai-blender catalog` lists everything. Every recipe has an example shot in `catalog/<kind>/shot.json` that was rendered for [the catalog page](docs/index.html).
+`npx github:wonseokjung/connect-ai-blender catalog` lists everything. Every recipe has an example shot in `catalog/<kind>/shot.json` that was rendered for [the live catalog page](https://wonseokjung.github.io/connect-ai-blender/).
 
 | Family | Count | Recipes |
 |---|---|---|

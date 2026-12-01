@@ -1,6 +1,6 @@
 <p align="center">
   <b>CONNECT AI LAB</b> · AI education for everyone · 모두를 위한 AI 교육<br>
-  <a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube: CONNECT AI LAB</a> · <a href="https://www.aicitybuilders.com/vibecoding">강의: 비주얼 바이브코딩</a> · <a href="README.md">English</a>
+  <a href="https://wonseokjung.github.io/connect-ai-blender/"><b>라이브 카탈로그</b></a> · <a href="https://www.youtube.com/@CONNECT-AI-LAB">YouTube: CONNECT AI LAB</a> · <a href="https://www.aicitybuilders.com/vibecoding">강의: 비주얼 바이브코딩</a> · <a href="README.md">English</a>
 </p>
 
 # connect-ai-blender · Blender AI 에이전트
@@ -9,7 +9,7 @@
 
 그 아래에는 레시피 60개(조명, 카메라 움직임, 재질, 지오메트리 노드, 3D 글자, 물리, 내 3D 파일)와 JSON 숏 파일 하나가 있어요. Blender 는 창 없이 띄우고(`blender -b`), 직접 보고 싶으면 열려 있는 Blender 에 MCP 로 연결해요.
 
-![완성 숏 세 개: 로고 인트로, 제품 턴테이블, 내 영상 속 3D 글자](docs/media/hero.webp)
+[![완성 숏 세 개: 로고 인트로, 제품 턴테이블, 내 영상 속 3D 글자](docs/media/hero.webp)](https://wonseokjung.github.io/connect-ai-blender/)
 
 ```bash
 npx github:wonseokjung/connect-ai-blender install   # AI 에이전트 설치 + 로컬 런타임 저장
@@ -96,7 +96,7 @@ npx github:wonseokjung/connect-ai-blender example logo-film --video logo.mp4 # �
 | 로고 인트로 | [logo-hero.mp4](docs/media/logo-hero.mp4) | `shots/logo-hero`: 거울 바닥에서 글자가 올라옴, 레시피 7줄 |
 | 제품 | [gold-product.mp4](docs/media/gold-product.mp4) | `shots/gold-product`: 옆선 하나로 만든 병, 한 바퀴 돌고 이어짐 |
 | 내 영상 속 | [in-my-video.mp4](docs/media/in-my-video.mp4) | `shots/in-my-video`: 제작자 옆의 금색 글자, 뒤 선반의 흐릿한 매듭. 사람은 다시 그리지 않음 |
-| 카탈로그 | [docs/index.html](docs/index.html) | 레시피 60개가 전부 재생되는 페이지, 부탁하는 문장 포함 |
+| 카탈로그 | [wonseokjung.github.io/connect-ai-blender](https://wonseokjung.github.io/connect-ai-blender/) | 레시피 60개가 전부 재생되는 페이지, 부탁하는 문장 포함 |
 | 한 장 | [catalog_sheet.jpg](docs/media/catalog_sheet.jpg) | 레시피마다 스틸 한 장 |
 
 ## 해 보기
@@ -126,7 +126,7 @@ node bin/cli.mjs render my-intro             # 최종 + 검사 + mp4
 
 ## 카탈로그
 
-`npx github:wonseokjung/connect-ai-blender catalog` 로 전부 볼 수 있어요. 레시피마다 `catalog/<종류>/shot.json` 예제가 있고, [카탈로그 페이지](docs/index.html)의 클립은 그 예제를 그대로 렌더한 것입니다.
+`npx github:wonseokjung/connect-ai-blender catalog` 로 전부 볼 수 있어요. 레시피마다 `catalog/<종류>/shot.json` 예제가 있고, [라이브 카탈로그 페이지](https://wonseokjung.github.io/connect-ai-blender/)의 클립은 그 예제를 그대로 렌더한 것입니다.
 
 | 가족 | 수 | 레시피 |
 |---|---|---|
