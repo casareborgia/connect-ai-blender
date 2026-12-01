@@ -336,7 +336,7 @@ await t('install copies a persistent runtime and pins SKILL.md; remove-skill rem
   eq(marker.kit, rtDir, 'marker kit points to persistent runtime');
   ok(fs.existsSync(path.join(rtDir, 'bin', 'cli.mjs')) && fs.existsSync(path.join(rtDir, '.runtime.json')), 'runtime files copied');
   const pinned = fs.readFileSync(path.join(d, 'SKILL.md'), 'utf8');
-  ok(pinned.includes(path.join(rtDir, 'bin', 'cli.mjs')) && pinned.includes('npx github:wonseokjung/connect-ai-blender#'), 'SKILL.md runtime pinned');
+  ok(pinned.includes(path.join(rtDir, 'bin', 'cli.mjs').replace(/\\/g, '/')) && pinned.includes('npx github:wonseokjung/connect-ai-blender#'), 'SKILL.md runtime pinned');
   fs.mkdirSync(path.join(dir, 'other'), {recursive: true});
   removeSkill({dir, home: fakeHome, env: {}, log: () => {}});
   ok(!fs.existsSync(d) && fs.existsSync(path.join(dir, 'other')), 'remove was wrong');
@@ -352,7 +352,7 @@ await t('install handles fresh computers and rejects unknown --agent', () => {
 });
 await t('SKILL.md front matter names the skill, recipe count, and runtime block', () => {
   const s = fs.readFileSync(path.join(KIT, 'skill', 'SKILL.md'), 'utf8');
-  ok(/^---\nname: connect-ai-blender\n/.test(s) && s.includes(`${cat.items.length} recipes`), 'front matter');
+  ok(/^---\r?\nname: connect-ai-blender\r?\n/.test(s) && s.includes(`${cat.items.length} recipes`), 'front matter');
   ok(s.includes('<!-- connect-ai-blender:runtime -->') && s.includes('<!-- /connect-ai-blender:runtime -->'), 'runtime markers');
 });
 
