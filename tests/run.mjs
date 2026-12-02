@@ -336,7 +336,7 @@ await t('install copies a persistent runtime and pins SKILL.md; remove-skill rem
   eq(marker.kit, rtDir, 'marker kit points to persistent runtime');
   ok(fs.existsSync(path.join(rtDir, 'bin', 'cli.mjs')) && fs.existsSync(path.join(rtDir, '.runtime.json')), 'runtime files copied');
   const pinned = fs.readFileSync(path.join(d, 'SKILL.md'), 'utf8');
-  ok(pinned.includes(path.join(rtDir, 'bin', 'cli.mjs').replace(/\\/g, '/')) && pinned.includes('npx github:wonseokjung/connect-ai-blender#'), 'SKILL.md runtime pinned');
+  ok(pinned.includes(path.join(rtDir, 'bin', 'cli.mjs').replace(/\\/g, '/')) && pinned.includes('npx github:casareborgia/connect-ai-blender#'), 'SKILL.md runtime pinned');
   fs.mkdirSync(path.join(dir, 'other'), {recursive: true});
   removeSkill({dir, home: fakeHome, env: {}, log: () => {}});
   ok(!fs.existsSync(d) && fs.existsSync(path.join(dir, 'other')), 'remove was wrong');
